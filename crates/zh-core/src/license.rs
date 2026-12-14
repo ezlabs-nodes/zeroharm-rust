@@ -88,7 +88,8 @@ impl LicenseVerifier {
         current_machine_hash: Option<&str>,
         now: DateTime<Utc>,
     ) -> Result<(LicensePayload, LicenseStatus), LicenseError> {
-        let envelope: LicenseEnvelope = serde_json::from_str(raw_json)
+        let clean_json = raw_json.trim_start_matches('\u{feff}').trim();
+        let envelope: LicenseEnvelope = serde_json::from_str(clean_json)
             .map_err(|e| LicenseError::InvalidFormat(e.to_string()))?;
 
         let canonical_payload = serde_json::to_vec(&envelope.payload)
