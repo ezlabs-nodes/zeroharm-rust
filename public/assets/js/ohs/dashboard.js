@@ -75,11 +75,80 @@
     });
   }
 
+  window.ohsCloseModal = function (id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  };
+
+  window.ohsOpenEditHazard = function (btn) {
+    var modal = document.getElementById("editHazardModal");
+    var form = document.getElementById("editHazardForm");
+    if (!modal || !form || !btn) return;
+    form.action = "/ohs/hazards/" + btn.getAttribute("data-id") + "/update";
+    document.getElementById("eh_title").value = btn.getAttribute("data-title") || "";
+    document.getElementById("eh_location").value = btn.getAttribute("data-location") || "";
+    document.getElementById("eh_category").value = btn.getAttribute("data-category") || "Unsafe Condition";
+    document.getElementById("eh_risk_level").value = btn.getAttribute("data-risk") || "Medium";
+    document.getElementById("eh_status").value = btn.getAttribute("data-status") || "Open";
+    modal.classList.add("open");
+  };
+
+  window.ohsOpenEditPermit = function (btn) {
+    var modal = document.getElementById("editPermitModal");
+    var form = document.getElementById("editPermitForm");
+    if (!modal || !form || !btn) return;
+    form.action = "/ohs/permits/" + btn.getAttribute("data-id") + "/update";
+    document.getElementById("ep_work_type").value = btn.getAttribute("data-work-type") || "Hot Work";
+    document.getElementById("ep_work_description").value = btn.getAttribute("data-desc") || "";
+    document.getElementById("ep_location").value = btn.getAttribute("data-location") || "";
+    document.getElementById("ep_contractor_name").value = btn.getAttribute("data-contractor") || "";
+    document.getElementById("ep_working_shift").value = btn.getAttribute("data-shift") || "Day Shift";
+    document.getElementById("ep_risk_level").value = btn.getAttribute("data-risk") || "Medium";
+    document.getElementById("ep_supervisor_owner").value = btn.getAttribute("data-supervisor") || "";
+    modal.classList.add("open");
+  };
+
+  function initGlobalSearch() {
+    var input = document.getElementById("ohsGlobalSearch");
+    var box = document.getElementById("ohsSearchDropdown");
+    if (!input || !box) return;
+    var timer = null;
+    input.addEventListener("input", function () {
+      clearTimeout(timer);
+      var q = (input.value || "").trim();
+      if (q.length < 2) {
+        box.classList.remove("open");
+        box.innerHTML = "";
+        return;
+      }
+      timer = setTimeout(function () {
+        fetch("/api/v1/ohs/search?q=" + encodeURIComponent(q))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !data.results || !data.results.length) {
+              box.innerHTML = "<div style='padding:10px;font-size:12px;color:var(--muted);'>Tidak ada hasil untuk '" + q.replace(/</g, "&lt;") + "'</div>";
+              box.classList.add("open");
+              return;
+            }
+            box.innerHTML = data.results.map(function (h) {
+              return "<a class='ohs-search-hit' href='" + h.url + "'><div style='display:flex;justify-content:space-between;gap:8px;'><strong style='font-size:12.5px;'>" + (h.title || "").replace(/</g, "&lt;") + "</strong><span class='badge badge-neutral mono' style='font-size:10px;'>" + h.kind + "</span></div><div style='font-size:11px;color:var(--muted);'>" + (h.code || "") + " · " + (h.subtitle || "").replace(/</g, "&lt;") + "</div></a>";
+            }).join("");
+            box.classList.add("open");
+          })
+          .catch(function () {});
+      }, 220);
+    });
+    document.addEventListener("click", function (e) {
+      if (!box.contains(e.target) && e.target !== input) box.classList.remove("open");
+    });
+  }
+
   function boot() {
     restoreSidebarState();
     syncActiveNav();
     startLiveClock();
     initTableFilter();
+    initGlobalSearch();
   }
 
   if (document.readyState === "loading") {

@@ -1,0 +1,320 @@
+/* 
+ * NOTIFICATIONS CSS - PT. Teras Teknik Perdana
+ * MODERN VERSION WITH GLASSMORPHISM & DARK MODE SUPPORT
+ */
+
+:root {
+    --notif-primary: #3b82f6;
+    --notif-unread-bg: rgba(59, 130, 246, 0.05);
+    --notif-border: rgba(0, 0, 0, 0.05);
+    --notif-bg: #ffffff;
+    --notif-text: #1e293b;
+    --notif-text-muted: #64748b;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='dark'] {
+    --notif-unread-bg: rgba(59, 130, 246, 0.1);
+    --notif-border: rgba(255, 255, 255, 0.1);
+    --notif-bg: #1e293b;
+    --notif-text: #f1f5f9;
+    --notif-text-muted: #94a3b8;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: #f1f5f9;
+    color: var(--notif-text);
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease;
+}
+
+[data-theme='dark'] body {
+    background-color: #0f172a;
+}
+
+.notif-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    min-height: calc(100vh - 80px);
+}
+
+/* Header Section */
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.notif-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--notif-text);
+}
+
+.notif-title i {
+    color: var(--notif-primary);
+}
+
+.notif-stats {
+    display: flex;
+    gap: 10px;
+}
+
+.stat-badge {
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: var(--notif-bg);
+    border: 1px solid var(--notif-border);
+    color: var(--notif-text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-badge:hover {
+    border-color: var(--notif-primary);
+    color: var(--notif-primary);
+}
+
+.stat-badge.active {
+    background: var(--notif-primary);
+    color: #ffffff;
+    border-color: var(--notif-primary);
+}
+
+/* Filter Bar */
+.filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 12px 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--notif-text-muted);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 10px 10px 42px;
+    border-radius: 12px;
+    border: 1px solid var(--notif-border);
+    background: var(--notif-bg);
+    color: var(--notif-text);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+    border-color: var(--notif-primary);
+}
+
+.btn-mark-all {
+    background: transparent;
+    border: 1px solid var(--notif-border);
+    color: var(--notif-text-muted);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-mark-all:hover {
+    background: var(--notif-primary);
+    color: #ffffff;
+    border-color: var(--notif-primary);
+}
+
+/* Notification List */
+.notif-card {
+    background: var(--notif-bg);
+    border: 1px solid var(--notif-border);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.notif-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    border-color: var(--notif-primary);
+}
+
+.notif-card.unread {
+    background: var(--notif-unread-bg);
+    border-left: 4px solid var(--notif-primary);
+}
+
+.notif-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.notif-content {
+    flex: 1;
+}
+
+.notif-title-text {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    color: var(--notif-text);
+}
+
+.notif-message {
+    font-size: 0.95rem;
+    color: var(--notif-text-muted);
+    line-height: 1.5;
+}
+
+.notif-time {
+    font-size: 0.8rem;
+    color: var(--notif-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.notif-aggregated {
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--notif-text-muted);
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-mark-read {
+    background: transparent;
+    border: none;
+    color: var(--notif-text-muted);
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 4px;
+    transition: all 0.2s;
+    opacity: 0.6;
+}
+
+.btn-mark-read:hover {
+    color: var(--notif-primary);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--notif-bg);
+    border-radius: 20px;
+    border: 1px solid var(--notif-border);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: var(--notif-text-muted);
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state h5 {
+    font-weight: 700;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.page-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--notif-bg);
+    border: 1px solid var(--notif-border);
+    color: var(--notif-text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.page-link:hover, .page-link.active {
+    background: var(--notif-primary);
+    border-color: var(--notif-primary);
+    color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .notif-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-mark-all {
+        width: 100%;
+        justify-content: center;
+    }
+}

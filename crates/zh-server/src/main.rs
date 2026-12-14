@@ -134,6 +134,7 @@ struct OhsDashboardTemplate {
 struct OhsPermitsTemplate {
     app_name: String,
     user_name: String,
+    user_role: String,
     client_name: String,
     license_badge: String,
     is_read_only: bool,
@@ -931,6 +932,7 @@ async fn ohs_permits_get(State(state): State<AppState>, headers: HeaderMap) -> R
     render_html(OhsPermitsTemplate {
         app_name: state.config.app_name.clone(),
         user_name: session.full_name,
+        user_role: session.role,
         client_name,
         license_badge,
         is_read_only,
@@ -2374,7 +2376,9 @@ async fn main() {
         .merge(routes::ops::router())
         .merge(routes::media::router())
         .merge(routes::itdesk::router())
+        .merge(routes::ohs_crud::router())
         .nest_service("/assets", ServeDir::new("public/assets"))
+        .nest_service("/modules", ServeDir::new("public/modules"))
         .nest_service("/public", ServeDir::new("public"))
         .nest_service("/static", ServeDir::new("public"))
         .route_service("/manifest.json", ServeFile::new("public/manifest.json"))

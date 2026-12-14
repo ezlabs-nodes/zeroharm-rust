@@ -1,8 +1,8 @@
 {% extends "layouts/base.html" %}
 {% block title %}Dashboard · HSE Management System by zeroharm.tech{% endblock %}
 {% block head_extra %}
-  <link rel="stylesheet" href="/assets/css/ohs/dashboard.css?v=20261214f" />
-  <script src="/assets/js/ohs/dashboard.js?v=20261214f" defer></script>
+  <link rel="stylesheet" href="/assets/css/ohs/dashboard.css?v=20261215a" />
+  <script src="/assets/js/ohs/dashboard.js?v=20261215a" defer></script>
 {% endblock %}
 {% block body %}
 <div class="ohs-shell">
@@ -27,7 +27,8 @@
       <div class="ohs-top-right">
         <div class="ohs-search-box">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" data-table-filter="hazardTable" placeholder="Search hazards, PTW..." aria-label="Search hazards or permits" />
+          <input id="ohsGlobalSearch" type="search" data-table-filter="hazardTable" placeholder="Search hazards, PTW..." aria-label="Search hazards or permits" autocomplete="off" />
+          <div id="ohsSearchDropdown" class="ohs-search-dropdown" role="listbox" aria-label="Global search results"></div>
         </div>
         <a href="/ohs/notifications" class="ohs-bell" title="Notifications" aria-label="Notifications">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
@@ -323,10 +324,25 @@
                   {% endif %}
                 </td>
                 <td>
-                  {% if h.status != "Closed" && !is_read_only %}
-                  <form method="post" action="/ohs/hazards/{{ h.id }}/close" style="margin: 0;">
-                    <button type="submit" class="btn btn-secondary" style="min-height: 36px; padding: 0 10px; font-size: 12px;">Tutup</button>
-                  </form>
+                  {% if !is_read_only %}
+                  <div class="ohs-row-actions">
+                    <button type="button" class="ohs-act-btn"
+                      data-id="{{ h.id }}"
+                      data-title="{{ h.title }}"
+                      data-location="{{ h.location }}"
+                      data-category="{{ h.category }}"
+                      data-risk="{{ h.risk_level }}"
+                      data-status="{{ h.status }}"
+                      onclick="ohsOpenEditHazard(this)">Edit</button>
+                    {% if h.status != "Closed" %}
+                    <form method="post" action="/ohs/hazards/{{ h.id }}/close" style="margin: 0;">
+                      <button type="submit" class="ohs-act-btn">Tutup</button>
+                    </form>
+                    {% endif %}
+                    <form method="post" action="/ohs/hazards/{{ h.id }}/delete" style="margin: 0;" onsubmit="return confirm('Hapus laporan hazard {{ h.report_code }}?');">
+                      <button type="submit" class="ohs-act-btn danger">Hapus</button>
+                    </form>
+                  </div>
                   {% else %}-{% endif %}
                 </td>
               </tr>
@@ -371,6 +387,50 @@
         </div>
       </section>
     </main>
+  </div>
+</div>
+
+<!-- Edit Hazard Modal -->
+<div id="editHazardModal" class="ohs-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editHazardTitle">
+  <div class="ohs-modal">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+      <h3 id="editHazardTitle" style="font-size: 17px; font-weight: 800;">Edit Laporan Hazard</h3>
+      <button type="button" class="ohs-act-btn" onclick="ohsCloseModal('editHazardModal')">Tutup</button>
+    </div>
+    <form id="editHazardForm" method="post" action="/ohs/hazards">
+      <div class="field"><label for="eh_title">Deskripsi temuan</label><input id="eh_title" name="title" type="text" class="input" required /></div>
+      <div class="field"><label for="eh_location">Lokasi area / site</label><input id="eh_location" name="location" type="text" class="input" required /></div>
+      <div class="field">
+        <label for="eh_category">Kategori</label>
+        <select id="eh_category" name="category" class="input">
+          <option value="Unsafe Condition">Unsafe Condition</option>
+          <option value="Unsafe Act">Unsafe Act</option>
+          <option value="Housekeeping">Housekeeping</option>
+          <option value="PPE Compliance">PPE Compliance</option>
+        </select>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="field">
+          <label for="eh_risk_level">Tingkat risiko</label>
+          <select id="eh_risk_level" name="risk_level" class="input">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="eh_status">Status</label>
+          <select id="eh_status" name="status" class="input">
+            <option value="Open">Open</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+        <button type="button" class="btn btn-secondary" onclick="ohsCloseModal('editHazardModal')">Batal</button>
+        <button type="submit" class="btn btn-dark">Simpan Perubahan</button>
+      </div>
+    </form>
   </div>
 </div>
 {% endblock %}

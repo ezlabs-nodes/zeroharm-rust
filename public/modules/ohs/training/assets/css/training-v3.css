@@ -1,0 +1,307 @@
+/* ============================================
+   TRAINING COMPLIANCE V3 - PREMIUM DESIGN
+   ============================================ */
+
+:root {
+    --primary: #003366;
+    --primary-light: #004d99;
+    --accent: #ff9900;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+    --glass: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+/* Header V3 */
+.header-v3 {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    padding: 20px 0;
+    margin-bottom: 30px;
+    border-bottom: 4px solid var(--accent);
+    color: white;
+}
+
+.header-v3 .logo {
+    font-size: 24px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header-v3 .logo span {
+    color: var(--accent);
+}
+
+
+/* Nav Bar V3 */
+.nav-v3 {
+    background: white;
+    border-radius: 15px;
+    padding: 10px 20px;
+    margin-top: -35px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    justify-content: start;
+    gap: 15px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+
+.nav-v3-item {
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-v3-item:hover, .nav-v3-item.active {
+    background: var(--primary);
+    color: white;
+}
+
+.nav-v3-item.btn-tambah {
+    background: var(--success);
+    color: white;
+}
+
+/* Summary Cards V3 */
+.stat-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--card-shadow);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card .icon-label {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 80px;
+    opacity: 0.1;
+    color: var(--primary);
+}
+
+.stat-card h4 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.stat-card .value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.stat-card.blue { border-left: 5px solid var(--info); }
+.stat-card.green { border-left: 5px solid var(--success); }
+.stat-card.amber { border-left: 5px solid var(--warning); }
+.stat-card.rose { border-left: 5px solid var(--danger); }
+
+/* Table V3 */
+.table-v3-container {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--card-shadow);
+}
+
+.table-v3 thead th {
+    background: #f1f5f9;
+    color: #475569;
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+}
+
+.table-v3 tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Compliance Badges */
+.badge-v3 {
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-good { background: #d1fae5; color: #065f46; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-critical { background: #fee2e2; color: #991b1b; }
+
+/* Progress Bar V3 */
+.progress-v3 {
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-v3-bar {
+    height: 100%;
+    transition: width 0.6s ease;
+}
+
+/* Filter Badges V3 */
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border-radius: 50px;
+    background: #f1f5f9;
+    color: #475569;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-btn:hover {
+    background: #e2e8f0;
+    color: var(--primary);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
+}
+
+/* Category Badges */
+.badge-modern {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-safety { background: #dcfce7; color: #166534; }
+.badge-technical { background: #dbeafe; color: #1e40af; }
+.badge-ojt { background: #fef3c7; color: #92400e; }
+.badge-induction { background: #f3e8ff; color: #6b21a8; }
+.badge-other { background: #f1f5f9; color: #475569; }
+
+/* Dashboard Actions */
+.btn-v3 {
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-refresh {
+    background: white;
+    color: var(--primary);
+    border: 1px solid #e2e8f0;
+}
+
+.btn-refresh:hover {
+    background: #f8fafc;
+    border-color: var(--primary);
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+    .nav-v3 {
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+    .nav-v3-item {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+    .stat-card {
+        margin-bottom: 15px;
+    }
+}
+
+/* Form Sections & Modern UI Components */
+.form-section-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 30px;
+}
+
+.section-title {
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-role {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.header-v3 .logo {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 50px;
+    padding: 10px 25px;
+}
