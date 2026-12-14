@@ -119,9 +119,35 @@ def pg_ident(name: str) -> str:
     return f'"{safe}"'
 
 
+CLEAN_SCHEMA_MAP = {
+    "terasmyi_dummy_sso": "sso",
+    "terasmyi_sso": "sso",
+    "terasmyi_dummy_k3": "ohs",
+    "terasmyi_dashboard_k3": "ohs",
+    "terasmyi_dummy_risk_assesment": "risk",
+    "terasmyi_risk_assesment": "risk",
+    "terasmyi_dummy_hris": "hrms",
+    "terasmyi_hris": "hrms",
+    "terasmyi_dummy_csms": "csms",
+    "terasmyi_csms": "csms",
+    "terasmyi_dummy_audit": "audit",
+    "terasmyi_audit": "audit",
+    "terasmyi_dummy_e_learning": "lms",
+    "terasmyi_e_learning": "lms",
+    "terasmyi_dummy_logistic": "logistic",
+    "terasmyi_logistic": "logistic",
+    "terasmyi_dummy_matcon": "material",
+    "terasmyi_matcon": "material",
+    "pdcs_db": "pdcs",
+}
+
+
 def target_pg_schema(mysql_schema: str) -> str:
-    clean = re.sub(r"[^a-z0-9_]", "_", mysql_schema.lower())
-    return f"legacy_{clean}"
+    key = mysql_schema.lower().strip()
+    if key in CLEAN_SCHEMA_MAP:
+        return CLEAN_SCHEMA_MAP[key]
+    clean = re.sub(r"^(terasmyi_dummy_|terasmyi_)", "", key)
+    return re.sub(r"[^a-z0-9_]", "_", clean)
 
 
 def build_pg_ddl(mysql_schema: str, table_name: str, columns: List[Tuple[str, str, str, str]]) -> str:
@@ -271,6 +297,12 @@ def main() -> int:
             "-p", str(u.port or 5432),
             "-d", u.path.lstrip("/") or "zeroharm_dev",
         ]
+
+        # Apply clean schema DDL first so all 10 domain schemas & 298 tables exist
+        ddl_proc = subprocess.run(psql_base + ["-f", str(out_ddl)], env=pg_env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if ddl_proc.returncode != 0:
+            print(f"ERROR applying PostgreSQL DDL:\n{ddl_proc.stderr}", file=sys.stderr)
+            return 1
 
         sql_lines = [
             "BEGIN;",

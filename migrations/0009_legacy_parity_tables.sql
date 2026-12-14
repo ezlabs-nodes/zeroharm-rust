@@ -1,10 +1,10 @@
 -- 0009_legacy_parity_tables.sql
 -- Auto-generated 100% Zero-Data-Loss parity DDL from MySQL profile: zeroharm
--- Generated at: 2026-12-14T12:11:14.982286+00:00
+-- Generated at: 2026-12-14T12:20:34.076909+00:00
 -- Every table includes _zh_tenant_id UUID + PostgreSQL Row-Level Security (RLS).
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."alerts" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."alerts" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_alert" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -19,13 +19,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."alerts" (
     "acknowledged_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."alerts" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_alerts" ON "legacy_pdcs_db"."alerts";
-CREATE POLICY "rls_alerts" ON "legacy_pdcs_db"."alerts"
+ALTER TABLE "pdcs"."alerts" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_alerts" ON "pdcs"."alerts";
+CREATE POLICY "rls_alerts" ON "pdcs"."alerts"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."apriori_rules" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."apriori_rules" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_rule" INTEGER NULL,
     "rule_text" TEXT NULL,
@@ -35,13 +35,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."apriori_rules" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."apriori_rules" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_apriori_rules" ON "legacy_pdcs_db"."apriori_rules";
-CREATE POLICY "rls_apriori_rules" ON "legacy_pdcs_db"."apriori_rules"
+ALTER TABLE "pdcs"."apriori_rules" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_apriori_rules" ON "pdcs"."apriori_rules";
+CREATE POLICY "rls_apriori_rules" ON "pdcs"."apriori_rules"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."cv_settings" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."cv_settings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_setting" INTEGER NULL,
     "setting_key" TEXT NULL,
@@ -51,13 +51,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."cv_settings" (
     "updated_by" INTEGER NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."cv_settings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_cv_settings" ON "legacy_pdcs_db"."cv_settings";
-CREATE POLICY "rls_cv_settings" ON "legacy_pdcs_db"."cv_settings"
+ALTER TABLE "pdcs"."cv_settings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_cv_settings" ON "pdcs"."cv_settings";
+CREATE POLICY "rls_cv_settings" ON "pdcs"."cv_settings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."dashboard_logs" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."dashboard_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_log" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -68,13 +68,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."dashboard_logs" (
     "user_agent" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."dashboard_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_dashboard_logs" ON "legacy_pdcs_db"."dashboard_logs";
-CREATE POLICY "rls_dashboard_logs" ON "legacy_pdcs_db"."dashboard_logs"
+ALTER TABLE "pdcs"."dashboard_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_dashboard_logs" ON "pdcs"."dashboard_logs";
+CREATE POLICY "rls_dashboard_logs" ON "pdcs"."dashboard_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."detections" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."detections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_detection" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -88,13 +88,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."detections" (
     "session_id" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."detections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_detections" ON "legacy_pdcs_db"."detections";
-CREATE POLICY "rls_detections" ON "legacy_pdcs_db"."detections"
+ALTER TABLE "pdcs"."detections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_detections" ON "pdcs"."detections";
+CREATE POLICY "rls_detections" ON "pdcs"."detections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."fatigue_data" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."fatigue_data" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_fatigue" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -110,13 +110,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."fatigue_data" (
     "duration_seconds" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."fatigue_data" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_fatigue_data" ON "legacy_pdcs_db"."fatigue_data";
-CREATE POLICY "rls_fatigue_data" ON "legacy_pdcs_db"."fatigue_data"
+ALTER TABLE "pdcs"."fatigue_data" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_fatigue_data" ON "pdcs"."fatigue_data";
+CREATE POLICY "rls_fatigue_data" ON "pdcs"."fatigue_data"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."forecast_data" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."forecast_data" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_forecast" INTEGER NULL,
     "forecast_date" DATE NULL,
@@ -125,13 +125,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."forecast_data" (
     "model_version" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."forecast_data" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_forecast_data" ON "legacy_pdcs_db"."forecast_data";
-CREATE POLICY "rls_forecast_data" ON "legacy_pdcs_db"."forecast_data"
+ALTER TABLE "pdcs"."forecast_data" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_forecast_data" ON "pdcs"."forecast_data";
+CREATE POLICY "rls_forecast_data" ON "pdcs"."forecast_data"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."hazard_reports" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."hazard_reports" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_report" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -141,13 +141,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."hazard_reports" (
     "urgency_class" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."hazard_reports" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hazard_reports" ON "legacy_pdcs_db"."hazard_reports";
-CREATE POLICY "rls_hazard_reports" ON "legacy_pdcs_db"."hazard_reports"
+ALTER TABLE "pdcs"."hazard_reports" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hazard_reports" ON "pdcs"."hazard_reports";
+CREATE POLICY "rls_hazard_reports" ON "pdcs"."hazard_reports"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."karyawan" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."karyawan" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_karyawan" INTEGER NULL,
     "id_pegawai" TEXT NULL,
@@ -166,13 +166,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."karyawan" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."karyawan" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_karyawan" ON "legacy_pdcs_db"."karyawan";
-CREATE POLICY "rls_karyawan" ON "legacy_pdcs_db"."karyawan"
+ALTER TABLE "pdcs"."karyawan" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_karyawan" ON "pdcs"."karyawan";
+CREATE POLICY "rls_karyawan" ON "pdcs"."karyawan"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."karyawan_clusters" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."karyawan_clusters" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_cluster" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -181,13 +181,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."karyawan_clusters" (
     "high_risk_reports" INTEGER NULL,
     "last_updated" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."karyawan_clusters" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_karyawan_clusters" ON "legacy_pdcs_db"."karyawan_clusters";
-CREATE POLICY "rls_karyawan_clusters" ON "legacy_pdcs_db"."karyawan_clusters"
+ALTER TABLE "pdcs"."karyawan_clusters" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_karyawan_clusters" ON "pdcs"."karyawan_clusters";
+CREATE POLICY "rls_karyawan_clusters" ON "pdcs"."karyawan_clusters"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."notification_log" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."notification_log" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_notification" INTEGER NULL,
     "id_alert" INTEGER NULL,
@@ -199,13 +199,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."notification_log" (
     "sent_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."notification_log" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_notification_log" ON "legacy_pdcs_db"."notification_log";
-CREATE POLICY "rls_notification_log" ON "legacy_pdcs_db"."notification_log"
+ALTER TABLE "pdcs"."notification_log" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_notification_log" ON "pdcs"."notification_log";
+CREATE POLICY "rls_notification_log" ON "pdcs"."notification_log"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."pdcs_sessions" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."pdcs_sessions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_session" INTEGER NULL,
     "session_id" TEXT NULL,
@@ -218,13 +218,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."pdcs_sessions" (
     "ended_at" TIMESTAMPTZ NULL,
     "status" TEXT NULL
 );
-ALTER TABLE "legacy_pdcs_db"."pdcs_sessions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_pdcs_sessions" ON "legacy_pdcs_db"."pdcs_sessions";
-CREATE POLICY "rls_pdcs_sessions" ON "legacy_pdcs_db"."pdcs_sessions"
+ALTER TABLE "pdcs"."pdcs_sessions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_pdcs_sessions" ON "pdcs"."pdcs_sessions";
+CREATE POLICY "rls_pdcs_sessions" ON "pdcs"."pdcs_sessions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."pdcs_users" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."pdcs_users" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_user" INTEGER NULL,
     "username" TEXT NULL,
@@ -239,13 +239,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."pdcs_users" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."pdcs_users" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_pdcs_users" ON "legacy_pdcs_db"."pdcs_users";
-CREATE POLICY "rls_pdcs_users" ON "legacy_pdcs_db"."pdcs_users"
+ALTER TABLE "pdcs"."pdcs_users" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_pdcs_users" ON "pdcs"."pdcs_users";
+CREATE POLICY "rls_pdcs_users" ON "pdcs"."pdcs_users"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."personal_risk_scores" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."personal_risk_scores" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_score" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -255,13 +255,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."personal_risk_scores" (
     "past_incidents" INTEGER NULL,
     "last_calculated" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."personal_risk_scores" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_personal_risk_scores" ON "legacy_pdcs_db"."personal_risk_scores";
-CREATE POLICY "rls_personal_risk_scores" ON "legacy_pdcs_db"."personal_risk_scores"
+ALTER TABLE "pdcs"."personal_risk_scores" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_personal_risk_scores" ON "pdcs"."personal_risk_scores";
+CREATE POLICY "rls_personal_risk_scores" ON "pdcs"."personal_risk_scores"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."pinch_data" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."pinch_data" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_pinch" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -275,13 +275,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."pinch_data" (
     "risk_level" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."pinch_data" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_pinch_data" ON "legacy_pdcs_db"."pinch_data";
-CREATE POLICY "rls_pinch_data" ON "legacy_pdcs_db"."pinch_data"
+ALTER TABLE "pdcs"."pinch_data" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_pinch_data" ON "pdcs"."pinch_data";
+CREATE POLICY "rls_pinch_data" ON "pdcs"."pinch_data"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."safety_score" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."safety_score" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_score" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -295,13 +295,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."safety_score" (
     "risk_score_avg" NUMERIC(5,2) NULL,
     "last_updated" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."safety_score" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_safety_score" ON "legacy_pdcs_db"."safety_score";
-CREATE POLICY "rls_safety_score" ON "legacy_pdcs_db"."safety_score"
+ALTER TABLE "pdcs"."safety_score" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_safety_score" ON "pdcs"."safety_score";
+CREATE POLICY "rls_safety_score" ON "pdcs"."safety_score"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."spatial_hotspots" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."spatial_hotspots" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_hotspot" INTEGER NULL,
     "zona" TEXT NULL,
@@ -311,13 +311,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."spatial_hotspots" (
     "risk_weight" NUMERIC(5,2) NULL,
     "recorded_date" DATE NULL
 );
-ALTER TABLE "legacy_pdcs_db"."spatial_hotspots" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_spatial_hotspots" ON "legacy_pdcs_db"."spatial_hotspots";
-CREATE POLICY "rls_spatial_hotspots" ON "legacy_pdcs_db"."spatial_hotspots"
+ALTER TABLE "pdcs"."spatial_hotspots" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_spatial_hotspots" ON "pdcs"."spatial_hotspots";
+CREATE POLICY "rls_spatial_hotspots" ON "pdcs"."spatial_hotspots"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."users" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."users" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_user" INTEGER NULL,
     "username" TEXT NULL,
@@ -332,13 +332,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."users" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."users" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_users" ON "legacy_pdcs_db"."users";
-CREATE POLICY "rls_users" ON "legacy_pdcs_db"."users"
+ALTER TABLE "pdcs"."users" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_users" ON "pdcs"."users";
+CREATE POLICY "rls_users" ON "pdcs"."users"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";
-CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."wearable_data" (
+CREATE SCHEMA IF NOT EXISTS "pdcs";
+CREATE TABLE IF NOT EXISTS "pdcs"."wearable_data" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_wearable" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -354,13 +354,13 @@ CREATE TABLE IF NOT EXISTS "legacy_pdcs_db"."wearable_data" (
     "battery_level" INTEGER NULL,
     "recorded_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_pdcs_db"."wearable_data" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_wearable_data" ON "legacy_pdcs_db"."wearable_data";
-CREATE POLICY "rls_wearable_data" ON "legacy_pdcs_db"."wearable_data"
+ALTER TABLE "pdcs"."wearable_data" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_wearable_data" ON "pdcs"."wearable_data";
+CREATE POLICY "rls_wearable_data" ON "pdcs"."wearable_data"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_audit";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."audit_checklists" (
+CREATE SCHEMA IF NOT EXISTS "audit";
+CREATE TABLE IF NOT EXISTS "audit"."audit_checklists" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "audit_plan_id" INTEGER NULL,
@@ -371,13 +371,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."audit_checklists" (
     "reviewed_by" INTEGER NULL,
     "reviewed_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_audit"."audit_checklists" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_audit_checklists" ON "legacy_terasmyi_dummy_audit"."audit_checklists";
-CREATE POLICY "rls_audit_checklists" ON "legacy_terasmyi_dummy_audit"."audit_checklists"
+ALTER TABLE "audit"."audit_checklists" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_audit_checklists" ON "audit"."audit_checklists";
+CREATE POLICY "rls_audit_checklists" ON "audit"."audit_checklists"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_audit";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."audit_plans" (
+CREATE SCHEMA IF NOT EXISTS "audit";
+CREATE TABLE IF NOT EXISTS "audit"."audit_plans" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "audit_program_id" INTEGER NULL,
@@ -389,13 +389,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."audit_plans" (
     "status" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_audit"."audit_plans" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_audit_plans" ON "legacy_terasmyi_dummy_audit"."audit_plans";
-CREATE POLICY "rls_audit_plans" ON "legacy_terasmyi_dummy_audit"."audit_plans"
+ALTER TABLE "audit"."audit_plans" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_audit_plans" ON "audit"."audit_plans";
+CREATE POLICY "rls_audit_plans" ON "audit"."audit_plans"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_audit";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."audit_programs" (
+CREATE SCHEMA IF NOT EXISTS "audit";
+CREATE TABLE IF NOT EXISTS "audit"."audit_programs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "year" SMALLINT NULL,
@@ -404,13 +404,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."audit_programs" (
     "created_by" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_audit"."audit_programs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_audit_programs" ON "legacy_terasmyi_dummy_audit"."audit_programs";
-CREATE POLICY "rls_audit_programs" ON "legacy_terasmyi_dummy_audit"."audit_programs"
+ALTER TABLE "audit"."audit_programs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_audit_programs" ON "audit"."audit_programs";
+CREATE POLICY "rls_audit_programs" ON "audit"."audit_programs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_audit";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."audit_reports" (
+CREATE SCHEMA IF NOT EXISTS "audit";
+CREATE TABLE IF NOT EXISTS "audit"."audit_reports" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "audit_plan_id" INTEGER NULL,
@@ -424,13 +424,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."audit_reports" (
     "generated_by" INTEGER NULL,
     "generated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_audit"."audit_reports" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_audit_reports" ON "legacy_terasmyi_dummy_audit"."audit_reports";
-CREATE POLICY "rls_audit_reports" ON "legacy_terasmyi_dummy_audit"."audit_reports"
+ALTER TABLE "audit"."audit_reports" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_audit_reports" ON "audit"."audit_reports";
+CREATE POLICY "rls_audit_reports" ON "audit"."audit_reports"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_audit";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."evidence_documents" (
+CREATE SCHEMA IF NOT EXISTS "audit";
+CREATE TABLE IF NOT EXISTS "audit"."evidence_documents" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "clause_id" INTEGER NULL,
@@ -441,13 +441,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."evidence_documents" (
     "uploaded_at" TIMESTAMPTZ NULL,
     "status" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_audit"."evidence_documents" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_evidence_documents" ON "legacy_terasmyi_dummy_audit"."evidence_documents";
-CREATE POLICY "rls_evidence_documents" ON "legacy_terasmyi_dummy_audit"."evidence_documents"
+ALTER TABLE "audit"."evidence_documents" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_evidence_documents" ON "audit"."evidence_documents";
+CREATE POLICY "rls_evidence_documents" ON "audit"."evidence_documents"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_audit";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."iso_45001_clauses" (
+CREATE SCHEMA IF NOT EXISTS "audit";
+CREATE TABLE IF NOT EXISTS "audit"."iso_45001_clauses" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "clause_number" TEXT NULL,
@@ -456,13 +456,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."iso_45001_clauses" (
     "requirement" TEXT NULL,
     "evidence_required" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_audit"."iso_45001_clauses" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_iso_45001_clauses" ON "legacy_terasmyi_dummy_audit"."iso_45001_clauses";
-CREATE POLICY "rls_iso_45001_clauses" ON "legacy_terasmyi_dummy_audit"."iso_45001_clauses"
+ALTER TABLE "audit"."iso_45001_clauses" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_iso_45001_clauses" ON "audit"."iso_45001_clauses";
+CREATE POLICY "rls_iso_45001_clauses" ON "audit"."iso_45001_clauses"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_audit";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."nonconformities" (
+CREATE SCHEMA IF NOT EXISTS "audit";
+CREATE TABLE IF NOT EXISTS "audit"."nonconformities" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "audit_checklist_id" INTEGER NULL,
@@ -480,13 +480,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."nonconformities" (
     "verified_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_audit"."nonconformities" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_nonconformities" ON "legacy_terasmyi_dummy_audit"."nonconformities";
-CREATE POLICY "rls_nonconformities" ON "legacy_terasmyi_dummy_audit"."nonconformities"
+ALTER TABLE "audit"."nonconformities" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_nonconformities" ON "audit"."nonconformities";
+CREATE POLICY "rls_nonconformities" ON "audit"."nonconformities"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_audit";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."users" (
+CREATE SCHEMA IF NOT EXISTS "audit";
+CREATE TABLE IF NOT EXISTS "audit"."users" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "username" TEXT NULL,
@@ -496,13 +496,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_audit"."users" (
     "role" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_audit"."users" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_users" ON "legacy_terasmyi_dummy_audit"."users";
-CREATE POLICY "rls_users" ON "legacy_terasmyi_dummy_audit"."users"
+ALTER TABLE "audit"."users" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_users" ON "audit"."users";
+CREATE POLICY "rls_users" ON "audit"."users"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_alerts" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_alerts" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "contractor_id" INTEGER NULL,
@@ -519,13 +519,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_alerts" (
     "resolved_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_alerts" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_alerts" ON "legacy_terasmyi_dummy_csms"."csms_alerts";
-CREATE POLICY "rls_csms_alerts" ON "legacy_terasmyi_dummy_csms"."csms_alerts"
+ALTER TABLE "csms"."csms_alerts" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_alerts" ON "csms"."csms_alerts";
+CREATE POLICY "rls_csms_alerts" ON "csms"."csms_alerts"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_audit_findings" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_audit_findings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "audit_id" INTEGER NULL,
@@ -541,13 +541,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_audit_findings" (
     "closed_by" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_audit_findings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_audit_findings" ON "legacy_terasmyi_dummy_csms"."csms_audit_findings";
-CREATE POLICY "rls_csms_audit_findings" ON "legacy_terasmyi_dummy_csms"."csms_audit_findings"
+ALTER TABLE "csms"."csms_audit_findings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_audit_findings" ON "csms"."csms_audit_findings";
+CREATE POLICY "rls_csms_audit_findings" ON "csms"."csms_audit_findings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_audit_log" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_audit_log" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "user_id" INTEGER NULL,
@@ -558,13 +558,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_audit_log" (
     "ip_address" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_audit_log" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_audit_log" ON "legacy_terasmyi_dummy_csms"."csms_audit_log";
-CREATE POLICY "rls_csms_audit_log" ON "legacy_terasmyi_dummy_csms"."csms_audit_log"
+ALTER TABLE "csms"."csms_audit_log" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_audit_log" ON "csms"."csms_audit_log";
+CREATE POLICY "rls_csms_audit_log" ON "csms"."csms_audit_log"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_audit_schedules" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_audit_schedules" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "contractor_id" INTEGER NULL,
@@ -581,13 +581,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_audit_schedules" (
     "alert_overdue_sent" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_audit_schedules" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_audit_schedules" ON "legacy_terasmyi_dummy_csms"."csms_audit_schedules";
-CREATE POLICY "rls_csms_audit_schedules" ON "legacy_terasmyi_dummy_csms"."csms_audit_schedules"
+ALTER TABLE "csms"."csms_audit_schedules" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_audit_schedules" ON "csms"."csms_audit_schedules";
+CREATE POLICY "rls_csms_audit_schedules" ON "csms"."csms_audit_schedules"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_certificates" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_certificates" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "contractor_id" INTEGER NULL,
@@ -603,13 +603,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_certificates" (
     "generated_by" INTEGER NULL,
     "generated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_certificates" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_certificates" ON "legacy_terasmyi_dummy_csms"."csms_certificates";
-CREATE POLICY "rls_csms_certificates" ON "legacy_terasmyi_dummy_csms"."csms_certificates"
+ALTER TABLE "csms"."csms_certificates" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_certificates" ON "csms"."csms_certificates";
+CREATE POLICY "rls_csms_certificates" ON "csms"."csms_certificates"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_contractor_documents" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_contractor_documents" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "contractor_id" INTEGER NULL,
@@ -625,13 +625,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_contractor_documen
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_contractor_documents" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_contractor_documents" ON "legacy_terasmyi_dummy_csms"."csms_contractor_documents";
-CREATE POLICY "rls_csms_contractor_documents" ON "legacy_terasmyi_dummy_csms"."csms_contractor_documents"
+ALTER TABLE "csms"."csms_contractor_documents" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_contractor_documents" ON "csms"."csms_contractor_documents";
+CREATE POLICY "rls_csms_contractor_documents" ON "csms"."csms_contractor_documents"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_contractors" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_contractors" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "company_name" TEXT NULL,
@@ -661,13 +661,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_contractors" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_contractors" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_contractors" ON "legacy_terasmyi_dummy_csms"."csms_contractors";
-CREATE POLICY "rls_csms_contractors" ON "legacy_terasmyi_dummy_csms"."csms_contractors"
+ALTER TABLE "csms"."csms_contractors" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_contractors" ON "csms"."csms_contractors";
+CREATE POLICY "rls_csms_contractors" ON "csms"."csms_contractors"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_document_verifications" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_document_verifications" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "document_id" INTEGER NULL,
@@ -678,13 +678,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_document_verificat
     "verified_by" INTEGER NULL,
     "verified_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_document_verifications" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_document_verifications" ON "legacy_terasmyi_dummy_csms"."csms_document_verifications";
-CREATE POLICY "rls_csms_document_verifications" ON "legacy_terasmyi_dummy_csms"."csms_document_verifications"
+ALTER TABLE "csms"."csms_document_verifications" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_document_verifications" ON "csms"."csms_document_verifications";
+CREATE POLICY "rls_csms_document_verifications" ON "csms"."csms_document_verifications"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_ml_prediction_logs" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_ml_prediction_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "contractor_id" INTEGER NULL,
@@ -698,13 +698,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_ml_prediction_logs
     "features_snapshot" JSONB NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_ml_prediction_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_ml_prediction_logs" ON "legacy_terasmyi_dummy_csms"."csms_ml_prediction_logs";
-CREATE POLICY "rls_csms_ml_prediction_logs" ON "legacy_terasmyi_dummy_csms"."csms_ml_prediction_logs"
+ALTER TABLE "csms"."csms_ml_prediction_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_ml_prediction_logs" ON "csms"."csms_ml_prediction_logs";
+CREATE POLICY "rls_csms_ml_prediction_logs" ON "csms"."csms_ml_prediction_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_risk_snapshots" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_risk_snapshots" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "contractor_id" INTEGER NULL,
@@ -716,13 +716,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_risk_snapshots" (
     "snapshot_data" JSONB NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_risk_snapshots" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_risk_snapshots" ON "legacy_terasmyi_dummy_csms"."csms_risk_snapshots";
-CREATE POLICY "rls_csms_risk_snapshots" ON "legacy_terasmyi_dummy_csms"."csms_risk_snapshots"
+ALTER TABLE "csms"."csms_risk_snapshots" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_risk_snapshots" ON "csms"."csms_risk_snapshots";
+CREATE POLICY "rls_csms_risk_snapshots" ON "csms"."csms_risk_snapshots"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_csms";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_sensor_readings" (
+CREATE SCHEMA IF NOT EXISTS "csms";
+CREATE TABLE IF NOT EXISTS "csms"."csms_sensor_readings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "contractor_id" INTEGER NULL,
@@ -737,13 +737,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_csms"."csms_sensor_readings" (
     "noise_db" NUMERIC(5,1) NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_csms"."csms_sensor_readings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_csms_sensor_readings" ON "legacy_terasmyi_dummy_csms"."csms_sensor_readings";
-CREATE POLICY "rls_csms_sensor_readings" ON "legacy_terasmyi_dummy_csms"."csms_sensor_readings"
+ALTER TABLE "csms"."csms_sensor_readings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_csms_sensor_readings" ON "csms"."csms_sensor_readings";
+CREATE POLICY "rls_csms_sensor_readings" ON "csms"."csms_sensor_readings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."lms_course_assignments" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."lms_course_assignments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -753,39 +753,39 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."lms_course_assign
     "status" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."lms_course_assignments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_lms_course_assignments" ON "legacy_terasmyi_dummy_e_learning"."lms_course_assignments";
-CREATE POLICY "rls_lms_course_assignments" ON "legacy_terasmyi_dummy_e_learning"."lms_course_assignments"
+ALTER TABLE "lms"."lms_course_assignments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_lms_course_assignments" ON "lms"."lms_course_assignments";
+CREATE POLICY "rls_lms_course_assignments" ON "lms"."lms_course_assignments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."lms_site_settings" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."lms_site_settings" (
     "_zh_tenant_id" UUID NOT NULL,
     "setting_key" TEXT NULL,
     "setting_value" TEXT NULL,
     "updated_by" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."lms_site_settings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_lms_site_settings" ON "legacy_terasmyi_dummy_e_learning"."lms_site_settings";
-CREATE POLICY "rls_lms_site_settings" ON "legacy_terasmyi_dummy_e_learning"."lms_site_settings"
+ALTER TABLE "lms"."lms_site_settings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_lms_site_settings" ON "lms"."lms_site_settings";
+CREATE POLICY "rls_lms_site_settings" ON "lms"."lms_site_settings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."participant_password_resets" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."participant_password_resets" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_reset" INTEGER NULL,
     "id_participant" INTEGER NULL,
     "token" TEXT NULL,
     "expires_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."participant_password_resets" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_participant_password_resets" ON "legacy_terasmyi_dummy_e_learning"."participant_password_resets";
-CREATE POLICY "rls_participant_password_resets" ON "legacy_terasmyi_dummy_e_learning"."participant_password_resets"
+ALTER TABLE "lms"."participant_password_resets" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_participant_password_resets" ON "lms"."participant_password_resets";
+CREATE POLICY "rls_participant_password_resets" ON "lms"."participant_password_resets"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."trainer_users" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."trainer_users" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_trainer" INTEGER NULL,
     "full_name" TEXT NULL,
@@ -796,13 +796,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."trainer_users" (
     "last_login" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."trainer_users" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_trainer_users" ON "legacy_terasmyi_dummy_e_learning"."trainer_users";
-CREATE POLICY "rls_trainer_users" ON "legacy_terasmyi_dummy_e_learning"."trainer_users"
+ALTER TABLE "lms"."trainer_users" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_trainer_users" ON "lms"."trainer_users";
+CREATE POLICY "rls_trainer_users" ON "lms"."trainer_users"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_certificates" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."training_certificates" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_certificate" INTEGER NULL,
     "id_participant" INTEGER NULL,
@@ -813,13 +813,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_certific
     "file_path" TEXT NULL,
     "synced_to_k3" SMALLINT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."training_certificates" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_certificates" ON "legacy_terasmyi_dummy_e_learning"."training_certificates";
-CREATE POLICY "rls_training_certificates" ON "legacy_terasmyi_dummy_e_learning"."training_certificates"
+ALTER TABLE "lms"."training_certificates" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_certificates" ON "lms"."training_certificates";
+CREATE POLICY "rls_training_certificates" ON "lms"."training_certificates"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_courses" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."training_courses" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_course" INTEGER NULL,
     "course_code" TEXT NULL,
@@ -838,13 +838,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_courses"
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."training_courses" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_courses" ON "legacy_terasmyi_dummy_e_learning"."training_courses";
-CREATE POLICY "rls_training_courses" ON "legacy_terasmyi_dummy_e_learning"."training_courses"
+ALTER TABLE "lms"."training_courses" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_courses" ON "lms"."training_courses";
+CREATE POLICY "rls_training_courses" ON "lms"."training_courses"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_enrollments" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."training_enrollments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_enrollment" INTEGER NULL,
     "id_participant" INTEGER NULL,
@@ -854,13 +854,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_enrollme
     "status" TEXT NULL,
     "completed_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."training_enrollments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_enrollments" ON "legacy_terasmyi_dummy_e_learning"."training_enrollments";
-CREATE POLICY "rls_training_enrollments" ON "legacy_terasmyi_dummy_e_learning"."training_enrollments"
+ALTER TABLE "lms"."training_enrollments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_enrollments" ON "lms"."training_enrollments";
+CREATE POLICY "rls_training_enrollments" ON "lms"."training_enrollments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_lesson_progress" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."training_lesson_progress" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_progress" INTEGER NULL,
     "id_enrollment" INTEGER NULL,
@@ -869,13 +869,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_lesson_p
     "watch_time" INTEGER NULL,
     "completed_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."training_lesson_progress" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_lesson_progress" ON "legacy_terasmyi_dummy_e_learning"."training_lesson_progress";
-CREATE POLICY "rls_training_lesson_progress" ON "legacy_terasmyi_dummy_e_learning"."training_lesson_progress"
+ALTER TABLE "lms"."training_lesson_progress" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_lesson_progress" ON "lms"."training_lesson_progress";
+CREATE POLICY "rls_training_lesson_progress" ON "lms"."training_lesson_progress"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_lessons" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."training_lessons" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_lesson" INTEGER NULL,
     "id_course" INTEGER NULL,
@@ -885,13 +885,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_lessons"
     "lesson_order" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."training_lessons" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_lessons" ON "legacy_terasmyi_dummy_e_learning"."training_lessons";
-CREATE POLICY "rls_training_lessons" ON "legacy_terasmyi_dummy_e_learning"."training_lessons"
+ALTER TABLE "lms"."training_lessons" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_lessons" ON "lms"."training_lessons";
+CREATE POLICY "rls_training_lessons" ON "lms"."training_lessons"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_participants" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."training_participants" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_participant" INTEGER NULL,
     "participant_code" TEXT NULL,
@@ -906,13 +906,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_particip
     "last_login" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."training_participants" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_participants" ON "legacy_terasmyi_dummy_e_learning"."training_participants";
-CREATE POLICY "rls_training_participants" ON "legacy_terasmyi_dummy_e_learning"."training_participants"
+ALTER TABLE "lms"."training_participants" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_participants" ON "lms"."training_participants";
+CREATE POLICY "rls_training_participants" ON "lms"."training_participants"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_quiz_attempts" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."training_quiz_attempts" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_attempt" INTEGER NULL,
     "id_enrollment" INTEGER NULL,
@@ -924,13 +924,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_quiz_att
     "passed" SMALLINT NULL,
     "attempted_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."training_quiz_attempts" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_quiz_attempts" ON "legacy_terasmyi_dummy_e_learning"."training_quiz_attempts";
-CREATE POLICY "rls_training_quiz_attempts" ON "legacy_terasmyi_dummy_e_learning"."training_quiz_attempts"
+ALTER TABLE "lms"."training_quiz_attempts" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_quiz_attempts" ON "lms"."training_quiz_attempts";
+CREATE POLICY "rls_training_quiz_attempts" ON "lms"."training_quiz_attempts"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_e_learning";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_quiz_questions" (
+CREATE SCHEMA IF NOT EXISTS "lms";
+CREATE TABLE IF NOT EXISTS "lms"."training_quiz_questions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_question" INTEGER NULL,
     "id_course" INTEGER NULL,
@@ -941,13 +941,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_e_learning"."training_quiz_que
     "option_d" TEXT NULL,
     "correct_option" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_e_learning"."training_quiz_questions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_quiz_questions" ON "legacy_terasmyi_dummy_e_learning"."training_quiz_questions";
-CREATE POLICY "rls_training_quiz_questions" ON "legacy_terasmyi_dummy_e_learning"."training_quiz_questions"
+ALTER TABLE "lms"."training_quiz_questions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_quiz_questions" ON "lms"."training_quiz_questions";
+CREATE POLICY "rls_training_quiz_questions" ON "lms"."training_quiz_questions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."attendance" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."attendance" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_attendance" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -976,13 +976,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."attendance" (
     "source" TEXT NULL,
     "import_id" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."attendance" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_attendance" ON "legacy_terasmyi_dummy_hris"."attendance";
-CREATE POLICY "rls_attendance" ON "legacy_terasmyi_dummy_hris"."attendance"
+ALTER TABLE "hrms"."attendance" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_attendance" ON "hrms"."attendance";
+CREATE POLICY "rls_attendance" ON "hrms"."attendance"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."attendance_devices" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."attendance_devices" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_device" INTEGER NULL,
     "serial_number" TEXT NULL,
@@ -996,13 +996,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."attendance_devices" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."attendance_devices" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_attendance_devices" ON "legacy_terasmyi_dummy_hris"."attendance_devices";
-CREATE POLICY "rls_attendance_devices" ON "legacy_terasmyi_dummy_hris"."attendance_devices"
+ALTER TABLE "hrms"."attendance_devices" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_attendance_devices" ON "hrms"."attendance_devices";
+CREATE POLICY "rls_attendance_devices" ON "hrms"."attendance_devices"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."attendance_security_logs" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."attendance_security_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1013,13 +1013,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."attendance_security_log
     "device_info" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."attendance_security_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_attendance_security_logs" ON "legacy_terasmyi_dummy_hris"."attendance_security_logs";
-CREATE POLICY "rls_attendance_security_logs" ON "legacy_terasmyi_dummy_hris"."attendance_security_logs"
+ALTER TABLE "hrms"."attendance_security_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_attendance_security_logs" ON "hrms"."attendance_security_logs";
+CREATE POLICY "rls_attendance_security_logs" ON "hrms"."attendance_security_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."attendance_settings" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."attendance_settings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "setting_key" TEXT NULL,
@@ -1028,13 +1028,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."attendance_settings" (
     "updated_by" INTEGER NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."attendance_settings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_attendance_settings" ON "legacy_terasmyi_dummy_hris"."attendance_settings";
-CREATE POLICY "rls_attendance_settings" ON "legacy_terasmyi_dummy_hris"."attendance_settings"
+ALTER TABLE "hrms"."attendance_settings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_attendance_settings" ON "hrms"."attendance_settings";
+CREATE POLICY "rls_attendance_settings" ON "hrms"."attendance_settings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."blacklist_karyawan" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."blacklist_karyawan" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "nik" TEXT NULL,
@@ -1043,13 +1043,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."blacklist_karyawan" (
     "tanggal_blacklist" TIMESTAMPTZ NULL,
     "dibuat_oleh" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."blacklist_karyawan" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_blacklist_karyawan" ON "legacy_terasmyi_dummy_hris"."blacklist_karyawan";
-CREATE POLICY "rls_blacklist_karyawan" ON "legacy_terasmyi_dummy_hris"."blacklist_karyawan"
+ALTER TABLE "hrms"."blacklist_karyawan" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_blacklist_karyawan" ON "hrms"."blacklist_karyawan";
+CREATE POLICY "rls_blacklist_karyawan" ON "hrms"."blacklist_karyawan"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."catatan_punishment_sp" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."catatan_punishment_sp" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "nomor_surat" TEXT NULL,
@@ -1082,13 +1082,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."catatan_punishment_sp" 
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."catatan_punishment_sp" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_catatan_punishment_sp" ON "legacy_terasmyi_dummy_hris"."catatan_punishment_sp";
-CREATE POLICY "rls_catatan_punishment_sp" ON "legacy_terasmyi_dummy_hris"."catatan_punishment_sp"
+ALTER TABLE "hrms"."catatan_punishment_sp" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_catatan_punishment_sp" ON "hrms"."catatan_punishment_sp";
+CREATE POLICY "rls_catatan_punishment_sp" ON "hrms"."catatan_punishment_sp"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."employee_salary" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."employee_salary" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1103,13 +1103,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."employee_salary" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."employee_salary" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_employee_salary" ON "legacy_terasmyi_dummy_hris"."employee_salary";
-CREATE POLICY "rls_employee_salary" ON "legacy_terasmyi_dummy_hris"."employee_salary"
+ALTER TABLE "hrms"."employee_salary" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_employee_salary" ON "hrms"."employee_salary";
+CREATE POLICY "rls_employee_salary" ON "hrms"."employee_salary"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."face_encodings" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."face_encodings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1122,13 +1122,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."face_encodings" (
     "last_used_at" TIMESTAMPTZ NULL,
     "is_active" SMALLINT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."face_encodings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_face_encodings" ON "legacy_terasmyi_dummy_hris"."face_encodings";
-CREATE POLICY "rls_face_encodings" ON "legacy_terasmyi_dummy_hris"."face_encodings"
+ALTER TABLE "hrms"."face_encodings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_face_encodings" ON "hrms"."face_encodings";
+CREATE POLICY "rls_face_encodings" ON "hrms"."face_encodings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."face_verification_logs" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."face_verification_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "id_karyawan" INTEGER NULL,
@@ -1141,13 +1141,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."face_verification_logs"
     "user_agent" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."face_verification_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_face_verification_logs" ON "legacy_terasmyi_dummy_hris"."face_verification_logs";
-CREATE POLICY "rls_face_verification_logs" ON "legacy_terasmyi_dummy_hris"."face_verification_logs"
+ALTER TABLE "hrms"."face_verification_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_face_verification_logs" ON "hrms"."face_verification_logs";
+CREATE POLICY "rls_face_verification_logs" ON "hrms"."face_verification_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."fingerprint_imports" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."fingerprint_imports" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "filename" TEXT NULL,
@@ -1156,13 +1156,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."fingerprint_imports" (
     "total_records" INTEGER NULL,
     "status" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."fingerprint_imports" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_fingerprint_imports" ON "legacy_terasmyi_dummy_hris"."fingerprint_imports";
-CREATE POLICY "rls_fingerprint_imports" ON "legacy_terasmyi_dummy_hris"."fingerprint_imports"
+ALTER TABLE "hrms"."fingerprint_imports" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_fingerprint_imports" ON "hrms"."fingerprint_imports";
+CREATE POLICY "rls_fingerprint_imports" ON "hrms"."fingerprint_imports"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_access_grants" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_access_grants" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -1175,13 +1175,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_access_grants" (
     "approved_by" TEXT NULL,
     "approved_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_access_grants" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_access_grants" ON "legacy_terasmyi_dummy_hris"."hris_access_grants";
-CREATE POLICY "rls_hris_access_grants" ON "legacy_terasmyi_dummy_hris"."hris_access_grants"
+ALTER TABLE "hrms"."hris_access_grants" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_access_grants" ON "hrms"."hris_access_grants";
+CREATE POLICY "rls_hris_access_grants" ON "hrms"."hris_access_grants"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_announcements" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_announcements" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "title" TEXT NULL,
@@ -1195,13 +1195,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_announcements" (
     "author_name" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_announcements" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_announcements" ON "legacy_terasmyi_dummy_hris"."hris_announcements";
-CREATE POLICY "rls_hris_announcements" ON "legacy_terasmyi_dummy_hris"."hris_announcements"
+ALTER TABLE "hrms"."hris_announcements" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_announcements" ON "hrms"."hris_announcements";
+CREATE POLICY "rls_hris_announcements" ON "hrms"."hris_announcements"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_awards" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_awards" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "certificate_no" TEXT NULL,
@@ -1215,13 +1215,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_awards" (
     "awarded_date" DATE NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_awards" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_awards" ON "legacy_terasmyi_dummy_hris"."hris_awards";
-CREATE POLICY "rls_hris_awards" ON "legacy_terasmyi_dummy_hris"."hris_awards"
+ALTER TABLE "hrms"."hris_awards" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_awards" ON "hrms"."hris_awards";
+CREATE POLICY "rls_hris_awards" ON "hrms"."hris_awards"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_calendar_lists" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_calendar_lists" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -1232,13 +1232,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_calendar_lists" (
     "sort_order" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_calendar_lists" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_calendar_lists" ON "legacy_terasmyi_dummy_hris"."hris_calendar_lists";
-CREATE POLICY "rls_hris_calendar_lists" ON "legacy_terasmyi_dummy_hris"."hris_calendar_lists"
+ALTER TABLE "hrms"."hris_calendar_lists" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_calendar_lists" ON "hrms"."hris_calendar_lists";
+CREATE POLICY "rls_hris_calendar_lists" ON "hrms"."hris_calendar_lists"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_calendar_reminders" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_calendar_reminders" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -1252,13 +1252,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_calendar_reminders
     "completed_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_calendar_reminders" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_calendar_reminders" ON "legacy_terasmyi_dummy_hris"."hris_calendar_reminders";
-CREATE POLICY "rls_hris_calendar_reminders" ON "legacy_terasmyi_dummy_hris"."hris_calendar_reminders"
+ALTER TABLE "hrms"."hris_calendar_reminders" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_calendar_reminders" ON "hrms"."hris_calendar_reminders";
+CREATE POLICY "rls_hris_calendar_reminders" ON "hrms"."hris_calendar_reminders"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_calendar_tasks" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_calendar_tasks" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "list_id" INTEGER NULL,
@@ -1280,13 +1280,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_calendar_tasks" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_calendar_tasks" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_calendar_tasks" ON "legacy_terasmyi_dummy_hris"."hris_calendar_tasks";
-CREATE POLICY "rls_hris_calendar_tasks" ON "legacy_terasmyi_dummy_hris"."hris_calendar_tasks"
+ALTER TABLE "hrms"."hris_calendar_tasks" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_calendar_tasks" ON "hrms"."hris_calendar_tasks";
+CREATE POLICY "rls_hris_calendar_tasks" ON "hrms"."hris_calendar_tasks"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_classification_promotions" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_classification_promotions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1319,13 +1319,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_classification_pro
     "reject_reason" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_classification_promotions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_classification_promotions" ON "legacy_terasmyi_dummy_hris"."hris_classification_promotions";
-CREATE POLICY "rls_hris_classification_promotions" ON "legacy_terasmyi_dummy_hris"."hris_classification_promotions"
+ALTER TABLE "hrms"."hris_classification_promotions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_classification_promotions" ON "hrms"."hris_classification_promotions";
+CREATE POLICY "rls_hris_classification_promotions" ON "hrms"."hris_classification_promotions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_clients" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_clients" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "client_name" TEXT NULL,
@@ -1339,13 +1339,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_clients" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_clients" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_clients" ON "legacy_terasmyi_dummy_hris"."hris_clients";
-CREATE POLICY "rls_hris_clients" ON "legacy_terasmyi_dummy_hris"."hris_clients"
+ALTER TABLE "hrms"."hris_clients" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_clients" ON "hrms"."hris_clients";
+CREATE POLICY "rls_hris_clients" ON "hrms"."hris_clients"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_company_profile" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_company_profile" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "company_name" TEXT NULL,
@@ -1360,13 +1360,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_company_profile" (
     "updated_by" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_company_profile" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_company_profile" ON "legacy_terasmyi_dummy_hris"."hris_company_profile";
-CREATE POLICY "rls_hris_company_profile" ON "legacy_terasmyi_dummy_hris"."hris_company_profile"
+ALTER TABLE "hrms"."hris_company_profile" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_company_profile" ON "hrms"."hris_company_profile";
+CREATE POLICY "rls_hris_company_profile" ON "hrms"."hris_company_profile"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_credit_score_ledger" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_credit_score_ledger" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1376,13 +1376,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_credit_score_ledge
     "description" TEXT NULL,
     "recorded_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_credit_score_ledger" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_credit_score_ledger" ON "legacy_terasmyi_dummy_hris"."hris_credit_score_ledger";
-CREATE POLICY "rls_hris_credit_score_ledger" ON "legacy_terasmyi_dummy_hris"."hris_credit_score_ledger"
+ALTER TABLE "hrms"."hris_credit_score_ledger" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_credit_score_ledger" ON "hrms"."hris_credit_score_ledger";
+CREATE POLICY "rls_hris_credit_score_ledger" ON "hrms"."hris_credit_score_ledger"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_employee_rosters" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_employee_rosters" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1393,13 +1393,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_employee_rosters" 
     "is_active" SMALLINT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_employee_rosters" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_employee_rosters" ON "legacy_terasmyi_dummy_hris"."hris_employee_rosters";
-CREATE POLICY "rls_hris_employee_rosters" ON "legacy_terasmyi_dummy_hris"."hris_employee_rosters"
+ALTER TABLE "hrms"."hris_employee_rosters" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_employee_rosters" ON "hrms"."hris_employee_rosters";
+CREATE POLICY "rls_hris_employee_rosters" ON "hrms"."hris_employee_rosters"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_holidays" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_holidays" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "name" TEXT NULL,
@@ -1409,13 +1409,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_holidays" (
     "is_optional" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_holidays" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_holidays" ON "legacy_terasmyi_dummy_hris"."hris_holidays";
-CREATE POLICY "rls_hris_holidays" ON "legacy_terasmyi_dummy_hris"."hris_holidays"
+ALTER TABLE "hrms"."hris_holidays" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_holidays" ON "hrms"."hris_holidays";
+CREATE POLICY "rls_hris_holidays" ON "hrms"."hris_holidays"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_leave_bank_ledger" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_leave_bank_ledger" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1426,13 +1426,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_leave_bank_ledger"
     "approved_by" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_leave_bank_ledger" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_leave_bank_ledger" ON "legacy_terasmyi_dummy_hris"."hris_leave_bank_ledger";
-CREATE POLICY "rls_hris_leave_bank_ledger" ON "legacy_terasmyi_dummy_hris"."hris_leave_bank_ledger"
+ALTER TABLE "hrms"."hris_leave_bank_ledger" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_leave_bank_ledger" ON "hrms"."hris_leave_bank_ledger";
+CREATE POLICY "rls_hris_leave_bank_ledger" ON "hrms"."hris_leave_bank_ledger"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_mcu_records" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_mcu_records" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_mcu" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1458,13 +1458,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_mcu_records" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_mcu_records" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_mcu_records" ON "legacy_terasmyi_dummy_hris"."hris_mcu_records";
-CREATE POLICY "rls_hris_mcu_records" ON "legacy_terasmyi_dummy_hris"."hris_mcu_records"
+ALTER TABLE "hrms"."hris_mcu_records" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_mcu_records" ON "hrms"."hris_mcu_records";
+CREATE POLICY "rls_hris_mcu_records" ON "hrms"."hris_mcu_records"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_media_files" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_media_files" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "file_name" TEXT NULL,
@@ -1478,13 +1478,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_media_files" (
     "download_count" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_media_files" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_media_files" ON "legacy_terasmyi_dummy_hris"."hris_media_files";
-CREATE POLICY "rls_hris_media_files" ON "legacy_terasmyi_dummy_hris"."hris_media_files"
+ALTER TABLE "hrms"."hris_media_files" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_media_files" ON "hrms"."hris_media_files";
+CREATE POLICY "rls_hris_media_files" ON "hrms"."hris_media_files"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_presales_tenders" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_presales_tenders" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "quote_no" TEXT NULL,
@@ -1505,13 +1505,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_presales_tenders" 
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_presales_tenders" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_presales_tenders" ON "legacy_terasmyi_dummy_hris"."hris_presales_tenders";
-CREATE POLICY "rls_hris_presales_tenders" ON "legacy_terasmyi_dummy_hris"."hris_presales_tenders"
+ALTER TABLE "hrms"."hris_presales_tenders" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_presales_tenders" ON "hrms"."hris_presales_tenders";
+CREATE POLICY "rls_hris_presales_tenders" ON "hrms"."hris_presales_tenders"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_project_milestones" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_project_milestones" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -1521,13 +1521,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_project_milestones
     "sort_order" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_project_milestones" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_project_milestones" ON "legacy_terasmyi_dummy_hris"."hris_project_milestones";
-CREATE POLICY "rls_hris_project_milestones" ON "legacy_terasmyi_dummy_hris"."hris_project_milestones"
+ALTER TABLE "hrms"."hris_project_milestones" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_project_milestones" ON "hrms"."hris_project_milestones";
+CREATE POLICY "rls_hris_project_milestones" ON "hrms"."hris_project_milestones"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_roster_patterns" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_roster_patterns" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "code" TEXT NULL,
@@ -1543,13 +1543,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_roster_patterns" (
     "allow_leave_banking" SMALLINT NULL,
     "description" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_roster_patterns" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_roster_patterns" ON "legacy_terasmyi_dummy_hris"."hris_roster_patterns";
-CREATE POLICY "rls_hris_roster_patterns" ON "legacy_terasmyi_dummy_hris"."hris_roster_patterns"
+ALTER TABLE "hrms"."hris_roster_patterns" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_roster_patterns" ON "hrms"."hris_roster_patterns";
+CREATE POLICY "rls_hris_roster_patterns" ON "hrms"."hris_roster_patterns"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_tasks" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."hris_tasks" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "title" TEXT NULL,
@@ -1562,13 +1562,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."hris_tasks" (
     "progress_pct" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."hris_tasks" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hris_tasks" ON "legacy_terasmyi_dummy_hris"."hris_tasks";
-CREATE POLICY "rls_hris_tasks" ON "legacy_terasmyi_dummy_hris"."hris_tasks"
+ALTER TABLE "hrms"."hris_tasks" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hris_tasks" ON "hrms"."hris_tasks";
+CREATE POLICY "rls_hris_tasks" ON "hrms"."hris_tasks"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."kandidat" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "nama_lengkap" TEXT NULL,
@@ -1602,13 +1602,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat" (
     "foto_ktp_path" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."kandidat" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kandidat" ON "legacy_terasmyi_dummy_hris"."kandidat";
-CREATE POLICY "rls_kandidat" ON "legacy_terasmyi_dummy_hris"."kandidat"
+ALTER TABLE "hrms"."kandidat" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kandidat" ON "hrms"."kandidat";
+CREATE POLICY "rls_kandidat" ON "hrms"."kandidat"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_certification" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."kandidat_certification" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_kandidat" INTEGER NULL,
@@ -1617,13 +1617,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_certification"
     "cert_desc" TEXT NULL,
     "expiry_date" DATE NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."kandidat_certification" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kandidat_certification" ON "legacy_terasmyi_dummy_hris"."kandidat_certification";
-CREATE POLICY "rls_kandidat_certification" ON "legacy_terasmyi_dummy_hris"."kandidat_certification"
+ALTER TABLE "hrms"."kandidat_certification" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kandidat_certification" ON "hrms"."kandidat_certification";
+CREATE POLICY "rls_kandidat_certification" ON "hrms"."kandidat_certification"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_documents" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."kandidat_documents" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_kandidat" INTEGER NULL,
@@ -1632,13 +1632,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_documents" (
     "original_name" TEXT NULL,
     "upload_date" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."kandidat_documents" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kandidat_documents" ON "legacy_terasmyi_dummy_hris"."kandidat_documents";
-CREATE POLICY "rls_kandidat_documents" ON "legacy_terasmyi_dummy_hris"."kandidat_documents"
+ALTER TABLE "hrms"."kandidat_documents" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kandidat_documents" ON "hrms"."kandidat_documents";
+CREATE POLICY "rls_kandidat_documents" ON "hrms"."kandidat_documents"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_education" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."kandidat_education" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_kandidat" INTEGER NULL,
@@ -1650,13 +1650,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_education" (
     "start_year" INTEGER NULL,
     "end_year" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."kandidat_education" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kandidat_education" ON "legacy_terasmyi_dummy_hris"."kandidat_education";
-CREATE POLICY "rls_kandidat_education" ON "legacy_terasmyi_dummy_hris"."kandidat_education"
+ALTER TABLE "hrms"."kandidat_education" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kandidat_education" ON "hrms"."kandidat_education";
+CREATE POLICY "rls_kandidat_education" ON "hrms"."kandidat_education"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_experience" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."kandidat_experience" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_kandidat" INTEGER NULL,
@@ -1668,13 +1668,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_experience" (
     "currency" TEXT NULL,
     "last_salary" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."kandidat_experience" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kandidat_experience" ON "legacy_terasmyi_dummy_hris"."kandidat_experience";
-CREATE POLICY "rls_kandidat_experience" ON "legacy_terasmyi_dummy_hris"."kandidat_experience"
+ALTER TABLE "hrms"."kandidat_experience" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kandidat_experience" ON "hrms"."kandidat_experience";
+CREATE POLICY "rls_kandidat_experience" ON "hrms"."kandidat_experience"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_language" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."kandidat_language" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_kandidat" INTEGER NULL,
@@ -1684,13 +1684,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_language" (
     "listening_prof" TEXT NULL,
     "speaking_prof" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."kandidat_language" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kandidat_language" ON "legacy_terasmyi_dummy_hris"."kandidat_language";
-CREATE POLICY "rls_kandidat_language" ON "legacy_terasmyi_dummy_hris"."kandidat_language"
+ALTER TABLE "hrms"."kandidat_language" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kandidat_language" ON "hrms"."kandidat_language";
+CREATE POLICY "rls_kandidat_language" ON "hrms"."kandidat_language"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_organization" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."kandidat_organization" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_kandidat" INTEGER NULL,
@@ -1700,13 +1700,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."kandidat_organization" 
     "end_year" INTEGER NULL,
     "description" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."kandidat_organization" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kandidat_organization" ON "legacy_terasmyi_dummy_hris"."kandidat_organization";
-CREATE POLICY "rls_kandidat_organization" ON "legacy_terasmyi_dummy_hris"."kandidat_organization"
+ALTER TABLE "hrms"."kandidat_organization" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kandidat_organization" ON "hrms"."kandidat_organization";
+CREATE POLICY "rls_kandidat_organization" ON "hrms"."kandidat_organization"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."karyawan_baru" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."karyawan_baru" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_karyawan" INTEGER NULL,
     "id_pegawai" TEXT NULL,
@@ -1769,13 +1769,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."karyawan_baru" (
     "updated_by" TEXT NULL,
     "pengalaman_kerja" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."karyawan_baru" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_karyawan_baru" ON "legacy_terasmyi_dummy_hris"."karyawan_baru";
-CREATE POLICY "rls_karyawan_baru" ON "legacy_terasmyi_dummy_hris"."karyawan_baru"
+ALTER TABLE "hrms"."karyawan_baru" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_karyawan_baru" ON "hrms"."karyawan_baru";
+CREATE POLICY "rls_karyawan_baru" ON "hrms"."karyawan_baru"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."karyawan_project_assignments" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."karyawan_project_assignments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1788,13 +1788,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."karyawan_project_assign
     "status" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."karyawan_project_assignments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_karyawan_project_assignments" ON "legacy_terasmyi_dummy_hris"."karyawan_project_assignments";
-CREATE POLICY "rls_karyawan_project_assignments" ON "legacy_terasmyi_dummy_hris"."karyawan_project_assignments"
+ALTER TABLE "hrms"."karyawan_project_assignments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_karyawan_project_assignments" ON "hrms"."karyawan_project_assignments";
+CREATE POLICY "rls_karyawan_project_assignments" ON "hrms"."karyawan_project_assignments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."lamaran" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."lamaran" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_kandidat" INTEGER NULL,
@@ -1805,13 +1805,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."lamaran" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."lamaran" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_lamaran" ON "legacy_terasmyi_dummy_hris"."lamaran";
-CREATE POLICY "rls_lamaran" ON "legacy_terasmyi_dummy_hris"."lamaran"
+ALTER TABLE "hrms"."lamaran" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_lamaran" ON "hrms"."lamaran";
+CREATE POLICY "rls_lamaran" ON "hrms"."lamaran"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."leave_balances" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."leave_balances" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_balance" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1825,13 +1825,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."leave_balances" (
     "remaining_tahunan" INTEGER NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."leave_balances" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_leave_balances" ON "legacy_terasmyi_dummy_hris"."leave_balances";
-CREATE POLICY "rls_leave_balances" ON "legacy_terasmyi_dummy_hris"."leave_balances"
+ALTER TABLE "hrms"."leave_balances" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_leave_balances" ON "hrms"."leave_balances";
+CREATE POLICY "rls_leave_balances" ON "hrms"."leave_balances"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."leave_requests" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."leave_requests" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_leave" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1847,13 +1847,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."leave_requests" (
     "rejection_reason" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."leave_requests" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_leave_requests" ON "legacy_terasmyi_dummy_hris"."leave_requests";
-CREATE POLICY "rls_leave_requests" ON "legacy_terasmyi_dummy_hris"."leave_requests"
+ALTER TABLE "hrms"."leave_requests" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_leave_requests" ON "hrms"."leave_requests";
+CREATE POLICY "rls_leave_requests" ON "hrms"."leave_requests"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."lowongan" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."lowongan" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "posisi" TEXT NULL,
@@ -1873,13 +1873,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."lowongan" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."lowongan" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_lowongan" ON "legacy_terasmyi_dummy_hris"."lowongan";
-CREATE POLICY "rls_lowongan" ON "legacy_terasmyi_dummy_hris"."lowongan"
+ALTER TABLE "hrms"."lowongan" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_lowongan" ON "hrms"."lowongan";
+CREATE POLICY "rls_lowongan" ON "hrms"."lowongan"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."lowongan_translations" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."lowongan_translations" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_lowongan" INTEGER NULL,
@@ -1897,13 +1897,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."lowongan_translations" 
     "is_manual" SMALLINT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."lowongan_translations" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_lowongan_translations" ON "legacy_terasmyi_dummy_hris"."lowongan_translations";
-CREATE POLICY "rls_lowongan_translations" ON "legacy_terasmyi_dummy_hris"."lowongan_translations"
+ALTER TABLE "hrms"."lowongan_translations" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_lowongan_translations" ON "hrms"."lowongan_translations";
+CREATE POLICY "rls_lowongan_translations" ON "hrms"."lowongan_translations"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."overtime_requests" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."overtime_requests" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -1917,13 +1917,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."overtime_requests" (
     "approved_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."overtime_requests" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_overtime_requests" ON "legacy_terasmyi_dummy_hris"."overtime_requests";
-CREATE POLICY "rls_overtime_requests" ON "legacy_terasmyi_dummy_hris"."overtime_requests"
+ALTER TABLE "hrms"."overtime_requests" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_overtime_requests" ON "hrms"."overtime_requests";
+CREATE POLICY "rls_overtime_requests" ON "hrms"."overtime_requests"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."payroll_details" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."payroll_details" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_payroll_run" INTEGER NULL,
@@ -1950,13 +1950,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."payroll_details" (
     "jam_lembur" NUMERIC(6,2) NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."payroll_details" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_payroll_details" ON "legacy_terasmyi_dummy_hris"."payroll_details";
-CREATE POLICY "rls_payroll_details" ON "legacy_terasmyi_dummy_hris"."payroll_details"
+ALTER TABLE "hrms"."payroll_details" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_payroll_details" ON "hrms"."payroll_details";
+CREATE POLICY "rls_payroll_details" ON "hrms"."payroll_details"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."payroll_runs" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."payroll_runs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "periode" TEXT NULL,
@@ -1971,13 +1971,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."payroll_runs" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."payroll_runs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_payroll_runs" ON "legacy_terasmyi_dummy_hris"."payroll_runs";
-CREATE POLICY "rls_payroll_runs" ON "legacy_terasmyi_dummy_hris"."payroll_runs"
+ALTER TABLE "hrms"."payroll_runs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_payroll_runs" ON "hrms"."payroll_runs";
+CREATE POLICY "rls_payroll_runs" ON "hrms"."payroll_runs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."payslips" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."payslips" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_payroll_detail" INTEGER NULL,
@@ -1987,13 +1987,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."payslips" (
     "downloaded_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."payslips" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_payslips" ON "legacy_terasmyi_dummy_hris"."payslips";
-CREATE POLICY "rls_payslips" ON "legacy_terasmyi_dummy_hris"."payslips"
+ALTER TABLE "hrms"."payslips" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_payslips" ON "hrms"."payslips";
+CREATE POLICY "rls_payslips" ON "hrms"."payslips"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."proyek" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."proyek" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_proyek" INTEGER NULL,
     "nama_proyek" TEXT NULL,
@@ -2016,13 +2016,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."proyek" (
     "updated_at" TIMESTAMPTZ NULL,
     "durasi_proyek" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."proyek" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_proyek" ON "legacy_terasmyi_dummy_hris"."proyek";
-CREATE POLICY "rls_proyek" ON "legacy_terasmyi_dummy_hris"."proyek"
+ALTER TABLE "hrms"."proyek" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_proyek" ON "hrms"."proyek";
+CREATE POLICY "rls_proyek" ON "hrms"."proyek"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_hris";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."users" (
+CREATE SCHEMA IF NOT EXISTS "hrms";
+CREATE TABLE IF NOT EXISTS "hrms"."users" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_user" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -2049,13 +2049,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_hris"."users" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_hris"."users" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_users" ON "legacy_terasmyi_dummy_hris"."users";
-CREATE POLICY "rls_users" ON "legacy_terasmyi_dummy_hris"."users"
+ALTER TABLE "hrms"."users" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_users" ON "hrms"."users";
+CREATE POLICY "rls_users" ON "hrms"."users"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."5r_findings" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."5r_findings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_id" INTEGER NULL,
@@ -2067,13 +2067,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."5r_findings" (
     "status_tindakan" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."5r_findings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_5r_findings" ON "legacy_terasmyi_dummy_k3"."5r_findings";
-CREATE POLICY "rls_5r_findings" ON "legacy_terasmyi_dummy_k3"."5r_findings"
+ALTER TABLE "ohs"."5r_findings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_5r_findings" ON "ohs"."5r_findings";
+CREATE POLICY "rls_5r_findings" ON "ohs"."5r_findings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."5r_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."5r_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -2130,13 +2130,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."5r_inspections" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."5r_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_5r_inspections" ON "legacy_terasmyi_dummy_k3"."5r_inspections";
-CREATE POLICY "rls_5r_inspections" ON "legacy_terasmyi_dummy_k3"."5r_inspections"
+ALTER TABLE "ohs"."5r_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_5r_inspections" ON "ohs"."5r_inspections";
+CREATE POLICY "rls_5r_inspections" ON "ohs"."5r_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."5r_photos" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."5r_photos" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_id" INTEGER NULL,
@@ -2147,13 +2147,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."5r_photos" (
     "uploaded_by" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."5r_photos" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_5r_photos" ON "legacy_terasmyi_dummy_k3"."5r_photos";
-CREATE POLICY "rls_5r_photos" ON "legacy_terasmyi_dummy_k3"."5r_photos"
+ALTER TABLE "ohs"."5r_photos" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_5r_photos" ON "ohs"."5r_photos";
+CREATE POLICY "rls_5r_photos" ON "ohs"."5r_photos"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."5r_team_members" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."5r_team_members" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_id" INTEGER NULL,
@@ -2161,13 +2161,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."5r_team_members" (
     "nama" TEXT NULL,
     "peran" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."5r_team_members" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_5r_team_members" ON "legacy_terasmyi_dummy_k3"."5r_team_members";
-CREATE POLICY "rls_5r_team_members" ON "legacy_terasmyi_dummy_k3"."5r_team_members"
+ALTER TABLE "ohs"."5r_team_members" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_5r_team_members" ON "ohs"."5r_team_members";
+CREATE POLICY "rls_5r_team_members" ON "ohs"."5r_team_members"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ac_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."ac_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -2194,13 +2194,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ac_inspections" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."ac_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ac_inspections" ON "legacy_terasmyi_dummy_k3"."ac_inspections";
-CREATE POLICY "rls_ac_inspections" ON "legacy_terasmyi_dummy_k3"."ac_inspections"
+ALTER TABLE "ohs"."ac_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ac_inspections" ON "ohs"."ac_inspections";
+CREATE POLICY "rls_ac_inspections" ON "ohs"."ac_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_audit_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."ai_audit_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "user_id" INTEGER NULL,
@@ -2213,13 +2213,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_audit_logs" (
     "status" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."ai_audit_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ai_audit_logs" ON "legacy_terasmyi_dummy_k3"."ai_audit_logs";
-CREATE POLICY "rls_ai_audit_logs" ON "legacy_terasmyi_dummy_k3"."ai_audit_logs"
+ALTER TABLE "ohs"."ai_audit_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ai_audit_logs" ON "ohs"."ai_audit_logs";
+CREATE POLICY "rls_ai_audit_logs" ON "ohs"."ai_audit_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_conversations" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."ai_conversations" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "user_id" INTEGER NULL,
@@ -2231,13 +2231,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_conversations" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."ai_conversations" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ai_conversations" ON "legacy_terasmyi_dummy_k3"."ai_conversations";
-CREATE POLICY "rls_ai_conversations" ON "legacy_terasmyi_dummy_k3"."ai_conversations"
+ALTER TABLE "ohs"."ai_conversations" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ai_conversations" ON "ohs"."ai_conversations";
+CREATE POLICY "rls_ai_conversations" ON "ohs"."ai_conversations"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_generated_reports" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."ai_generated_reports" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "user_id" INTEGER NULL,
@@ -2253,13 +2253,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_generated_reports" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."ai_generated_reports" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ai_generated_reports" ON "legacy_terasmyi_dummy_k3"."ai_generated_reports";
-CREATE POLICY "rls_ai_generated_reports" ON "legacy_terasmyi_dummy_k3"."ai_generated_reports"
+ALTER TABLE "ohs"."ai_generated_reports" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ai_generated_reports" ON "ohs"."ai_generated_reports";
+CREATE POLICY "rls_ai_generated_reports" ON "ohs"."ai_generated_reports"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_messages" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."ai_messages" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "conversation_id" INTEGER NULL,
@@ -2270,13 +2270,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_messages" (
     "output_tokens" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."ai_messages" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ai_messages" ON "legacy_terasmyi_dummy_k3"."ai_messages";
-CREATE POLICY "rls_ai_messages" ON "legacy_terasmyi_dummy_k3"."ai_messages"
+ALTER TABLE "ohs"."ai_messages" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ai_messages" ON "ohs"."ai_messages";
+CREATE POLICY "rls_ai_messages" ON "ohs"."ai_messages"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_settings" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."ai_settings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "active_mode" TEXT NULL,
@@ -2290,13 +2290,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."ai_settings" (
     "updated_by" INTEGER NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."ai_settings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ai_settings" ON "legacy_terasmyi_dummy_k3"."ai_settings";
-CREATE POLICY "rls_ai_settings" ON "legacy_terasmyi_dummy_k3"."ai_settings"
+ALTER TABLE "ohs"."ai_settings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ai_settings" ON "ohs"."ai_settings";
+CREATE POLICY "rls_ai_settings" ON "ohs"."ai_settings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."analyst_notes" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."analyst_notes" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "proyek_id" INTEGER NULL,
@@ -2308,13 +2308,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."analyst_notes" (
     "created_by" INTEGER NULL,
     "updated_by" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."analyst_notes" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_analyst_notes" ON "legacy_terasmyi_dummy_k3"."analyst_notes";
-CREATE POLICY "rls_analyst_notes" ON "legacy_terasmyi_dummy_k3"."analyst_notes"
+ALTER TABLE "ohs"."analyst_notes" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_analyst_notes" ON "ohs"."analyst_notes";
+CREATE POLICY "rls_analyst_notes" ON "ohs"."analyst_notes"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."audit_trail" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."audit_trail" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "timestamp" TIMESTAMPTZ NULL,
@@ -2323,13 +2323,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."audit_trail" (
     "action" TEXT NULL,
     "digital_signature_hash" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."audit_trail" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_audit_trail" ON "legacy_terasmyi_dummy_k3"."audit_trail";
-CREATE POLICY "rls_audit_trail" ON "legacy_terasmyi_dummy_k3"."audit_trail"
+ALTER TABLE "ohs"."audit_trail" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_audit_trail" ON "ohs"."audit_trail";
+CREATE POLICY "rls_audit_trail" ON "ohs"."audit_trail"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."biaya_insiden" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."biaya_insiden" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "jenis_insiden" TEXT NULL,
@@ -2342,13 +2342,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."biaya_insiden" (
     "updated_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."biaya_insiden" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_biaya_insiden" ON "legacy_terasmyi_dummy_k3"."biaya_insiden";
-CREATE POLICY "rls_biaya_insiden" ON "legacy_terasmyi_dummy_k3"."biaya_insiden"
+ALTER TABLE "ohs"."biaya_insiden" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_biaya_insiden" ON "ohs"."biaya_insiden";
+CREATE POLICY "rls_biaya_insiden" ON "ohs"."biaya_insiden"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."calendar_lists" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."calendar_lists" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -2359,13 +2359,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."calendar_lists" (
     "sort_order" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."calendar_lists" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_calendar_lists" ON "legacy_terasmyi_dummy_k3"."calendar_lists";
-CREATE POLICY "rls_calendar_lists" ON "legacy_terasmyi_dummy_k3"."calendar_lists"
+ALTER TABLE "ohs"."calendar_lists" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_calendar_lists" ON "ohs"."calendar_lists";
+CREATE POLICY "rls_calendar_lists" ON "ohs"."calendar_lists"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."calendar_notes" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."calendar_notes" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -2375,13 +2375,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."calendar_notes" (
     "id_proyek" INTEGER NULL,
     "is_broadcast" SMALLINT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."calendar_notes" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_calendar_notes" ON "legacy_terasmyi_dummy_k3"."calendar_notes";
-CREATE POLICY "rls_calendar_notes" ON "legacy_terasmyi_dummy_k3"."calendar_notes"
+ALTER TABLE "ohs"."calendar_notes" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_calendar_notes" ON "ohs"."calendar_notes";
+CREATE POLICY "rls_calendar_notes" ON "ohs"."calendar_notes"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."calendar_tasks" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."calendar_tasks" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "list_id" INTEGER NULL,
@@ -2403,13 +2403,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."calendar_tasks" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."calendar_tasks" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_calendar_tasks" ON "legacy_terasmyi_dummy_k3"."calendar_tasks";
-CREATE POLICY "rls_calendar_tasks" ON "legacy_terasmyi_dummy_k3"."calendar_tasks"
+ALTER TABLE "ohs"."calendar_tasks" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_calendar_tasks" ON "ohs"."calendar_tasks";
+CREATE POLICY "rls_calendar_tasks" ON "ohs"."calendar_tasks"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."catatan_punishment_sp" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."catatan_punishment_sp" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "nomor_surat" TEXT NULL,
@@ -2442,13 +2442,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."catatan_punishment_sp" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."catatan_punishment_sp" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_catatan_punishment_sp" ON "legacy_terasmyi_dummy_k3"."catatan_punishment_sp";
-CREATE POLICY "rls_catatan_punishment_sp" ON "legacy_terasmyi_dummy_k3"."catatan_punishment_sp"
+ALTER TABLE "ohs"."catatan_punishment_sp" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_catatan_punishment_sp" ON "ohs"."catatan_punishment_sp";
+CREATE POLICY "rls_catatan_punishment_sp" ON "ohs"."catatan_punishment_sp"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."cutting_brick_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."cutting_brick_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -2480,13 +2480,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."cutting_brick_inspections
     "updated_at" TIMESTAMPTZ NULL,
     "created_by" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."cutting_brick_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_cutting_brick_inspections" ON "legacy_terasmyi_dummy_k3"."cutting_brick_inspections";
-CREATE POLICY "rls_cutting_brick_inspections" ON "legacy_terasmyi_dummy_k3"."cutting_brick_inspections"
+ALTER TABLE "ohs"."cutting_brick_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_cutting_brick_inspections" ON "ohs"."cutting_brick_inspections";
+CREATE POLICY "rls_cutting_brick_inspections" ON "ohs"."cutting_brick_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."dc_approval_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."dc_approval_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "document_id" INTEGER NULL,
@@ -2499,13 +2499,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."dc_approval_logs" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."dc_approval_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_dc_approval_logs" ON "legacy_terasmyi_dummy_k3"."dc_approval_logs";
-CREATE POLICY "rls_dc_approval_logs" ON "legacy_terasmyi_dummy_k3"."dc_approval_logs"
+ALTER TABLE "ohs"."dc_approval_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_dc_approval_logs" ON "ohs"."dc_approval_logs";
+CREATE POLICY "rls_dc_approval_logs" ON "ohs"."dc_approval_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."dc_document_revisions" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."dc_document_revisions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "document_id" INTEGER NULL,
@@ -2516,13 +2516,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."dc_document_revisions" (
     "file_path" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."dc_document_revisions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_dc_document_revisions" ON "legacy_terasmyi_dummy_k3"."dc_document_revisions";
-CREATE POLICY "rls_dc_document_revisions" ON "legacy_terasmyi_dummy_k3"."dc_document_revisions"
+ALTER TABLE "ohs"."dc_document_revisions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_dc_document_revisions" ON "ohs"."dc_document_revisions";
+CREATE POLICY "rls_dc_document_revisions" ON "ohs"."dc_document_revisions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."dc_documents" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."dc_documents" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "doc_number" TEXT NULL,
@@ -2551,13 +2551,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."dc_documents" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."dc_documents" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_dc_documents" ON "legacy_terasmyi_dummy_k3"."dc_documents";
-CREATE POLICY "rls_dc_documents" ON "legacy_terasmyi_dummy_k3"."dc_documents"
+ALTER TABLE "ohs"."dc_documents" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_dc_documents" ON "ohs"."dc_documents";
+CREATE POLICY "rls_dc_documents" ON "ohs"."dc_documents"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."dc_folders" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."dc_folders" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "parent_id" INTEGER NULL,
@@ -2567,13 +2567,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."dc_folders" (
     "created_by" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."dc_folders" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_dc_folders" ON "legacy_terasmyi_dummy_k3"."dc_folders";
-CREATE POLICY "rls_dc_folders" ON "legacy_terasmyi_dummy_k3"."dc_folders"
+ALTER TABLE "ohs"."dc_folders" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_dc_folders" ON "ohs"."dc_folders";
+CREATE POLICY "rls_dc_folders" ON "ohs"."dc_folders"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."employee_trainings" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."employee_trainings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "employee_id" TEXT NULL,
@@ -2592,13 +2592,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."employee_trainings" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."employee_trainings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_employee_trainings" ON "legacy_terasmyi_dummy_k3"."employee_trainings";
-CREATE POLICY "rls_employee_trainings" ON "legacy_terasmyi_dummy_k3"."employee_trainings"
+ALTER TABLE "ohs"."employee_trainings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_employee_trainings" ON "ohs"."employee_trainings";
+CREATE POLICY "rls_employee_trainings" ON "ohs"."employee_trainings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."employees" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."employees" (
     "_zh_tenant_id" UUID NOT NULL,
     "employee_id" TEXT NULL,
     "name" TEXT NULL,
@@ -2611,13 +2611,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."employees" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."employees" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_employees" ON "legacy_terasmyi_dummy_k3"."employees";
-CREATE POLICY "rls_employees" ON "legacy_terasmyi_dummy_k3"."employees"
+ALTER TABLE "ohs"."employees" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_employees" ON "ohs"."employees";
+CREATE POLICY "rls_employees" ON "ohs"."employees"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_chemical_inventory" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_chemical_inventory" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2635,13 +2635,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_chemical_inventory" (
     "updated_by" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_chemical_inventory" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_chemical_inventory" ON "legacy_terasmyi_dummy_k3"."env_chemical_inventory";
-CREATE POLICY "rls_env_chemical_inventory" ON "legacy_terasmyi_dummy_k3"."env_chemical_inventory"
+ALTER TABLE "ohs"."env_chemical_inventory" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_chemical_inventory" ON "ohs"."env_chemical_inventory";
+CREATE POLICY "rls_env_chemical_inventory" ON "ohs"."env_chemical_inventory"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_energy_water_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_energy_water_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2664,13 +2664,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_energy_water_logs" (
     "updated_by" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_energy_water_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_energy_water_logs" ON "legacy_terasmyi_dummy_k3"."env_energy_water_logs";
-CREATE POLICY "rls_env_energy_water_logs" ON "legacy_terasmyi_dummy_k3"."env_energy_water_logs"
+ALTER TABLE "ohs"."env_energy_water_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_energy_water_logs" ON "ohs"."env_energy_water_logs";
+CREATE POLICY "rls_env_energy_water_logs" ON "ohs"."env_energy_water_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_genset_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_genset_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2684,13 +2684,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_genset_logs" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_genset_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_genset_logs" ON "legacy_terasmyi_dummy_k3"."env_genset_logs";
-CREATE POLICY "rls_env_genset_logs" ON "legacy_terasmyi_dummy_k3"."env_genset_logs"
+ALTER TABLE "ohs"."env_genset_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_genset_logs" ON "ohs"."env_genset_logs";
+CREATE POLICY "rls_env_genset_logs" ON "ohs"."env_genset_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_iot_sensors" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_iot_sensors" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2704,13 +2704,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_iot_sensors" (
     "status" TEXT NULL,
     "last_seen" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_iot_sensors" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_iot_sensors" ON "legacy_terasmyi_dummy_k3"."env_iot_sensors";
-CREATE POLICY "rls_env_iot_sensors" ON "legacy_terasmyi_dummy_k3"."env_iot_sensors"
+ALTER TABLE "ohs"."env_iot_sensors" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_iot_sensors" ON "ohs"."env_iot_sensors";
+CREATE POLICY "rls_env_iot_sensors" ON "ohs"."env_iot_sensors"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_noise_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_noise_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2723,13 +2723,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_noise_logs" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_noise_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_noise_logs" ON "legacy_terasmyi_dummy_k3"."env_noise_logs";
-CREATE POLICY "rls_env_noise_logs" ON "legacy_terasmyi_dummy_k3"."env_noise_logs"
+ALTER TABLE "ohs"."env_noise_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_noise_logs" ON "ohs"."env_noise_logs";
+CREATE POLICY "rls_env_noise_logs" ON "ohs"."env_noise_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_social_footprint" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_social_footprint" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2740,13 +2740,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_social_footprint" (
     "created_by" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_social_footprint" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_social_footprint" ON "legacy_terasmyi_dummy_k3"."env_social_footprint";
-CREATE POLICY "rls_env_social_footprint" ON "legacy_terasmyi_dummy_k3"."env_social_footprint"
+ALTER TABLE "ohs"."env_social_footprint" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_social_footprint" ON "ohs"."env_social_footprint";
+CREATE POLICY "rls_env_social_footprint" ON "ohs"."env_social_footprint"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_spill_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_spill_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2761,13 +2761,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_spill_logs" (
     "reported_by" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_spill_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_spill_logs" ON "legacy_terasmyi_dummy_k3"."env_spill_logs";
-CREATE POLICY "rls_env_spill_logs" ON "legacy_terasmyi_dummy_k3"."env_spill_logs"
+ALTER TABLE "ohs"."env_spill_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_spill_logs" ON "ohs"."env_spill_logs";
+CREATE POLICY "rls_env_spill_logs" ON "ohs"."env_spill_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_waste_records" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_waste_records" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2785,13 +2785,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_waste_records" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_waste_records" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_waste_records" ON "legacy_terasmyi_dummy_k3"."env_waste_records";
-CREATE POLICY "rls_env_waste_records" ON "legacy_terasmyi_dummy_k3"."env_waste_records"
+ALTER TABLE "ohs"."env_waste_records" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_waste_records" ON "ohs"."env_waste_records";
+CREATE POLICY "rls_env_waste_records" ON "ohs"."env_waste_records"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_water_ph_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_water_ph_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2805,13 +2805,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_water_ph_logs" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_water_ph_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_water_ph_logs" ON "legacy_terasmyi_dummy_k3"."env_water_ph_logs";
-CREATE POLICY "rls_env_water_ph_logs" ON "legacy_terasmyi_dummy_k3"."env_water_ph_logs"
+ALTER TABLE "ohs"."env_water_ph_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_water_ph_logs" ON "ohs"."env_water_ph_logs";
+CREATE POLICY "rls_env_water_ph_logs" ON "ohs"."env_water_ph_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_weekly_reports" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."env_weekly_reports" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -2826,13 +2826,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."env_weekly_reports" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."env_weekly_reports" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_env_weekly_reports" ON "legacy_terasmyi_dummy_k3"."env_weekly_reports";
-CREATE POLICY "rls_env_weekly_reports" ON "legacy_terasmyi_dummy_k3"."env_weekly_reports"
+ALTER TABLE "ohs"."env_weekly_reports" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_env_weekly_reports" ON "ohs"."env_weekly_reports";
+CREATE POLICY "rls_env_weekly_reports" ON "ohs"."env_weekly_reports"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."fall_protection_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."fall_protection_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -2870,13 +2870,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."fall_protection_inspectio
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."fall_protection_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_fall_protection_inspections" ON "legacy_terasmyi_dummy_k3"."fall_protection_inspections";
-CREATE POLICY "rls_fall_protection_inspections" ON "legacy_terasmyi_dummy_k3"."fall_protection_inspections"
+ALTER TABLE "ohs"."fall_protection_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_fall_protection_inspections" ON "ohs"."fall_protection_inspections";
+CREATE POLICY "rls_fall_protection_inspections" ON "ohs"."fall_protection_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."fire_alarm_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."fire_alarm_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -2911,13 +2911,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."fire_alarm_inspections" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."fire_alarm_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_fire_alarm_inspections" ON "legacy_terasmyi_dummy_k3"."fire_alarm_inspections";
-CREATE POLICY "rls_fire_alarm_inspections" ON "legacy_terasmyi_dummy_k3"."fire_alarm_inspections"
+ALTER TABLE "ohs"."fire_alarm_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_fire_alarm_inspections" ON "ohs"."fire_alarm_inspections";
+CREATE POLICY "rls_fire_alarm_inspections" ON "ohs"."fire_alarm_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."fire_extinguisher_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."fire_extinguisher_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -2945,13 +2945,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."fire_extinguisher_inspect
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."fire_extinguisher_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_fire_extinguisher_inspections" ON "legacy_terasmyi_dummy_k3"."fire_extinguisher_inspections";
-CREATE POLICY "rls_fire_extinguisher_inspections" ON "legacy_terasmyi_dummy_k3"."fire_extinguisher_inspections"
+ALTER TABLE "ohs"."fire_extinguisher_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_fire_extinguisher_inspections" ON "ohs"."fire_extinguisher_inspections";
+CREATE POLICY "rls_fire_extinguisher_inspections" ON "ohs"."fire_extinguisher_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."firstaidkit_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."firstaidkit_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -3001,13 +3001,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."firstaidkit_inspections" 
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."firstaidkit_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_firstaidkit_inspections" ON "legacy_terasmyi_dummy_k3"."firstaidkit_inspections";
-CREATE POLICY "rls_firstaidkit_inspections" ON "legacy_terasmyi_dummy_k3"."firstaidkit_inspections"
+ALTER TABLE "ohs"."firstaidkit_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_firstaidkit_inspections" ON "ohs"."firstaidkit_inspections";
+CREATE POLICY "rls_firstaidkit_inspections" ON "ohs"."firstaidkit_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hazard_actions" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."hazard_actions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "action_number" TEXT NULL,
@@ -3051,13 +3051,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hazard_actions" (
     "assigned_to_user_id" INTEGER NULL,
     "assigned_to_karyawan_id" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."hazard_actions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hazard_actions" ON "legacy_terasmyi_dummy_k3"."hazard_actions";
-CREATE POLICY "rls_hazard_actions" ON "legacy_terasmyi_dummy_k3"."hazard_actions"
+ALTER TABLE "ohs"."hazard_actions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hazard_actions" ON "ohs"."hazard_actions";
+CREATE POLICY "rls_hazard_actions" ON "ohs"."hazard_actions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hazard_attachments" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."hazard_attachments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "hazard_report_id" INTEGER NULL,
@@ -3071,13 +3071,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hazard_attachments" (
     "uploaded_by" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."hazard_attachments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hazard_attachments" ON "legacy_terasmyi_dummy_k3"."hazard_attachments";
-CREATE POLICY "rls_hazard_attachments" ON "legacy_terasmyi_dummy_k3"."hazard_attachments"
+ALTER TABLE "ohs"."hazard_attachments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hazard_attachments" ON "ohs"."hazard_attachments";
+CREATE POLICY "rls_hazard_attachments" ON "ohs"."hazard_attachments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hazard_report" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."hazard_report" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_hazard" INTEGER NULL,
     "nomor_laporan" TEXT NULL,
@@ -3105,13 +3105,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hazard_report" (
     "updated_at" TIMESTAMPTZ NULL,
     "id_proyek" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."hazard_report" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hazard_report" ON "legacy_terasmyi_dummy_k3"."hazard_report";
-CREATE POLICY "rls_hazard_report" ON "legacy_terasmyi_dummy_k3"."hazard_report"
+ALTER TABLE "ohs"."hazard_report" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hazard_report" ON "ohs"."hazard_report";
+CREATE POLICY "rls_hazard_report" ON "ohs"."hazard_report"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hazards" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."hazards" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "hazard_report_id" INTEGER NULL,
@@ -3153,13 +3153,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hazards" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."hazards" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hazards" ON "legacy_terasmyi_dummy_k3"."hazards";
-CREATE POLICY "rls_hazards" ON "legacy_terasmyi_dummy_k3"."hazards"
+ALTER TABLE "ohs"."hazards" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hazards" ON "ohs"."hazards";
+CREATE POLICY "rls_hazards" ON "ohs"."hazards"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."help_desk" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."help_desk" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "user_id" INTEGER NULL,
@@ -3175,13 +3175,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."help_desk" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."help_desk" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_help_desk" ON "legacy_terasmyi_dummy_k3"."help_desk";
-CREATE POLICY "rls_help_desk" ON "legacy_terasmyi_dummy_k3"."help_desk"
+ALTER TABLE "ohs"."help_desk" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_help_desk" ON "ohs"."help_desk";
+CREATE POLICY "rls_help_desk" ON "ohs"."help_desk"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_monthly_concerns" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."hse_monthly_concerns" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "report_id" INTEGER NULL,
@@ -3190,13 +3190,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_monthly_concerns" (
     "target_pic" TEXT NULL,
     "sort_order" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."hse_monthly_concerns" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hse_monthly_concerns" ON "legacy_terasmyi_dummy_k3"."hse_monthly_concerns";
-CREATE POLICY "rls_hse_monthly_concerns" ON "legacy_terasmyi_dummy_k3"."hse_monthly_concerns"
+ALTER TABLE "ohs"."hse_monthly_concerns" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hse_monthly_concerns" ON "ohs"."hse_monthly_concerns";
+CREATE POLICY "rls_hse_monthly_concerns" ON "ohs"."hse_monthly_concerns"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_monthly_report_photos" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."hse_monthly_report_photos" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "report_id" INTEGER NULL,
@@ -3207,13 +3207,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_monthly_report_photos
     "sort_order" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."hse_monthly_report_photos" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hse_monthly_report_photos" ON "legacy_terasmyi_dummy_k3"."hse_monthly_report_photos";
-CREATE POLICY "rls_hse_monthly_report_photos" ON "legacy_terasmyi_dummy_k3"."hse_monthly_report_photos"
+ALTER TABLE "ohs"."hse_monthly_report_photos" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hse_monthly_report_photos" ON "ohs"."hse_monthly_report_photos";
+CREATE POLICY "rls_hse_monthly_report_photos" ON "ohs"."hse_monthly_report_photos"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_monthly_reports" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."hse_monthly_reports" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -3243,13 +3243,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_monthly_reports" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."hse_monthly_reports" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hse_monthly_reports" ON "legacy_terasmyi_dummy_k3"."hse_monthly_reports";
-CREATE POLICY "rls_hse_monthly_reports" ON "legacy_terasmyi_dummy_k3"."hse_monthly_reports"
+ALTER TABLE "ohs"."hse_monthly_reports" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hse_monthly_reports" ON "ohs"."hse_monthly_reports";
+CREATE POLICY "rls_hse_monthly_reports" ON "ohs"."hse_monthly_reports"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_program" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."hse_program" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "program_no" TEXT NULL,
@@ -3264,13 +3264,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_program" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."hse_program" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hse_program" ON "legacy_terasmyi_dummy_k3"."hse_program";
-CREATE POLICY "rls_hse_program" ON "legacy_terasmyi_dummy_k3"."hse_program"
+ALTER TABLE "ohs"."hse_program" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hse_program" ON "ohs"."hse_program";
+CREATE POLICY "rls_hse_program" ON "ohs"."hse_program"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_program_execution" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."hse_program_execution" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "program_id" INTEGER NULL,
@@ -3285,13 +3285,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."hse_program_execution" (
     "executed_by" INTEGER NULL,
     "executed_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."hse_program_execution" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hse_program_execution" ON "legacy_terasmyi_dummy_k3"."hse_program_execution";
-CREATE POLICY "rls_hse_program_execution" ON "legacy_terasmyi_dummy_k3"."hse_program_execution"
+ALTER TABLE "ohs"."hse_program_execution" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hse_program_execution" ON "ohs"."hse_program_execution";
+CREATE POLICY "rls_hse_program_execution" ON "ohs"."hse_program_execution"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."insiden" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_insiden" INTEGER NULL,
     "nomor_laporan" TEXT NULL,
@@ -3382,13 +3382,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden" (
     "specific_location" TEXT NULL,
     "notify_channels_json" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."insiden" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_insiden" ON "legacy_terasmyi_dummy_k3"."insiden";
-CREATE POLICY "rls_insiden" ON "legacy_terasmyi_dummy_k3"."insiden"
+ALTER TABLE "ohs"."insiden" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_insiden" ON "ohs"."insiden";
+CREATE POLICY "rls_insiden" ON "ohs"."insiden"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_action_plan" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."insiden_action_plan" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_insiden" INTEGER NULL,
@@ -3400,13 +3400,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_action_plan" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."insiden_action_plan" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_insiden_action_plan" ON "legacy_terasmyi_dummy_k3"."insiden_action_plan";
-CREATE POLICY "rls_insiden_action_plan" ON "legacy_terasmyi_dummy_k3"."insiden_action_plan"
+ALTER TABLE "ohs"."insiden_action_plan" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_insiden_action_plan" ON "ohs"."insiden_action_plan";
+CREATE POLICY "rls_insiden_action_plan" ON "ohs"."insiden_action_plan"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_attachments" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."insiden_attachments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_insiden" INTEGER NULL,
@@ -3420,13 +3420,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_attachments" (
     "uploaded_by" TEXT NULL,
     "uploaded_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."insiden_attachments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_insiden_attachments" ON "legacy_terasmyi_dummy_k3"."insiden_attachments";
-CREATE POLICY "rls_insiden_attachments" ON "legacy_terasmyi_dummy_k3"."insiden_attachments"
+ALTER TABLE "ohs"."insiden_attachments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_insiden_attachments" ON "ohs"."insiden_attachments";
+CREATE POLICY "rls_insiden_attachments" ON "ohs"."insiden_attachments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_capa_actions" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."insiden_capa_actions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_insiden" INTEGER NULL,
@@ -3440,13 +3440,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_capa_actions" (
     "completed_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."insiden_capa_actions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_insiden_capa_actions" ON "legacy_terasmyi_dummy_k3"."insiden_capa_actions";
-CREATE POLICY "rls_insiden_capa_actions" ON "legacy_terasmyi_dummy_k3"."insiden_capa_actions"
+ALTER TABLE "ohs"."insiden_capa_actions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_insiden_capa_actions" ON "ohs"."insiden_capa_actions";
+CREATE POLICY "rls_insiden_capa_actions" ON "ohs"."insiden_capa_actions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_communications" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."insiden_communications" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_insiden" INTEGER NULL,
@@ -3458,13 +3458,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_communications" (
     "attachment_path" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."insiden_communications" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_insiden_communications" ON "legacy_terasmyi_dummy_k3"."insiden_communications";
-CREATE POLICY "rls_insiden_communications" ON "legacy_terasmyi_dummy_k3"."insiden_communications"
+ALTER TABLE "ohs"."insiden_communications" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_insiden_communications" ON "ohs"."insiden_communications";
+CREATE POLICY "rls_insiden_communications" ON "ohs"."insiden_communications"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_investigation_team" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."insiden_investigation_team" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_insiden" INTEGER NULL,
@@ -3476,13 +3476,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_investigation_tea
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."insiden_investigation_team" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_insiden_investigation_team" ON "legacy_terasmyi_dummy_k3"."insiden_investigation_team";
-CREATE POLICY "rls_insiden_investigation_team" ON "legacy_terasmyi_dummy_k3"."insiden_investigation_team"
+ALTER TABLE "ohs"."insiden_investigation_team" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_insiden_investigation_team" ON "ohs"."insiden_investigation_team";
+CREATE POLICY "rls_insiden_investigation_team" ON "ohs"."insiden_investigation_team"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_komunikasi" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."insiden_komunikasi" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_insiden" INTEGER NULL,
@@ -3493,13 +3493,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_komunikasi" (
     "created_at" TIMESTAMPTZ NULL,
     "created_by" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."insiden_komunikasi" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_insiden_komunikasi" ON "legacy_terasmyi_dummy_k3"."insiden_komunikasi";
-CREATE POLICY "rls_insiden_komunikasi" ON "legacy_terasmyi_dummy_k3"."insiden_komunikasi"
+ALTER TABLE "ohs"."insiden_komunikasi" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_insiden_komunikasi" ON "ohs"."insiden_komunikasi";
+CREATE POLICY "rls_insiden_komunikasi" ON "ohs"."insiden_komunikasi"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_workflow" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."insiden_workflow" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_insiden" INTEGER NULL,
@@ -3511,13 +3511,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."insiden_workflow" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."insiden_workflow" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_insiden_workflow" ON "legacy_terasmyi_dummy_k3"."insiden_workflow";
-CREATE POLICY "rls_insiden_workflow" ON "legacy_terasmyi_dummy_k3"."insiden_workflow"
+ALTER TABLE "ohs"."insiden_workflow" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_insiden_workflow" ON "ohs"."insiden_workflow";
+CREATE POLICY "rls_insiden_workflow" ON "ohs"."insiden_workflow"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."inspeksi_apd" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."inspeksi_apd" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_inspeksi" INTEGER NULL,
     "nomor_form" TEXT NULL,
@@ -3541,13 +3541,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."inspeksi_apd" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."inspeksi_apd" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_inspeksi_apd" ON "legacy_terasmyi_dummy_k3"."inspeksi_apd";
-CREATE POLICY "rls_inspeksi_apd" ON "legacy_terasmyi_dummy_k3"."inspeksi_apd"
+ALTER TABLE "ohs"."inspeksi_apd" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_inspeksi_apd" ON "ohs"."inspeksi_apd";
+CREATE POLICY "rls_inspeksi_apd" ON "ohs"."inspeksi_apd"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."koordinat_locations" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."koordinat_locations" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -3559,13 +3559,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."koordinat_locations" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."koordinat_locations" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_koordinat_locations" ON "legacy_terasmyi_dummy_k3"."koordinat_locations";
-CREATE POLICY "rls_koordinat_locations" ON "legacy_terasmyi_dummy_k3"."koordinat_locations"
+ALTER TABLE "ohs"."koordinat_locations" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_koordinat_locations" ON "ohs"."koordinat_locations";
+CREATE POLICY "rls_koordinat_locations" ON "ohs"."koordinat_locations"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_evidence" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."kpi_evidence" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "user_id" INTEGER NULL,
@@ -3594,13 +3594,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_evidence" (
     "people_to_notify_json" TEXT NULL,
     "notify_channel" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."kpi_evidence" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kpi_evidence" ON "legacy_terasmyi_dummy_k3"."kpi_evidence";
-CREATE POLICY "rls_kpi_evidence" ON "legacy_terasmyi_dummy_k3"."kpi_evidence"
+ALTER TABLE "ohs"."kpi_evidence" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kpi_evidence" ON "ohs"."kpi_evidence";
+CREATE POLICY "rls_kpi_evidence" ON "ohs"."kpi_evidence"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_hazard_exemptions" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."kpi_hazard_exemptions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -3611,13 +3611,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_hazard_exemptions" (
     "created_by" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."kpi_hazard_exemptions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kpi_hazard_exemptions" ON "legacy_terasmyi_dummy_k3"."kpi_hazard_exemptions";
-CREATE POLICY "rls_kpi_hazard_exemptions" ON "legacy_terasmyi_dummy_k3"."kpi_hazard_exemptions"
+ALTER TABLE "ohs"."kpi_hazard_exemptions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kpi_hazard_exemptions" ON "ohs"."kpi_hazard_exemptions";
+CREATE POLICY "rls_kpi_hazard_exemptions" ON "ohs"."kpi_hazard_exemptions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_inspection_attachments" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."kpi_inspection_attachments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_id" INTEGER NULL,
@@ -3630,13 +3630,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_inspection_attachment
     "uploaded_by" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."kpi_inspection_attachments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kpi_inspection_attachments" ON "legacy_terasmyi_dummy_k3"."kpi_inspection_attachments";
-CREATE POLICY "rls_kpi_inspection_attachments" ON "legacy_terasmyi_dummy_k3"."kpi_inspection_attachments"
+ALTER TABLE "ohs"."kpi_inspection_attachments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kpi_inspection_attachments" ON "ohs"."kpi_inspection_attachments";
+CREATE POLICY "rls_kpi_inspection_attachments" ON "ohs"."kpi_inspection_attachments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."kpi_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_number" TEXT NULL,
@@ -3665,13 +3665,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_inspections" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."kpi_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kpi_inspections" ON "legacy_terasmyi_dummy_k3"."kpi_inspections";
-CREATE POLICY "rls_kpi_inspections" ON "legacy_terasmyi_dummy_k3"."kpi_inspections"
+ALTER TABLE "ohs"."kpi_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kpi_inspections" ON "ohs"."kpi_inspections";
+CREATE POLICY "rls_kpi_inspections" ON "ohs"."kpi_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_metrics" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."kpi_metrics" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "metric_name" TEXT NULL,
@@ -3683,13 +3683,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_metrics" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."kpi_metrics" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kpi_metrics" ON "legacy_terasmyi_dummy_k3"."kpi_metrics";
-CREATE POLICY "rls_kpi_metrics" ON "legacy_terasmyi_dummy_k3"."kpi_metrics"
+ALTER TABLE "ohs"."kpi_metrics" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kpi_metrics" ON "ohs"."kpi_metrics";
+CREATE POLICY "rls_kpi_metrics" ON "ohs"."kpi_metrics"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_self_evaluations" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."kpi_self_evaluations" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "user_id" INTEGER NULL,
@@ -3702,13 +3702,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_self_evaluations" (
     "supervisor_note" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."kpi_self_evaluations" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kpi_self_evaluations" ON "legacy_terasmyi_dummy_k3"."kpi_self_evaluations";
-CREATE POLICY "rls_kpi_self_evaluations" ON "legacy_terasmyi_dummy_k3"."kpi_self_evaluations"
+ALTER TABLE "ohs"."kpi_self_evaluations" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kpi_self_evaluations" ON "ohs"."kpi_self_evaluations";
+CREATE POLICY "rls_kpi_self_evaluations" ON "ohs"."kpi_self_evaluations"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_targets" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."kpi_targets" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "proyek_id" INTEGER NULL,
@@ -3735,13 +3735,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."kpi_targets" (
     "target_management_inspection" INTEGER NULL,
     "target_continuous_inspection" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."kpi_targets" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_kpi_targets" ON "legacy_terasmyi_dummy_k3"."kpi_targets";
-CREATE POLICY "rls_kpi_targets" ON "legacy_terasmyi_dummy_k3"."kpi_targets"
+ALTER TABLE "ohs"."kpi_targets" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_kpi_targets" ON "ohs"."kpi_targets";
+CREATE POLICY "rls_kpi_targets" ON "ohs"."kpi_targets"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."lagging_capa_actions" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."lagging_capa_actions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_insiden" INTEGER NULL,
@@ -3756,13 +3756,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."lagging_capa_actions" (
     "status" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."lagging_capa_actions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_lagging_capa_actions" ON "legacy_terasmyi_dummy_k3"."lagging_capa_actions";
-CREATE POLICY "rls_lagging_capa_actions" ON "legacy_terasmyi_dummy_k3"."lagging_capa_actions"
+ALTER TABLE "ohs"."lagging_capa_actions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_lagging_capa_actions" ON "ohs"."lagging_capa_actions";
+CREATE POLICY "rls_lagging_capa_actions" ON "ohs"."lagging_capa_actions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."leading_indicator" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."leading_indicator" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_leading" INTEGER NULL,
     "bulan" TEXT NULL,
@@ -3792,13 +3792,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."leading_indicator" (
     "updated_at" TIMESTAMPTZ NULL,
     "created_by" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."leading_indicator" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_leading_indicator" ON "legacy_terasmyi_dummy_k3"."leading_indicator";
-CREATE POLICY "rls_leading_indicator" ON "legacy_terasmyi_dummy_k3"."leading_indicator"
+ALTER TABLE "ohs"."leading_indicator" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_leading_indicator" ON "ohs"."leading_indicator";
+CREATE POLICY "rls_leading_indicator" ON "ohs"."leading_indicator"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."lifting_gear_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."lifting_gear_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -3836,13 +3836,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."lifting_gear_inspections"
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."lifting_gear_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_lifting_gear_inspections" ON "legacy_terasmyi_dummy_k3"."lifting_gear_inspections";
-CREATE POLICY "rls_lifting_gear_inspections" ON "legacy_terasmyi_dummy_k3"."lifting_gear_inspections"
+ALTER TABLE "ohs"."lifting_gear_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_lifting_gear_inspections" ON "ohs"."lifting_gear_inspections";
+CREATE POLICY "rls_lifting_gear_inspections" ON "ohs"."lifting_gear_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."light_vehicle_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."light_vehicle_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -3892,13 +3892,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."light_vehicle_inspections
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."light_vehicle_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_light_vehicle_inspections" ON "legacy_terasmyi_dummy_k3"."light_vehicle_inspections";
-CREATE POLICY "rls_light_vehicle_inspections" ON "legacy_terasmyi_dummy_k3"."light_vehicle_inspections"
+ALTER TABLE "ohs"."light_vehicle_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_light_vehicle_inspections" ON "ohs"."light_vehicle_inspections";
+CREATE POLICY "rls_light_vehicle_inspections" ON "ohs"."light_vehicle_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."master_aktivitas_kerja" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."master_aktivitas_kerja" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_aktivitas" INTEGER NULL,
     "nama_aktivitas" TEXT NULL,
@@ -3907,13 +3907,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."master_aktivitas_kerja" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."master_aktivitas_kerja" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_master_aktivitas_kerja" ON "legacy_terasmyi_dummy_k3"."master_aktivitas_kerja";
-CREATE POLICY "rls_master_aktivitas_kerja" ON "legacy_terasmyi_dummy_k3"."master_aktivitas_kerja"
+ALTER TABLE "ohs"."master_aktivitas_kerja" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_master_aktivitas_kerja" ON "ohs"."master_aktivitas_kerja";
+CREATE POLICY "rls_master_aktivitas_kerja" ON "ohs"."master_aktivitas_kerja"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."mobile_explore_comments" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."mobile_explore_comments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "post_uid" TEXT NULL,
@@ -3924,13 +3924,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."mobile_explore_comments" 
     "comment_text" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."mobile_explore_comments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_mobile_explore_comments" ON "legacy_terasmyi_dummy_k3"."mobile_explore_comments";
-CREATE POLICY "rls_mobile_explore_comments" ON "legacy_terasmyi_dummy_k3"."mobile_explore_comments"
+ALTER TABLE "ohs"."mobile_explore_comments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_mobile_explore_comments" ON "ohs"."mobile_explore_comments";
+CREATE POLICY "rls_mobile_explore_comments" ON "ohs"."mobile_explore_comments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."mobile_explore_likes" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."mobile_explore_likes" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "post_uid" TEXT NULL,
@@ -3938,13 +3938,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."mobile_explore_likes" (
     "user_name" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."mobile_explore_likes" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_mobile_explore_likes" ON "legacy_terasmyi_dummy_k3"."mobile_explore_likes";
-CREATE POLICY "rls_mobile_explore_likes" ON "legacy_terasmyi_dummy_k3"."mobile_explore_likes"
+ALTER TABLE "ohs"."mobile_explore_likes" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_mobile_explore_likes" ON "ohs"."mobile_explore_likes";
+CREATE POLICY "rls_mobile_explore_likes" ON "ohs"."mobile_explore_likes"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."notifications" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."notifications" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "user_id" INTEGER NULL,
@@ -3966,13 +3966,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."notifications" (
     "expires_at" TIMESTAMPTZ NULL,
     "deleted_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."notifications" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_notifications" ON "legacy_terasmyi_dummy_k3"."notifications";
-CREATE POLICY "rls_notifications" ON "legacy_terasmyi_dummy_k3"."notifications"
+ALTER TABLE "ohs"."notifications" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_notifications" ON "ohs"."notifications";
+CREATE POLICY "rls_notifications" ON "ohs"."notifications"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."padle_mixer_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."padle_mixer_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -4005,13 +4005,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."padle_mixer_inspections" 
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."padle_mixer_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_padle_mixer_inspections" ON "legacy_terasmyi_dummy_k3"."padle_mixer_inspections";
-CREATE POLICY "rls_padle_mixer_inspections" ON "legacy_terasmyi_dummy_k3"."padle_mixer_inspections"
+ALTER TABLE "ohs"."padle_mixer_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_padle_mixer_inspections" ON "ohs"."padle_mixer_inspections";
+CREATE POLICY "rls_padle_mixer_inspections" ON "ohs"."padle_mixer_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_approvals" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."permit_approvals" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_approval" INTEGER NULL,
     "id_permit" INTEGER NULL,
@@ -4025,13 +4025,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_approvals" (
     "ip_address" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."permit_approvals" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_permit_approvals" ON "legacy_terasmyi_dummy_k3"."permit_approvals";
-CREATE POLICY "rls_permit_approvals" ON "legacy_terasmyi_dummy_k3"."permit_approvals"
+ALTER TABLE "ohs"."permit_approvals" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_permit_approvals" ON "ohs"."permit_approvals";
+CREATE POLICY "rls_permit_approvals" ON "ohs"."permit_approvals"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_attachments" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."permit_attachments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_attachment" INTEGER NULL,
     "id_permit" INTEGER NULL,
@@ -4040,13 +4040,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_attachments" (
     "jenis_dokumen" TEXT NULL,
     "uploaded_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."permit_attachments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_permit_attachments" ON "legacy_terasmyi_dummy_k3"."permit_attachments";
-CREATE POLICY "rls_permit_attachments" ON "legacy_terasmyi_dummy_k3"."permit_attachments"
+ALTER TABLE "ohs"."permit_attachments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_permit_attachments" ON "ohs"."permit_attachments";
+CREATE POLICY "rls_permit_attachments" ON "ohs"."permit_attachments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_attendance" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."permit_attendance" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_attendance" INTEGER NULL,
     "id_permit" INTEGER NULL,
@@ -4055,13 +4055,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_attendance" (
     "jabatan" TEXT NULL,
     "perusahaan" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."permit_attendance" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_permit_attendance" ON "legacy_terasmyi_dummy_k3"."permit_attendance";
-CREATE POLICY "rls_permit_attendance" ON "legacy_terasmyi_dummy_k3"."permit_attendance"
+ALTER TABLE "ohs"."permit_attendance" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_permit_attendance" ON "ohs"."permit_attendance";
+CREATE POLICY "rls_permit_attendance" ON "ohs"."permit_attendance"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_audit_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."permit_audit_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_permit" INTEGER NULL,
@@ -4072,13 +4072,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_audit_logs" (
     "ip_address" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."permit_audit_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_permit_audit_logs" ON "legacy_terasmyi_dummy_k3"."permit_audit_logs";
-CREATE POLICY "rls_permit_audit_logs" ON "legacy_terasmyi_dummy_k3"."permit_audit_logs"
+ALTER TABLE "ohs"."permit_audit_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_permit_audit_logs" ON "ohs"."permit_audit_logs";
+CREATE POLICY "rls_permit_audit_logs" ON "ohs"."permit_audit_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_certificates" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."permit_certificates" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_cert" INTEGER NULL,
     "id_permit" INTEGER NULL,
@@ -4088,13 +4088,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_certificates" (
     "created_at" TIMESTAMPTZ NULL,
     "created_by" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."permit_certificates" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_permit_certificates" ON "legacy_terasmyi_dummy_k3"."permit_certificates";
-CREATE POLICY "rls_permit_certificates" ON "legacy_terasmyi_dummy_k3"."permit_certificates"
+ALTER TABLE "ohs"."permit_certificates" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_permit_certificates" ON "ohs"."permit_certificates";
+CREATE POLICY "rls_permit_certificates" ON "ohs"."permit_certificates"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_gas_tests" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."permit_gas_tests" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_permit" INTEGER NULL,
@@ -4108,13 +4108,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_gas_tests" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."permit_gas_tests" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_permit_gas_tests" ON "legacy_terasmyi_dummy_k3"."permit_gas_tests";
-CREATE POLICY "rls_permit_gas_tests" ON "legacy_terasmyi_dummy_k3"."permit_gas_tests"
+ALTER TABLE "ohs"."permit_gas_tests" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_permit_gas_tests" ON "ohs"."permit_gas_tests";
+CREATE POLICY "rls_permit_gas_tests" ON "ohs"."permit_gas_tests"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_loto_isolations" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."permit_loto_isolations" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_permit" INTEGER NULL,
@@ -4128,13 +4128,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_loto_isolations" (
     "status" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."permit_loto_isolations" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_permit_loto_isolations" ON "legacy_terasmyi_dummy_k3"."permit_loto_isolations";
-CREATE POLICY "rls_permit_loto_isolations" ON "legacy_terasmyi_dummy_k3"."permit_loto_isolations"
+ALTER TABLE "ohs"."permit_loto_isolations" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_permit_loto_isolations" ON "ohs"."permit_loto_isolations";
+CREATE POLICY "rls_permit_loto_isolations" ON "ohs"."permit_loto_isolations"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_submissions" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."permit_submissions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_permit" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -4180,13 +4180,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_submissions" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."permit_submissions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_permit_submissions" ON "legacy_terasmyi_dummy_k3"."permit_submissions";
-CREATE POLICY "rls_permit_submissions" ON "legacy_terasmyi_dummy_k3"."permit_submissions"
+ALTER TABLE "ohs"."permit_submissions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_permit_submissions" ON "ohs"."permit_submissions";
+CREATE POLICY "rls_permit_submissions" ON "ohs"."permit_submissions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_transmittals" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."permit_transmittals" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "period_label" TEXT NULL,
@@ -4211,13 +4211,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."permit_transmittals" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."permit_transmittals" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_permit_transmittals" ON "legacy_terasmyi_dummy_k3"."permit_transmittals";
-CREATE POLICY "rls_permit_transmittals" ON "legacy_terasmyi_dummy_k3"."permit_transmittals"
+ALTER TABLE "ohs"."permit_transmittals" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_permit_transmittals" ON "ohs"."permit_transmittals";
+CREATE POLICY "rls_permit_transmittals" ON "ohs"."permit_transmittals"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."preuse_general_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."preuse_general_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -4248,13 +4248,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."preuse_general_inspection
     "created_by" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."preuse_general_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_preuse_general_inspections" ON "legacy_terasmyi_dummy_k3"."preuse_general_inspections";
-CREATE POLICY "rls_preuse_general_inspections" ON "legacy_terasmyi_dummy_k3"."preuse_general_inspections"
+ALTER TABLE "ohs"."preuse_general_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_preuse_general_inspections" ON "ohs"."preuse_general_inspections";
+CREATE POLICY "rls_preuse_general_inspections" ON "ohs"."preuse_general_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."proyek" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."proyek" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_proyek" INTEGER NULL,
     "client_id" INTEGER NULL,
@@ -4283,26 +4283,26 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."proyek" (
     "updated_at" TIMESTAMPTZ NULL,
     "durasi_proyek" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."proyek" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_proyek" ON "legacy_terasmyi_dummy_k3"."proyek";
-CREATE POLICY "rls_proyek" ON "legacy_terasmyi_dummy_k3"."proyek"
+ALTER TABLE "ohs"."proyek" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_proyek" ON "ohs"."proyek";
+CREATE POLICY "rls_proyek" ON "ohs"."proyek"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."proyek_aktivitas" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."proyek_aktivitas" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_proyek" INTEGER NULL,
     "id_aktivitas" INTEGER NULL,
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."proyek_aktivitas" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_proyek_aktivitas" ON "legacy_terasmyi_dummy_k3"."proyek_aktivitas";
-CREATE POLICY "rls_proyek_aktivitas" ON "legacy_terasmyi_dummy_k3"."proyek_aktivitas"
+ALTER TABLE "ohs"."proyek_aktivitas" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_proyek_aktivitas" ON "ohs"."proyek_aktivitas";
+CREATE POLICY "rls_proyek_aktivitas" ON "ohs"."proyek_aktivitas"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."risk_register_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."risk_register_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "source_method" TEXT NULL,
@@ -4313,13 +4313,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."risk_register_logs" (
     "message" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."risk_register_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_risk_register_logs" ON "legacy_terasmyi_dummy_k3"."risk_register_logs";
-CREATE POLICY "rls_risk_register_logs" ON "legacy_terasmyi_dummy_k3"."risk_register_logs"
+ALTER TABLE "ohs"."risk_register_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_risk_register_logs" ON "ohs"."risk_register_logs";
+CREATE POLICY "rls_risk_register_logs" ON "ohs"."risk_register_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."risk_register_meta" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."risk_register_meta" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "rr_number" TEXT NULL,
@@ -4350,13 +4350,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."risk_register_meta" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."risk_register_meta" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_risk_register_meta" ON "legacy_terasmyi_dummy_k3"."risk_register_meta";
-CREATE POLICY "rls_risk_register_meta" ON "legacy_terasmyi_dummy_k3"."risk_register_meta"
+ALTER TABLE "ohs"."risk_register_meta" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_risk_register_meta" ON "ohs"."risk_register_meta";
+CREATE POLICY "rls_risk_register_meta" ON "ohs"."risk_register_meta"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."risk_register_revisions" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."risk_register_revisions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "source_method" TEXT NULL,
@@ -4369,50 +4369,50 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."risk_register_revisions" 
     "snapshot_json" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."risk_register_revisions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_risk_register_revisions" ON "legacy_terasmyi_dummy_k3"."risk_register_revisions";
-CREATE POLICY "rls_risk_register_revisions" ON "legacy_terasmyi_dummy_k3"."risk_register_revisions"
+ALTER TABLE "ohs"."risk_register_revisions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_risk_register_revisions" ON "ohs"."risk_register_revisions";
+CREATE POLICY "rls_risk_register_revisions" ON "ohs"."risk_register_revisions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."roles" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."roles" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_role" INTEGER NULL,
     "role_name" TEXT NULL,
     "approval_level" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."roles" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_roles" ON "legacy_terasmyi_dummy_k3"."roles";
-CREATE POLICY "rls_roles" ON "legacy_terasmyi_dummy_k3"."roles"
+ALTER TABLE "ohs"."roles" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_roles" ON "ohs"."roles";
+CREATE POLICY "rls_roles" ON "ohs"."roles"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_bookmarks" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."safety_moment_bookmarks" (
     "_zh_tenant_id" UUID NOT NULL,
     "post_id" INTEGER NULL,
     "user_id" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."safety_moment_bookmarks" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_safety_moment_bookmarks" ON "legacy_terasmyi_dummy_k3"."safety_moment_bookmarks";
-CREATE POLICY "rls_safety_moment_bookmarks" ON "legacy_terasmyi_dummy_k3"."safety_moment_bookmarks"
+ALTER TABLE "ohs"."safety_moment_bookmarks" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_safety_moment_bookmarks" ON "ohs"."safety_moment_bookmarks";
+CREATE POLICY "rls_safety_moment_bookmarks" ON "ohs"."safety_moment_bookmarks"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_likes" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."safety_moment_likes" (
     "_zh_tenant_id" UUID NOT NULL,
     "post_id" INTEGER NULL,
     "user_id" INTEGER NULL,
     "reaction_type" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."safety_moment_likes" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_safety_moment_likes" ON "legacy_terasmyi_dummy_k3"."safety_moment_likes";
-CREATE POLICY "rls_safety_moment_likes" ON "legacy_terasmyi_dummy_k3"."safety_moment_likes"
+ALTER TABLE "ohs"."safety_moment_likes" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_safety_moment_likes" ON "ohs"."safety_moment_likes";
+CREATE POLICY "rls_safety_moment_likes" ON "ohs"."safety_moment_likes"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_media" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."safety_moment_media" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "post_id" INTEGER NULL,
@@ -4421,13 +4421,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_media" (
     "mime_type" TEXT NULL,
     "sort_order" SMALLINT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."safety_moment_media" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_safety_moment_media" ON "legacy_terasmyi_dummy_k3"."safety_moment_media";
-CREATE POLICY "rls_safety_moment_media" ON "legacy_terasmyi_dummy_k3"."safety_moment_media"
+ALTER TABLE "ohs"."safety_moment_media" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_safety_moment_media" ON "ohs"."safety_moment_media";
+CREATE POLICY "rls_safety_moment_media" ON "ohs"."safety_moment_media"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_notifications" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."safety_moment_notifications" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "recipient_user_id" INTEGER NULL,
@@ -4441,39 +4441,39 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_notificatio
     "is_read" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."safety_moment_notifications" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_safety_moment_notifications" ON "legacy_terasmyi_dummy_k3"."safety_moment_notifications";
-CREATE POLICY "rls_safety_moment_notifications" ON "legacy_terasmyi_dummy_k3"."safety_moment_notifications"
+ALTER TABLE "ohs"."safety_moment_notifications" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_safety_moment_notifications" ON "ohs"."safety_moment_notifications";
+CREATE POLICY "rls_safety_moment_notifications" ON "ohs"."safety_moment_notifications"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_policy_consents" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."safety_moment_policy_consents" (
     "_zh_tenant_id" UUID NOT NULL,
     "user_id" INTEGER NULL,
     "policy_version" TEXT NULL,
     "agreed_at" TIMESTAMPTZ NULL,
     "ip_address" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."safety_moment_policy_consents" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_safety_moment_policy_consents" ON "legacy_terasmyi_dummy_k3"."safety_moment_policy_consents";
-CREATE POLICY "rls_safety_moment_policy_consents" ON "legacy_terasmyi_dummy_k3"."safety_moment_policy_consents"
+ALTER TABLE "ohs"."safety_moment_policy_consents" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_safety_moment_policy_consents" ON "ohs"."safety_moment_policy_consents";
+CREATE POLICY "rls_safety_moment_policy_consents" ON "ohs"."safety_moment_policy_consents"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_poll_votes" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."safety_moment_poll_votes" (
     "_zh_tenant_id" UUID NOT NULL,
     "post_id" INTEGER NULL,
     "user_id" INTEGER NULL,
     "option_idx" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."safety_moment_poll_votes" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_safety_moment_poll_votes" ON "legacy_terasmyi_dummy_k3"."safety_moment_poll_votes";
-CREATE POLICY "rls_safety_moment_poll_votes" ON "legacy_terasmyi_dummy_k3"."safety_moment_poll_votes"
+ALTER TABLE "ohs"."safety_moment_poll_votes" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_safety_moment_poll_votes" ON "ohs"."safety_moment_poll_votes";
+CREATE POLICY "rls_safety_moment_poll_votes" ON "ohs"."safety_moment_poll_votes"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_posts" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."safety_moment_posts" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "parent_id" INTEGER NULL,
@@ -4504,13 +4504,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_posts" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."safety_moment_posts" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_safety_moment_posts" ON "legacy_terasmyi_dummy_k3"."safety_moment_posts";
-CREATE POLICY "rls_safety_moment_posts" ON "legacy_terasmyi_dummy_k3"."safety_moment_posts"
+ALTER TABLE "ohs"."safety_moment_posts" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_safety_moment_posts" ON "ohs"."safety_moment_posts";
+CREATE POLICY "rls_safety_moment_posts" ON "ohs"."safety_moment_posts"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_reports" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."safety_moment_reports" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "post_id" INTEGER NULL,
@@ -4523,13 +4523,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."safety_moment_reports" (
     "reviewed_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."safety_moment_reports" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_safety_moment_reports" ON "legacy_terasmyi_dummy_k3"."safety_moment_reports";
-CREATE POLICY "rls_safety_moment_reports" ON "legacy_terasmyi_dummy_k3"."safety_moment_reports"
+ALTER TABLE "ohs"."safety_moment_reports" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_safety_moment_reports" ON "ohs"."safety_moment_reports";
+CREATE POLICY "rls_safety_moment_reports" ON "ohs"."safety_moment_reports"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."smoke_detector_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."smoke_detector_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_code" TEXT NULL,
@@ -4555,13 +4555,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."smoke_detector_inspection
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."smoke_detector_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_smoke_detector_inspections" ON "legacy_terasmyi_dummy_k3"."smoke_detector_inspections";
-CREATE POLICY "rls_smoke_detector_inspections" ON "legacy_terasmyi_dummy_k3"."smoke_detector_inspections"
+ALTER TABLE "ohs"."smoke_detector_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_smoke_detector_inspections" ON "ohs"."smoke_detector_inspections";
+CREATE POLICY "rls_smoke_detector_inspections" ON "ohs"."smoke_detector_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_crane_models" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."st_crane_models" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "type" TEXT NULL,
@@ -4573,13 +4573,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_crane_models" (
     "year" INTEGER NULL,
     "standard" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."st_crane_models" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_st_crane_models" ON "legacy_terasmyi_dummy_k3"."st_crane_models";
-CREATE POLICY "rls_st_crane_models" ON "legacy_terasmyi_dummy_k3"."st_crane_models"
+ALTER TABLE "ohs"."st_crane_models" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_st_crane_models" ON "ohs"."st_crane_models";
+CREATE POLICY "rls_st_crane_models" ON "ohs"."st_crane_models"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."st_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "lifting_plan_id" INTEGER NULL,
@@ -4590,13 +4590,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_inspections" (
     "notes" TEXT NULL,
     "next_inspection_date" DATE NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."st_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_st_inspections" ON "legacy_terasmyi_dummy_k3"."st_inspections";
-CREATE POLICY "rls_st_inspections" ON "legacy_terasmyi_dummy_k3"."st_inspections"
+ALTER TABLE "ohs"."st_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_st_inspections" ON "ohs"."st_inspections";
+CREATE POLICY "rls_st_inspections" ON "ohs"."st_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_lifting_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."st_lifting_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "lifting_plan_id" INTEGER NULL,
@@ -4608,13 +4608,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_lifting_inspections" (
     "created_at" TIMESTAMPTZ NULL,
     "safety_factor" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."st_lifting_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_st_lifting_inspections" ON "legacy_terasmyi_dummy_k3"."st_lifting_inspections";
-CREATE POLICY "rls_st_lifting_inspections" ON "legacy_terasmyi_dummy_k3"."st_lifting_inspections"
+ALTER TABLE "ohs"."st_lifting_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_st_lifting_inspections" ON "ohs"."st_lifting_inspections";
+CREATE POLICY "rls_st_lifting_inspections" ON "ohs"."st_lifting_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_lifting_plans" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."st_lifting_plans" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_name" TEXT NULL,
@@ -4647,13 +4647,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_lifting_plans" (
     "id_proyek" INTEGER NULL,
     "area_pengangkatan" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."st_lifting_plans" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_st_lifting_plans" ON "legacy_terasmyi_dummy_k3"."st_lifting_plans";
-CREATE POLICY "rls_st_lifting_plans" ON "legacy_terasmyi_dummy_k3"."st_lifting_plans"
+ALTER TABLE "ohs"."st_lifting_plans" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_st_lifting_plans" ON "ohs"."st_lifting_plans";
+CREATE POLICY "rls_st_lifting_plans" ON "ohs"."st_lifting_plans"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_load_charts" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."st_load_charts" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "crane_id" INTEGER NULL,
@@ -4662,13 +4662,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_load_charts" (
     "boom_length_m" NUMERIC(6,2) NULL,
     "angle_deg" NUMERIC(5,2) NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."st_load_charts" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_st_load_charts" ON "legacy_terasmyi_dummy_k3"."st_load_charts";
-CREATE POLICY "rls_st_load_charts" ON "legacy_terasmyi_dummy_k3"."st_load_charts"
+ALTER TABLE "ohs"."st_load_charts" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_st_load_charts" ON "ohs"."st_load_charts";
+CREATE POLICY "rls_st_load_charts" ON "ohs"."st_load_charts"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_rigging_details" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."st_rigging_details" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "lifting_plan_id" INTEGER NULL,
@@ -4678,13 +4678,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_rigging_details" (
     "tension_kg" NUMERIC(10,2) NULL,
     "position" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."st_rigging_details" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_st_rigging_details" ON "legacy_terasmyi_dummy_k3"."st_rigging_details";
-CREATE POLICY "rls_st_rigging_details" ON "legacy_terasmyi_dummy_k3"."st_rigging_details"
+ALTER TABLE "ohs"."st_rigging_details" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_st_rigging_details" ON "ohs"."st_rigging_details";
+CREATE POLICY "rls_st_rigging_details" ON "ohs"."st_rigging_details"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_rigging_equipment" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."st_rigging_equipment" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "type" TEXT NULL,
@@ -4695,13 +4695,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_rigging_equipment" (
     "safety_factor" NUMERIC(4,2) NULL,
     "standard" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."st_rigging_equipment" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_st_rigging_equipment" ON "legacy_terasmyi_dummy_k3"."st_rigging_equipment";
-CREATE POLICY "rls_st_rigging_equipment" ON "legacy_terasmyi_dummy_k3"."st_rigging_equipment"
+ALTER TABLE "ohs"."st_rigging_equipment" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_st_rigging_equipment" ON "ohs"."st_rigging_equipment";
+CREATE POLICY "rls_st_rigging_equipment" ON "ohs"."st_rigging_equipment"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_safety_checks" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."st_safety_checks" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "lifting_plan_id" INTEGER NULL,
@@ -4711,13 +4711,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_safety_checks" (
     "checked_by" INTEGER NULL,
     "checked_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."st_safety_checks" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_st_safety_checks" ON "legacy_terasmyi_dummy_k3"."st_safety_checks";
-CREATE POLICY "rls_st_safety_checks" ON "legacy_terasmyi_dummy_k3"."st_safety_checks"
+ALTER TABLE "ohs"."st_safety_checks" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_st_safety_checks" ON "ohs"."st_safety_checks";
+CREATE POLICY "rls_st_safety_checks" ON "ohs"."st_safety_checks"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_standards_library" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."st_standards_library" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "standard_code" TEXT NULL,
@@ -4727,13 +4727,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."st_standards_library" (
     "description" TEXT NULL,
     "reference_url" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."st_standards_library" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_st_standards_library" ON "legacy_terasmyi_dummy_k3"."st_standards_library";
-CREATE POLICY "rls_st_standards_library" ON "legacy_terasmyi_dummy_k3"."st_standards_library"
+ALTER TABLE "ohs"."st_standards_library" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_st_standards_library" ON "ohs"."st_standards_library";
+CREATE POLICY "rls_st_standards_library" ON "ohs"."st_standards_library"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."training_employee_matrix" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."training_employee_matrix" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -4742,13 +4742,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."training_employee_matrix"
     "is_required" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."training_employee_matrix" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_employee_matrix" ON "legacy_terasmyi_dummy_k3"."training_employee_matrix";
-CREATE POLICY "rls_training_employee_matrix" ON "legacy_terasmyi_dummy_k3"."training_employee_matrix"
+ALTER TABLE "ohs"."training_employee_matrix" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_employee_matrix" ON "ohs"."training_employee_matrix";
+CREATE POLICY "rls_training_employee_matrix" ON "ohs"."training_employee_matrix"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."training_matrix" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."training_matrix" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -4759,13 +4759,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."training_matrix" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."training_matrix" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_matrix" ON "legacy_terasmyi_dummy_k3"."training_matrix";
-CREATE POLICY "rls_training_matrix" ON "legacy_terasmyi_dummy_k3"."training_matrix"
+ALTER TABLE "ohs"."training_matrix" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_matrix" ON "ohs"."training_matrix";
+CREATE POLICY "rls_training_matrix" ON "ohs"."training_matrix"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."training_schedule_participants" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."training_schedule_participants" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "schedule_id" INTEGER NULL,
@@ -4775,13 +4775,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."training_schedule_partici
     "certificate_no" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."training_schedule_participants" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_schedule_participants" ON "legacy_terasmyi_dummy_k3"."training_schedule_participants";
-CREATE POLICY "rls_training_schedule_participants" ON "legacy_terasmyi_dummy_k3"."training_schedule_participants"
+ALTER TABLE "ohs"."training_schedule_participants" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_schedule_participants" ON "ohs"."training_schedule_participants";
+CREATE POLICY "rls_training_schedule_participants" ON "ohs"."training_schedule_participants"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."training_schedules" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."training_schedules" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "training_name" TEXT NULL,
@@ -4798,13 +4798,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."training_schedules" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."training_schedules" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_training_schedules" ON "legacy_terasmyi_dummy_k3"."training_schedules";
-CREATE POLICY "rls_training_schedules" ON "legacy_terasmyi_dummy_k3"."training_schedules"
+ALTER TABLE "ohs"."training_schedules" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_training_schedules" ON "ohs"."training_schedules";
+CREATE POLICY "rls_training_schedules" ON "ohs"."training_schedules"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."trainings" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."trainings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_proyek" INTEGER NULL,
@@ -4823,13 +4823,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."trainings" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."trainings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_trainings" ON "legacy_terasmyi_dummy_k3"."trainings";
-CREATE POLICY "rls_trainings" ON "legacy_terasmyi_dummy_k3"."trainings"
+ALTER TABLE "ohs"."trainings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_trainings" ON "ohs"."trainings";
+CREATE POLICY "rls_trainings" ON "ohs"."trainings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."user_settings" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."user_settings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -4838,13 +4838,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."user_settings" (
     "notifications_enabled" SMALLINT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."user_settings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_user_settings" ON "legacy_terasmyi_dummy_k3"."user_settings";
-CREATE POLICY "rls_user_settings" ON "legacy_terasmyi_dummy_k3"."user_settings"
+ALTER TABLE "ohs"."user_settings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_user_settings" ON "ohs"."user_settings";
+CREATE POLICY "rls_user_settings" ON "ohs"."user_settings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."user_table_prefs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."user_table_prefs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "user_id" INTEGER NULL,
@@ -4852,13 +4852,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."user_table_prefs" (
     "pref_value" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."user_table_prefs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_user_table_prefs" ON "legacy_terasmyi_dummy_k3"."user_table_prefs";
-CREATE POLICY "rls_user_table_prefs" ON "legacy_terasmyi_dummy_k3"."user_table_prefs"
+ALTER TABLE "ohs"."user_table_prefs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_user_table_prefs" ON "ohs"."user_table_prefs";
+CREATE POLICY "rls_user_table_prefs" ON "ohs"."user_table_prefs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."users" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."users" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_user" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -4891,13 +4891,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."users" (
     "updated_at" TIMESTAMPTZ NULL,
     "remember_token" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."users" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_users" ON "legacy_terasmyi_dummy_k3"."users";
-CREATE POLICY "rls_users" ON "legacy_terasmyi_dummy_k3"."users"
+ALTER TABLE "ohs"."users" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_users" ON "ohs"."users";
+CREATE POLICY "rls_users" ON "ohs"."users"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."vehicle_inventory" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."vehicle_inventory" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "unit_code" TEXT NULL,
@@ -4907,13 +4907,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."vehicle_inventory" (
     "status" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."vehicle_inventory" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_vehicle_inventory" ON "legacy_terasmyi_dummy_k3"."vehicle_inventory";
-CREATE POLICY "rls_vehicle_inventory" ON "legacy_terasmyi_dummy_k3"."vehicle_inventory"
+ALTER TABLE "ohs"."vehicle_inventory" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_vehicle_inventory" ON "ohs"."vehicle_inventory";
+CREATE POLICY "rls_vehicle_inventory" ON "ohs"."vehicle_inventory"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_activity_logs" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."weekly_hse_activity_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_id" INTEGER NULL,
@@ -4923,13 +4923,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_activity_logs"
     "description" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."weekly_hse_activity_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_weekly_hse_activity_logs" ON "legacy_terasmyi_dummy_k3"."weekly_hse_activity_logs";
-CREATE POLICY "rls_weekly_hse_activity_logs" ON "legacy_terasmyi_dummy_k3"."weekly_hse_activity_logs"
+ALTER TABLE "ohs"."weekly_hse_activity_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_weekly_hse_activity_logs" ON "ohs"."weekly_hse_activity_logs";
+CREATE POLICY "rls_weekly_hse_activity_logs" ON "ohs"."weekly_hse_activity_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_checklist_items" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."weekly_hse_checklist_items" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_id" INTEGER NULL,
@@ -4940,13 +4940,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_checklist_item
     "catatan" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."weekly_hse_checklist_items" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_weekly_hse_checklist_items" ON "legacy_terasmyi_dummy_k3"."weekly_hse_checklist_items";
-CREATE POLICY "rls_weekly_hse_checklist_items" ON "legacy_terasmyi_dummy_k3"."weekly_hse_checklist_items"
+ALTER TABLE "ohs"."weekly_hse_checklist_items" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_weekly_hse_checklist_items" ON "ohs"."weekly_hse_checklist_items";
+CREATE POLICY "rls_weekly_hse_checklist_items" ON "ohs"."weekly_hse_checklist_items"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_findings" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."weekly_hse_findings" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_id" INTEGER NULL,
@@ -4958,13 +4958,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_findings" (
     "status_tindakan" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."weekly_hse_findings" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_weekly_hse_findings" ON "legacy_terasmyi_dummy_k3"."weekly_hse_findings";
-CREATE POLICY "rls_weekly_hse_findings" ON "legacy_terasmyi_dummy_k3"."weekly_hse_findings"
+ALTER TABLE "ohs"."weekly_hse_findings" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_weekly_hse_findings" ON "ohs"."weekly_hse_findings";
+CREATE POLICY "rls_weekly_hse_findings" ON "ohs"."weekly_hse_findings"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_inspections" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."weekly_hse_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "no_inspeksi" TEXT NULL,
@@ -4993,13 +4993,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_inspections" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."weekly_hse_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_weekly_hse_inspections" ON "legacy_terasmyi_dummy_k3"."weekly_hse_inspections";
-CREATE POLICY "rls_weekly_hse_inspections" ON "legacy_terasmyi_dummy_k3"."weekly_hse_inspections"
+ALTER TABLE "ohs"."weekly_hse_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_weekly_hse_inspections" ON "ohs"."weekly_hse_inspections";
+CREATE POLICY "rls_weekly_hse_inspections" ON "ohs"."weekly_hse_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_photos" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."weekly_hse_photos" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_id" INTEGER NULL,
@@ -5010,13 +5010,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_photos" (
     "uploaded_by" INTEGER NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."weekly_hse_photos" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_weekly_hse_photos" ON "legacy_terasmyi_dummy_k3"."weekly_hse_photos";
-CREATE POLICY "rls_weekly_hse_photos" ON "legacy_terasmyi_dummy_k3"."weekly_hse_photos"
+ALTER TABLE "ohs"."weekly_hse_photos" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_weekly_hse_photos" ON "ohs"."weekly_hse_photos";
+CREATE POLICY "rls_weekly_hse_photos" ON "ohs"."weekly_hse_photos"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_k3";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_team_members" (
+CREATE SCHEMA IF NOT EXISTS "ohs";
+CREATE TABLE IF NOT EXISTS "ohs"."weekly_hse_team_members" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "inspection_id" INTEGER NULL,
@@ -5026,13 +5026,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_k3"."weekly_hse_team_members" 
     "peran" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_k3"."weekly_hse_team_members" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_weekly_hse_team_members" ON "legacy_terasmyi_dummy_k3"."weekly_hse_team_members";
-CREATE POLICY "rls_weekly_hse_team_members" ON "legacy_terasmyi_dummy_k3"."weekly_hse_team_members"
+ALTER TABLE "ohs"."weekly_hse_team_members" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_weekly_hse_team_members" ON "ohs"."weekly_hse_team_members";
+CREATE POLICY "rls_weekly_hse_team_members" ON "ohs"."weekly_hse_team_members"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_containers" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_containers" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5046,13 +5046,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_containers" (
     "remarks" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_containers" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_containers" ON "legacy_terasmyi_dummy_logistic"."log_containers";
-CREATE POLICY "rls_log_containers" ON "legacy_terasmyi_dummy_logistic"."log_containers"
+ALTER TABLE "logistic"."log_containers" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_containers" ON "logistic"."log_containers";
+CREATE POLICY "rls_log_containers" ON "logistic"."log_containers"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_equipment_assets" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_equipment_assets" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5072,13 +5072,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_equipment_asset
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_equipment_assets" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_equipment_assets" ON "legacy_terasmyi_dummy_logistic"."log_equipment_assets";
-CREATE POLICY "rls_log_equipment_assets" ON "legacy_terasmyi_dummy_logistic"."log_equipment_assets"
+ALTER TABLE "logistic"."log_equipment_assets" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_equipment_assets" ON "logistic"."log_equipment_assets";
+CREATE POLICY "rls_log_equipment_assets" ON "logistic"."log_equipment_assets"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_equipment_inspections" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_equipment_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "equipment_id" INTEGER NULL,
@@ -5095,13 +5095,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_equipment_inspe
     "inspector_name" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_equipment_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_equipment_inspections" ON "legacy_terasmyi_dummy_logistic"."log_equipment_inspections";
-CREATE POLICY "rls_log_equipment_inspections" ON "legacy_terasmyi_dummy_logistic"."log_equipment_inspections"
+ALTER TABLE "logistic"."log_equipment_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_equipment_inspections" ON "logistic"."log_equipment_inspections";
+CREATE POLICY "rls_log_equipment_inspections" ON "logistic"."log_equipment_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_field_stock_checks" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_field_stock_checks" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "project_id" INTEGER NULL,
@@ -5116,13 +5116,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_field_stock_che
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_field_stock_checks" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_field_stock_checks" ON "legacy_terasmyi_dummy_logistic"."log_field_stock_checks";
-CREATE POLICY "rls_log_field_stock_checks" ON "legacy_terasmyi_dummy_logistic"."log_field_stock_checks"
+ALTER TABLE "logistic"."log_field_stock_checks" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_field_stock_checks" ON "logistic"."log_field_stock_checks";
+CREATE POLICY "rls_log_field_stock_checks" ON "logistic"."log_field_stock_checks"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_issue_slips" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_issue_slips" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "project_id" INTEGER NULL,
@@ -5137,13 +5137,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_issue_slips" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_issue_slips" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_issue_slips" ON "legacy_terasmyi_dummy_logistic"."log_issue_slips";
-CREATE POLICY "rls_log_issue_slips" ON "legacy_terasmyi_dummy_logistic"."log_issue_slips"
+ALTER TABLE "logistic"."log_issue_slips" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_issue_slips" ON "logistic"."log_issue_slips";
+CREATE POLICY "rls_log_issue_slips" ON "logistic"."log_issue_slips"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_item_categories" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_item_categories" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "code" TEXT NULL,
@@ -5153,13 +5153,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_item_categories
     "is_client_material" SMALLINT NULL,
     "sort_order" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_item_categories" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_item_categories" ON "legacy_terasmyi_dummy_logistic"."log_item_categories";
-CREATE POLICY "rls_log_item_categories" ON "legacy_terasmyi_dummy_logistic"."log_item_categories"
+ALTER TABLE "logistic"."log_item_categories" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_item_categories" ON "logistic"."log_item_categories";
+CREATE POLICY "rls_log_item_categories" ON "logistic"."log_item_categories"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_items" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_items" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5177,13 +5177,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_items" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_items" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_items" ON "legacy_terasmyi_dummy_logistic"."log_items";
-CREATE POLICY "rls_log_items" ON "legacy_terasmyi_dummy_logistic"."log_items"
+ALTER TABLE "logistic"."log_items" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_items" ON "logistic"."log_items";
+CREATE POLICY "rls_log_items" ON "logistic"."log_items"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_maintenance_schedules" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_maintenance_schedules" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5203,13 +5203,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_maintenance_sch
     "notes" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_maintenance_schedules" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_maintenance_schedules" ON "legacy_terasmyi_dummy_logistic"."log_maintenance_schedules";
-CREATE POLICY "rls_log_maintenance_schedules" ON "legacy_terasmyi_dummy_logistic"."log_maintenance_schedules"
+ALTER TABLE "logistic"."log_maintenance_schedules" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_maintenance_schedules" ON "logistic"."log_maintenance_schedules";
+CREATE POLICY "rls_log_maintenance_schedules" ON "logistic"."log_maintenance_schedules"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_monthly_report_signoffs" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_monthly_report_signoffs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5231,13 +5231,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_monthly_report_
     "notes" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_monthly_report_signoffs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_monthly_report_signoffs" ON "legacy_terasmyi_dummy_logistic"."log_monthly_report_signoffs";
-CREATE POLICY "rls_log_monthly_report_signoffs" ON "legacy_terasmyi_dummy_logistic"."log_monthly_report_signoffs"
+ALTER TABLE "logistic"."log_monthly_report_signoffs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_monthly_report_signoffs" ON "logistic"."log_monthly_report_signoffs";
+CREATE POLICY "rls_log_monthly_report_signoffs" ON "logistic"."log_monthly_report_signoffs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_ppbj_requests" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_ppbj_requests" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "project_id" INTEGER NULL,
@@ -5264,13 +5264,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_ppbj_requests" 
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_ppbj_requests" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_ppbj_requests" ON "legacy_terasmyi_dummy_logistic"."log_ppbj_requests";
-CREATE POLICY "rls_log_ppbj_requests" ON "legacy_terasmyi_dummy_logistic"."log_ppbj_requests"
+ALTER TABLE "logistic"."log_ppbj_requests" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_ppbj_requests" ON "logistic"."log_ppbj_requests";
+CREATE POLICY "rls_log_ppbj_requests" ON "logistic"."log_ppbj_requests"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_projects" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_projects" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "hris_proyek_id" INTEGER NULL,
@@ -5284,13 +5284,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_projects" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_projects" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_projects" ON "legacy_terasmyi_dummy_logistic"."log_projects";
-CREATE POLICY "rls_log_projects" ON "legacy_terasmyi_dummy_logistic"."log_projects"
+ALTER TABLE "logistic"."log_projects" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_projects" ON "logistic"."log_projects";
+CREATE POLICY "rls_log_projects" ON "logistic"."log_projects"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_stock_transactions" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_stock_transactions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "project_id" INTEGER NULL,
@@ -5307,13 +5307,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_stock_transacti
     "created_by" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_stock_transactions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_stock_transactions" ON "legacy_terasmyi_dummy_logistic"."log_stock_transactions";
-CREATE POLICY "rls_log_stock_transactions" ON "legacy_terasmyi_dummy_logistic"."log_stock_transactions"
+ALTER TABLE "logistic"."log_stock_transactions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_stock_transactions" ON "logistic"."log_stock_transactions";
+CREATE POLICY "rls_log_stock_transactions" ON "logistic"."log_stock_transactions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_vehicle_inspections" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_vehicle_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "vehicle_id" INTEGER NULL,
@@ -5330,13 +5330,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_vehicle_inspect
     "inspector_name" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_vehicle_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_vehicle_inspections" ON "legacy_terasmyi_dummy_logistic"."log_vehicle_inspections";
-CREATE POLICY "rls_log_vehicle_inspections" ON "legacy_terasmyi_dummy_logistic"."log_vehicle_inspections"
+ALTER TABLE "logistic"."log_vehicle_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_vehicle_inspections" ON "logistic"."log_vehicle_inspections";
+CREATE POLICY "rls_log_vehicle_inspections" ON "logistic"."log_vehicle_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_vehicles" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_vehicles" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5362,13 +5362,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_vehicles" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_vehicles" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_vehicles" ON "legacy_terasmyi_dummy_logistic"."log_vehicles";
-CREATE POLICY "rls_log_vehicles" ON "legacy_terasmyi_dummy_logistic"."log_vehicles"
+ALTER TABLE "logistic"."log_vehicles" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_vehicles" ON "logistic"."log_vehicles";
+CREATE POLICY "rls_log_vehicles" ON "logistic"."log_vehicles"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_warehouse_audit_photos" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_warehouse_audit_photos" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "audit_id" INTEGER NULL,
@@ -5380,13 +5380,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_warehouse_audit
     "uploaded_by" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_warehouse_audit_photos" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_warehouse_audit_photos" ON "legacy_terasmyi_dummy_logistic"."log_warehouse_audit_photos";
-CREATE POLICY "rls_log_warehouse_audit_photos" ON "legacy_terasmyi_dummy_logistic"."log_warehouse_audit_photos"
+ALTER TABLE "logistic"."log_warehouse_audit_photos" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_warehouse_audit_photos" ON "logistic"."log_warehouse_audit_photos";
+CREATE POLICY "rls_log_warehouse_audit_photos" ON "logistic"."log_warehouse_audit_photos"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_warehouse_audits" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_warehouse_audits" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5407,13 +5407,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_warehouse_audit
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_warehouse_audits" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_warehouse_audits" ON "legacy_terasmyi_dummy_logistic"."log_warehouse_audits";
-CREATE POLICY "rls_log_warehouse_audits" ON "legacy_terasmyi_dummy_logistic"."log_warehouse_audits"
+ALTER TABLE "logistic"."log_warehouse_audits" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_warehouse_audits" ON "logistic"."log_warehouse_audits";
+CREATE POLICY "rls_log_warehouse_audits" ON "logistic"."log_warehouse_audits"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_logistic";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_warehouses" (
+CREATE SCHEMA IF NOT EXISTS "logistic";
+CREATE TABLE IF NOT EXISTS "logistic"."log_warehouses" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5424,13 +5424,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_logistic"."log_warehouses" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_logistic"."log_warehouses" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_warehouses" ON "legacy_terasmyi_dummy_logistic"."log_warehouses";
-CREATE POLICY "rls_log_warehouses" ON "legacy_terasmyi_dummy_logistic"."log_warehouses"
+ALTER TABLE "logistic"."log_warehouses" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_warehouses" ON "logistic"."log_warehouses";
+CREATE POLICY "rls_log_warehouses" ON "logistic"."log_warehouses"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_containers" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_containers" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5444,13 +5444,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_containers" (
     "remarks" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_containers" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_containers" ON "legacy_terasmyi_dummy_matcon"."log_containers";
-CREATE POLICY "rls_log_containers" ON "legacy_terasmyi_dummy_matcon"."log_containers"
+ALTER TABLE "material"."log_containers" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_containers" ON "material"."log_containers";
+CREATE POLICY "rls_log_containers" ON "material"."log_containers"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_equipment_assets" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_equipment_assets" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5470,13 +5470,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_equipment_assets"
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_equipment_assets" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_equipment_assets" ON "legacy_terasmyi_dummy_matcon"."log_equipment_assets";
-CREATE POLICY "rls_log_equipment_assets" ON "legacy_terasmyi_dummy_matcon"."log_equipment_assets"
+ALTER TABLE "material"."log_equipment_assets" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_equipment_assets" ON "material"."log_equipment_assets";
+CREATE POLICY "rls_log_equipment_assets" ON "material"."log_equipment_assets"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_equipment_inspections" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_equipment_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "equipment_id" INTEGER NULL,
@@ -5493,13 +5493,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_equipment_inspect
     "inspector_name" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_equipment_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_equipment_inspections" ON "legacy_terasmyi_dummy_matcon"."log_equipment_inspections";
-CREATE POLICY "rls_log_equipment_inspections" ON "legacy_terasmyi_dummy_matcon"."log_equipment_inspections"
+ALTER TABLE "material"."log_equipment_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_equipment_inspections" ON "material"."log_equipment_inspections";
+CREATE POLICY "rls_log_equipment_inspections" ON "material"."log_equipment_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_field_stock_checks" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_field_stock_checks" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "project_id" INTEGER NULL,
@@ -5514,13 +5514,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_field_stock_check
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_field_stock_checks" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_field_stock_checks" ON "legacy_terasmyi_dummy_matcon"."log_field_stock_checks";
-CREATE POLICY "rls_log_field_stock_checks" ON "legacy_terasmyi_dummy_matcon"."log_field_stock_checks"
+ALTER TABLE "material"."log_field_stock_checks" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_field_stock_checks" ON "material"."log_field_stock_checks";
+CREATE POLICY "rls_log_field_stock_checks" ON "material"."log_field_stock_checks"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_issue_slips" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_issue_slips" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "project_id" INTEGER NULL,
@@ -5535,13 +5535,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_issue_slips" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_issue_slips" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_issue_slips" ON "legacy_terasmyi_dummy_matcon"."log_issue_slips";
-CREATE POLICY "rls_log_issue_slips" ON "legacy_terasmyi_dummy_matcon"."log_issue_slips"
+ALTER TABLE "material"."log_issue_slips" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_issue_slips" ON "material"."log_issue_slips";
+CREATE POLICY "rls_log_issue_slips" ON "material"."log_issue_slips"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_item_categories" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_item_categories" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "code" TEXT NULL,
@@ -5551,13 +5551,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_item_categories" 
     "is_client_material" SMALLINT NULL,
     "sort_order" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_item_categories" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_item_categories" ON "legacy_terasmyi_dummy_matcon"."log_item_categories";
-CREATE POLICY "rls_log_item_categories" ON "legacy_terasmyi_dummy_matcon"."log_item_categories"
+ALTER TABLE "material"."log_item_categories" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_item_categories" ON "material"."log_item_categories";
+CREATE POLICY "rls_log_item_categories" ON "material"."log_item_categories"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_items" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_items" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5575,13 +5575,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_items" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_items" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_items" ON "legacy_terasmyi_dummy_matcon"."log_items";
-CREATE POLICY "rls_log_items" ON "legacy_terasmyi_dummy_matcon"."log_items"
+ALTER TABLE "material"."log_items" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_items" ON "material"."log_items";
+CREATE POLICY "rls_log_items" ON "material"."log_items"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_maintenance_schedules" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_maintenance_schedules" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5601,13 +5601,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_maintenance_sched
     "notes" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_maintenance_schedules" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_maintenance_schedules" ON "legacy_terasmyi_dummy_matcon"."log_maintenance_schedules";
-CREATE POLICY "rls_log_maintenance_schedules" ON "legacy_terasmyi_dummy_matcon"."log_maintenance_schedules"
+ALTER TABLE "material"."log_maintenance_schedules" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_maintenance_schedules" ON "material"."log_maintenance_schedules";
+CREATE POLICY "rls_log_maintenance_schedules" ON "material"."log_maintenance_schedules"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_monthly_report_signoffs" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_monthly_report_signoffs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5629,13 +5629,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_monthly_report_si
     "notes" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_monthly_report_signoffs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_monthly_report_signoffs" ON "legacy_terasmyi_dummy_matcon"."log_monthly_report_signoffs";
-CREATE POLICY "rls_log_monthly_report_signoffs" ON "legacy_terasmyi_dummy_matcon"."log_monthly_report_signoffs"
+ALTER TABLE "material"."log_monthly_report_signoffs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_monthly_report_signoffs" ON "material"."log_monthly_report_signoffs";
+CREATE POLICY "rls_log_monthly_report_signoffs" ON "material"."log_monthly_report_signoffs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_ppbj_requests" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_ppbj_requests" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "project_id" INTEGER NULL,
@@ -5662,13 +5662,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_ppbj_requests" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_ppbj_requests" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_ppbj_requests" ON "legacy_terasmyi_dummy_matcon"."log_ppbj_requests";
-CREATE POLICY "rls_log_ppbj_requests" ON "legacy_terasmyi_dummy_matcon"."log_ppbj_requests"
+ALTER TABLE "material"."log_ppbj_requests" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_ppbj_requests" ON "material"."log_ppbj_requests";
+CREATE POLICY "rls_log_ppbj_requests" ON "material"."log_ppbj_requests"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_projects" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_projects" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "hris_proyek_id" INTEGER NULL,
@@ -5682,13 +5682,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_projects" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_projects" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_projects" ON "legacy_terasmyi_dummy_matcon"."log_projects";
-CREATE POLICY "rls_log_projects" ON "legacy_terasmyi_dummy_matcon"."log_projects"
+ALTER TABLE "material"."log_projects" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_projects" ON "material"."log_projects";
+CREATE POLICY "rls_log_projects" ON "material"."log_projects"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_stock_transactions" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_stock_transactions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "project_id" INTEGER NULL,
@@ -5705,13 +5705,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_stock_transaction
     "created_by" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_stock_transactions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_stock_transactions" ON "legacy_terasmyi_dummy_matcon"."log_stock_transactions";
-CREATE POLICY "rls_log_stock_transactions" ON "legacy_terasmyi_dummy_matcon"."log_stock_transactions"
+ALTER TABLE "material"."log_stock_transactions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_stock_transactions" ON "material"."log_stock_transactions";
+CREATE POLICY "rls_log_stock_transactions" ON "material"."log_stock_transactions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_vehicle_inspections" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_vehicle_inspections" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "vehicle_id" INTEGER NULL,
@@ -5728,13 +5728,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_vehicle_inspectio
     "inspector_name" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_vehicle_inspections" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_vehicle_inspections" ON "legacy_terasmyi_dummy_matcon"."log_vehicle_inspections";
-CREATE POLICY "rls_log_vehicle_inspections" ON "legacy_terasmyi_dummy_matcon"."log_vehicle_inspections"
+ALTER TABLE "material"."log_vehicle_inspections" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_vehicle_inspections" ON "material"."log_vehicle_inspections";
+CREATE POLICY "rls_log_vehicle_inspections" ON "material"."log_vehicle_inspections"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_vehicles" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_vehicles" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5760,13 +5760,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_vehicles" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_vehicles" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_vehicles" ON "legacy_terasmyi_dummy_matcon"."log_vehicles";
-CREATE POLICY "rls_log_vehicles" ON "legacy_terasmyi_dummy_matcon"."log_vehicles"
+ALTER TABLE "material"."log_vehicles" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_vehicles" ON "material"."log_vehicles";
+CREATE POLICY "rls_log_vehicles" ON "material"."log_vehicles"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_warehouse_audit_photos" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_warehouse_audit_photos" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "audit_id" INTEGER NULL,
@@ -5778,13 +5778,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_warehouse_audit_p
     "uploaded_by" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_warehouse_audit_photos" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_warehouse_audit_photos" ON "legacy_terasmyi_dummy_matcon"."log_warehouse_audit_photos";
-CREATE POLICY "rls_log_warehouse_audit_photos" ON "legacy_terasmyi_dummy_matcon"."log_warehouse_audit_photos"
+ALTER TABLE "material"."log_warehouse_audit_photos" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_warehouse_audit_photos" ON "material"."log_warehouse_audit_photos";
+CREATE POLICY "rls_log_warehouse_audit_photos" ON "material"."log_warehouse_audit_photos"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_warehouse_audits" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_warehouse_audits" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5805,13 +5805,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_warehouse_audits"
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_warehouse_audits" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_warehouse_audits" ON "legacy_terasmyi_dummy_matcon"."log_warehouse_audits";
-CREATE POLICY "rls_log_warehouse_audits" ON "legacy_terasmyi_dummy_matcon"."log_warehouse_audits"
+ALTER TABLE "material"."log_warehouse_audits" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_warehouse_audits" ON "material"."log_warehouse_audits";
+CREATE POLICY "rls_log_warehouse_audits" ON "material"."log_warehouse_audits"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_matcon";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_warehouses" (
+CREATE SCHEMA IF NOT EXISTS "material";
+CREATE TABLE IF NOT EXISTS "material"."log_warehouses" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "project_id" INTEGER NULL,
@@ -5822,13 +5822,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_matcon"."log_warehouses" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_matcon"."log_warehouses" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_log_warehouses" ON "legacy_terasmyi_dummy_matcon"."log_warehouses";
-CREATE POLICY "rls_log_warehouses" ON "legacy_terasmyi_dummy_matcon"."log_warehouses"
+ALTER TABLE "material"."log_warehouses" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_log_warehouses" ON "material"."log_warehouses";
+CREATE POLICY "rls_log_warehouses" ON "material"."log_warehouses"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."bowtie_barriers" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."bowtie_barriers" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "job_id" INTEGER NULL,
@@ -5840,13 +5840,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."bowtie_barrie
     "degradation_factors" TEXT NULL,
     "safeguards" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."bowtie_barriers" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_bowtie_barriers" ON "legacy_terasmyi_dummy_risk_assesment"."bowtie_barriers";
-CREATE POLICY "rls_bowtie_barriers" ON "legacy_terasmyi_dummy_risk_assesment"."bowtie_barriers"
+ALTER TABLE "risk"."bowtie_barriers" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_bowtie_barriers" ON "risk"."bowtie_barriers";
+CREATE POLICY "rls_bowtie_barriers" ON "risk"."bowtie_barriers"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."bowtie_consequences" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."bowtie_consequences" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "job_id" INTEGER NULL,
@@ -5854,13 +5854,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."bowtie_conseq
     "deskripsi" TEXT NULL,
     "severity" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."bowtie_consequences" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_bowtie_consequences" ON "legacy_terasmyi_dummy_risk_assesment"."bowtie_consequences";
-CREATE POLICY "rls_bowtie_consequences" ON "legacy_terasmyi_dummy_risk_assesment"."bowtie_consequences"
+ALTER TABLE "risk"."bowtie_consequences" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_bowtie_consequences" ON "risk"."bowtie_consequences";
+CREATE POLICY "rls_bowtie_consequences" ON "risk"."bowtie_consequences"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."bowtie_jobs" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."bowtie_jobs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "doc_no" TEXT NULL,
@@ -5888,26 +5888,26 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."bowtie_jobs" 
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."bowtie_jobs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_bowtie_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."bowtie_jobs";
-CREATE POLICY "rls_bowtie_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."bowtie_jobs"
+ALTER TABLE "risk"."bowtie_jobs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_bowtie_jobs" ON "risk"."bowtie_jobs";
+CREATE POLICY "rls_bowtie_jobs" ON "risk"."bowtie_jobs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."bowtie_threats" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."bowtie_threats" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "job_id" INTEGER NULL,
     "no" INTEGER NULL,
     "deskripsi" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."bowtie_threats" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_bowtie_threats" ON "legacy_terasmyi_dummy_risk_assesment"."bowtie_threats";
-CREATE POLICY "rls_bowtie_threats" ON "legacy_terasmyi_dummy_risk_assesment"."bowtie_threats"
+ALTER TABLE "risk"."bowtie_threats" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_bowtie_threats" ON "risk"."bowtie_threats";
+CREATE POLICY "rls_bowtie_threats" ON "risk"."bowtie_threats"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hazop_deviations" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."hazop_deviations" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "node_id" INTEGER NULL,
@@ -5923,13 +5923,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hazop_deviati
     "probability" INTEGER NULL,
     "risk_level" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."hazop_deviations" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hazop_deviations" ON "legacy_terasmyi_dummy_risk_assesment"."hazop_deviations";
-CREATE POLICY "rls_hazop_deviations" ON "legacy_terasmyi_dummy_risk_assesment"."hazop_deviations"
+ALTER TABLE "risk"."hazop_deviations" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hazop_deviations" ON "risk"."hazop_deviations";
+CREATE POLICY "rls_hazop_deviations" ON "risk"."hazop_deviations"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hazop_nodes" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."hazop_nodes" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "study_id" INTEGER NULL,
@@ -5937,13 +5937,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hazop_nodes" 
     "nama_unit" TEXT NULL,
     "parameter_kritis" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."hazop_nodes" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hazop_nodes" ON "legacy_terasmyi_dummy_risk_assesment"."hazop_nodes";
-CREATE POLICY "rls_hazop_nodes" ON "legacy_terasmyi_dummy_risk_assesment"."hazop_nodes"
+ALTER TABLE "risk"."hazop_nodes" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hazop_nodes" ON "risk"."hazop_nodes";
+CREATE POLICY "rls_hazop_nodes" ON "risk"."hazop_nodes"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hazop_studies" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."hazop_studies" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "doc_no" TEXT NULL,
@@ -5962,13 +5962,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hazop_studies
     "approval3_status" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."hazop_studies" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hazop_studies" ON "legacy_terasmyi_dummy_risk_assesment"."hazop_studies";
-CREATE POLICY "rls_hazop_studies" ON "legacy_terasmyi_dummy_risk_assesment"."hazop_studies"
+ALTER TABLE "risk"."hazop_studies" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hazop_studies" ON "risk"."hazop_studies";
+CREATE POLICY "rls_hazop_studies" ON "risk"."hazop_studies"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hiradc_assessments" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."hiradc_assessments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "job_id" INTEGER NULL,
@@ -6016,13 +6016,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hiradc_assess
     "due_date" DATE NULL,
     "risk_owner" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."hiradc_assessments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hiradc_assessments" ON "legacy_terasmyi_dummy_risk_assesment"."hiradc_assessments";
-CREATE POLICY "rls_hiradc_assessments" ON "legacy_terasmyi_dummy_risk_assesment"."hiradc_assessments"
+ALTER TABLE "risk"."hiradc_assessments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hiradc_assessments" ON "risk"."hiradc_assessments";
+CREATE POLICY "rls_hiradc_assessments" ON "risk"."hiradc_assessments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hiradc_jobs" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."hiradc_jobs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "doc_no" TEXT NULL,
@@ -6048,13 +6048,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."hiradc_jobs" 
     "review_date" DATE NULL,
     "fasilitator_json" TEXT NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."hiradc_jobs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_hiradc_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."hiradc_jobs";
-CREATE POLICY "rls_hiradc_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."hiradc_jobs"
+ALTER TABLE "risk"."hiradc_jobs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_hiradc_jobs" ON "risk"."hiradc_jobs";
+CREATE POLICY "rls_hiradc_jobs" ON "risk"."hiradc_jobs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ibapr_assessments" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."ibapr_assessments" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "job_id" INTEGER NULL,
@@ -6079,13 +6079,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ibapr_assessm
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."ibapr_assessments" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ibapr_assessments" ON "legacy_terasmyi_dummy_risk_assesment"."ibapr_assessments";
-CREATE POLICY "rls_ibapr_assessments" ON "legacy_terasmyi_dummy_risk_assesment"."ibapr_assessments"
+ALTER TABLE "risk"."ibapr_assessments" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ibapr_assessments" ON "risk"."ibapr_assessments";
+CREATE POLICY "rls_ibapr_assessments" ON "risk"."ibapr_assessments"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ibapr_jobs" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."ibapr_jobs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "doc_no" TEXT NULL,
@@ -6109,13 +6109,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ibapr_jobs" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."ibapr_jobs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ibapr_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."ibapr_jobs";
-CREATE POLICY "rls_ibapr_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."ibapr_jobs"
+ALTER TABLE "risk"."ibapr_jobs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ibapr_jobs" ON "risk"."ibapr_jobs";
+CREATE POLICY "rls_ibapr_jobs" ON "risk"."ibapr_jobs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."jha_jobs" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."jha_jobs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "doc_no" TEXT NULL,
@@ -6142,13 +6142,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."jha_jobs" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."jha_jobs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_jha_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."jha_jobs";
-CREATE POLICY "rls_jha_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."jha_jobs"
+ALTER TABLE "risk"."jha_jobs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_jha_jobs" ON "risk"."jha_jobs";
+CREATE POLICY "rls_jha_jobs" ON "risk"."jha_jobs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."jha_steps" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."jha_steps" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "job_id" INTEGER NULL,
@@ -6162,13 +6162,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."jha_steps" (
     "target_risiko" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."jha_steps" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_jha_steps" ON "legacy_terasmyi_dummy_risk_assesment"."jha_steps";
-CREATE POLICY "rls_jha_steps" ON "legacy_terasmyi_dummy_risk_assesment"."jha_steps"
+ALTER TABLE "risk"."jha_steps" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_jha_steps" ON "risk"."jha_steps";
+CREATE POLICY "rls_jha_steps" ON "risk"."jha_steps"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."jsa_jobs" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."jsa_jobs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "doc_no" TEXT NULL,
@@ -6190,13 +6190,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."jsa_jobs" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."jsa_jobs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_jsa_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."jsa_jobs";
-CREATE POLICY "rls_jsa_jobs" ON "legacy_terasmyi_dummy_risk_assesment"."jsa_jobs"
+ALTER TABLE "risk"."jsa_jobs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_jsa_jobs" ON "risk"."jsa_jobs";
+CREATE POLICY "rls_jsa_jobs" ON "risk"."jsa_jobs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."jsa_steps" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."jsa_steps" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "job_id" INTEGER NULL,
@@ -6207,13 +6207,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."jsa_steps" (
     "pengendalian" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."jsa_steps" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_jsa_steps" ON "legacy_terasmyi_dummy_risk_assesment"."jsa_steps";
-CREATE POLICY "rls_jsa_steps" ON "legacy_terasmyi_dummy_risk_assesment"."jsa_steps"
+ALTER TABLE "risk"."jsa_steps" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_jsa_steps" ON "risk"."jsa_steps";
+CREATE POLICY "rls_jsa_steps" ON "risk"."jsa_steps"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ra_approvals" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."ra_approvals" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "document_id" BIGINT NULL,
@@ -6225,13 +6225,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ra_approvals"
     "action_date" TIMESTAMPTZ NULL,
     "step_order" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."ra_approvals" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ra_approvals" ON "legacy_terasmyi_dummy_risk_assesment"."ra_approvals";
-CREATE POLICY "rls_ra_approvals" ON "legacy_terasmyi_dummy_risk_assesment"."ra_approvals"
+ALTER TABLE "risk"."ra_approvals" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ra_approvals" ON "risk"."ra_approvals";
+CREATE POLICY "rls_ra_approvals" ON "risk"."ra_approvals"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ra_documents" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."ra_documents" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "document_no" TEXT NULL,
@@ -6247,13 +6247,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ra_documents"
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."ra_documents" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ra_documents" ON "legacy_terasmyi_dummy_risk_assesment"."ra_documents";
-CREATE POLICY "rls_ra_documents" ON "legacy_terasmyi_dummy_risk_assesment"."ra_documents"
+ALTER TABLE "risk"."ra_documents" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ra_documents" ON "risk"."ra_documents";
+CREATE POLICY "rls_ra_documents" ON "risk"."ra_documents"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ra_revisions" (
+CREATE SCHEMA IF NOT EXISTS "risk";
+CREATE TABLE IF NOT EXISTS "risk"."ra_revisions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "document_id" BIGINT NULL,
@@ -6263,13 +6263,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_risk_assesment"."ra_revisions"
     "revised_by_name" TEXT NULL,
     "revised_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_risk_assesment"."ra_revisions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_ra_revisions" ON "legacy_terasmyi_dummy_risk_assesment"."ra_revisions";
-CREATE POLICY "rls_ra_revisions" ON "legacy_terasmyi_dummy_risk_assesment"."ra_revisions"
+ALTER TABLE "risk"."ra_revisions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_ra_revisions" ON "risk"."ra_revisions";
+CREATE POLICY "rls_ra_revisions" ON "risk"."ra_revisions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_asset_history" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."it_asset_history" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_asset" INTEGER NULL,
@@ -6282,13 +6282,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_asset_history" (
     "actor_name" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."it_asset_history" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_it_asset_history" ON "legacy_terasmyi_dummy_sso"."it_asset_history";
-CREATE POLICY "rls_it_asset_history" ON "legacy_terasmyi_dummy_sso"."it_asset_history"
+ALTER TABLE "sso"."it_asset_history" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_it_asset_history" ON "sso"."it_asset_history";
+CREATE POLICY "rls_it_asset_history" ON "sso"."it_asset_history"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_asset_reservations" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."it_asset_reservations" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_reservation" INTEGER NULL,
     "id_asset" INTEGER NULL,
@@ -6300,13 +6300,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_asset_reservations" (
     "status" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."it_asset_reservations" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_it_asset_reservations" ON "legacy_terasmyi_dummy_sso"."it_asset_reservations";
-CREATE POLICY "rls_it_asset_reservations" ON "legacy_terasmyi_dummy_sso"."it_asset_reservations"
+ALTER TABLE "sso"."it_asset_reservations" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_it_asset_reservations" ON "sso"."it_asset_reservations";
+CREATE POLICY "rls_it_asset_reservations" ON "sso"."it_asset_reservations"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_assets" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."it_assets" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_asset" INTEGER NULL,
     "asset_no" TEXT NULL,
@@ -6329,13 +6329,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_assets" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."it_assets" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_it_assets" ON "legacy_terasmyi_dummy_sso"."it_assets";
-CREATE POLICY "rls_it_assets" ON "legacy_terasmyi_dummy_sso"."it_assets"
+ALTER TABLE "sso"."it_assets" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_it_assets" ON "sso"."it_assets";
+CREATE POLICY "rls_it_assets" ON "sso"."it_assets"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_calendar_events" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."it_calendar_events" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_event" INTEGER NULL,
     "title" TEXT NULL,
@@ -6347,13 +6347,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_calendar_events" (
     "notes" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."it_calendar_events" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_it_calendar_events" ON "legacy_terasmyi_dummy_sso"."it_calendar_events";
-CREATE POLICY "rls_it_calendar_events" ON "legacy_terasmyi_dummy_sso"."it_calendar_events"
+ALTER TABLE "sso"."it_calendar_events" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_it_calendar_events" ON "sso"."it_calendar_events";
+CREATE POLICY "rls_it_calendar_events" ON "sso"."it_calendar_events"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_faqs" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."it_faqs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_faq" INTEGER NULL,
     "category" TEXT NULL,
@@ -6363,13 +6363,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_faqs" (
     "views_count" INTEGER NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."it_faqs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_it_faqs" ON "legacy_terasmyi_dummy_sso"."it_faqs";
-CREATE POLICY "rls_it_faqs" ON "legacy_terasmyi_dummy_sso"."it_faqs"
+ALTER TABLE "sso"."it_faqs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_it_faqs" ON "sso"."it_faqs";
+CREATE POLICY "rls_it_faqs" ON "sso"."it_faqs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_messages" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."it_messages" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_msg" INTEGER NULL,
     "sender_user_id" INTEGER NULL,
@@ -6380,13 +6380,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_messages" (
     "is_pinned" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."it_messages" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_it_messages" ON "legacy_terasmyi_dummy_sso"."it_messages";
-CREATE POLICY "rls_it_messages" ON "legacy_terasmyi_dummy_sso"."it_messages"
+ALTER TABLE "sso"."it_messages" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_it_messages" ON "sso"."it_messages";
+CREATE POLICY "rls_it_messages" ON "sso"."it_messages"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_parts" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."it_parts" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_part" INTEGER NULL,
     "part_code" TEXT NULL,
@@ -6400,13 +6400,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."it_parts" (
     "supplier" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."it_parts" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_it_parts" ON "legacy_terasmyi_dummy_sso"."it_parts";
-CREATE POLICY "rls_it_parts" ON "legacy_terasmyi_dummy_sso"."it_parts"
+ALTER TABLE "sso"."it_parts" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_it_parts" ON "sso"."it_parts";
+CREATE POLICY "rls_it_parts" ON "sso"."it_parts"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."login_history" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."login_history" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_login" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -6417,13 +6417,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."login_history" (
     "verification_code" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."login_history" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_login_history" ON "legacy_terasmyi_dummy_sso"."login_history";
-CREATE POLICY "rls_login_history" ON "legacy_terasmyi_dummy_sso"."login_history"
+ALTER TABLE "sso"."login_history" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_login_history" ON "sso"."login_history";
+CREATE POLICY "rls_login_history" ON "sso"."login_history"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."login_logs" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."login_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -6433,13 +6433,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."login_logs" (
     "user_agent" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."login_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_login_logs" ON "legacy_terasmyi_dummy_sso"."login_logs";
-CREATE POLICY "rls_login_logs" ON "legacy_terasmyi_dummy_sso"."login_logs"
+ALTER TABLE "sso"."login_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_login_logs" ON "sso"."login_logs";
+CREATE POLICY "rls_login_logs" ON "sso"."login_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."password_resets" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."password_resets" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -6448,13 +6448,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."password_resets" (
     "used" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."password_resets" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_password_resets" ON "legacy_terasmyi_dummy_sso"."password_resets";
-CREATE POLICY "rls_password_resets" ON "legacy_terasmyi_dummy_sso"."password_resets"
+ALTER TABLE "sso"."password_resets" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_password_resets" ON "sso"."password_resets";
+CREATE POLICY "rls_password_resets" ON "sso"."password_resets"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_access_requests" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."sso_access_requests" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_request" INTEGER NULL,
     "request_code" TEXT NULL,
@@ -6486,13 +6486,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_access_requests" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."sso_access_requests" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_sso_access_requests" ON "legacy_terasmyi_dummy_sso"."sso_access_requests";
-CREATE POLICY "rls_sso_access_requests" ON "legacy_terasmyi_dummy_sso"."sso_access_requests"
+ALTER TABLE "sso"."sso_access_requests" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_sso_access_requests" ON "sso"."sso_access_requests";
+CREATE POLICY "rls_sso_access_requests" ON "sso"."sso_access_requests"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_audit_logs" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."sso_audit_logs" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" BIGINT NULL,
     "id_user" INTEGER NULL,
@@ -6505,13 +6505,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_audit_logs" (
     "detail" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."sso_audit_logs" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_sso_audit_logs" ON "legacy_terasmyi_dummy_sso"."sso_audit_logs";
-CREATE POLICY "rls_sso_audit_logs" ON "legacy_terasmyi_dummy_sso"."sso_audit_logs"
+ALTER TABLE "sso"."sso_audit_logs" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_sso_audit_logs" ON "sso"."sso_audit_logs";
+CREATE POLICY "rls_sso_audit_logs" ON "sso"."sso_audit_logs"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_help_tickets" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."sso_help_tickets" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_ticket" INTEGER NULL,
     "ticket_code" TEXT NULL,
@@ -6540,13 +6540,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_help_tickets" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."sso_help_tickets" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_sso_help_tickets" ON "legacy_terasmyi_dummy_sso"."sso_help_tickets";
-CREATE POLICY "rls_sso_help_tickets" ON "legacy_terasmyi_dummy_sso"."sso_help_tickets"
+ALTER TABLE "sso"."sso_help_tickets" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_sso_help_tickets" ON "sso"."sso_help_tickets";
+CREATE POLICY "rls_sso_help_tickets" ON "sso"."sso_help_tickets"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_modules" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."sso_modules" (
     "_zh_tenant_id" UUID NOT NULL,
     "module_key" TEXT NULL,
     "module_name" TEXT NULL,
@@ -6556,38 +6556,38 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_modules" (
     "is_active" SMALLINT NULL,
     "sort_order" INTEGER NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."sso_modules" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_sso_modules" ON "legacy_terasmyi_dummy_sso"."sso_modules";
-CREATE POLICY "rls_sso_modules" ON "legacy_terasmyi_dummy_sso"."sso_modules"
+ALTER TABLE "sso"."sso_modules" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_sso_modules" ON "sso"."sso_modules";
+CREATE POLICY "rls_sso_modules" ON "sso"."sso_modules"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_notification_preferences" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."sso_notification_preferences" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_user" INTEGER NULL,
     "prefs_json" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."sso_notification_preferences" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_sso_notification_preferences" ON "legacy_terasmyi_dummy_sso"."sso_notification_preferences";
-CREATE POLICY "rls_sso_notification_preferences" ON "legacy_terasmyi_dummy_sso"."sso_notification_preferences"
+ALTER TABLE "sso"."sso_notification_preferences" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_sso_notification_preferences" ON "sso"."sso_notification_preferences";
+CREATE POLICY "rls_sso_notification_preferences" ON "sso"."sso_notification_preferences"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_role_templates" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."sso_role_templates" (
     "_zh_tenant_id" UUID NOT NULL,
     "role_name" TEXT NULL,
     "allowed_modules" TEXT NULL,
     "description" TEXT NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."sso_role_templates" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_sso_role_templates" ON "legacy_terasmyi_dummy_sso"."sso_role_templates";
-CREATE POLICY "rls_sso_role_templates" ON "legacy_terasmyi_dummy_sso"."sso_role_templates"
+ALTER TABLE "sso"."sso_role_templates" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_sso_role_templates" ON "sso"."sso_role_templates";
+CREATE POLICY "rls_sso_role_templates" ON "sso"."sso_role_templates"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_sessions" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."sso_sessions" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_session" BIGINT NULL,
     "id_user" INTEGER NULL,
@@ -6599,13 +6599,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_sessions" (
     "revoked_at" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."sso_sessions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_sso_sessions" ON "legacy_terasmyi_dummy_sso"."sso_sessions";
-CREATE POLICY "rls_sso_sessions" ON "legacy_terasmyi_dummy_sso"."sso_sessions"
+ALTER TABLE "sso"."sso_sessions" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_sso_sessions" ON "sso"."sso_sessions";
+CREATE POLICY "rls_sso_sessions" ON "sso"."sso_sessions"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_user_module_access" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."sso_user_module_access" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_user" INTEGER NULL,
     "module_key" TEXT NULL,
@@ -6614,13 +6614,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_user_module_access" 
     "granted_by" INTEGER NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."sso_user_module_access" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_sso_user_module_access" ON "legacy_terasmyi_dummy_sso"."sso_user_module_access";
-CREATE POLICY "rls_sso_user_module_access" ON "legacy_terasmyi_dummy_sso"."sso_user_module_access"
+ALTER TABLE "sso"."sso_user_module_access" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_sso_user_module_access" ON "sso"."sso_user_module_access";
+CREATE POLICY "rls_sso_user_module_access" ON "sso"."sso_user_module_access"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_users" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."sso_users" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_user" INTEGER NULL,
     "id_karyawan" INTEGER NULL,
@@ -6651,13 +6651,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."sso_users" (
     "created_at" TIMESTAMPTZ NULL,
     "updated_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."sso_users" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_sso_users" ON "legacy_terasmyi_dummy_sso"."sso_users";
-CREATE POLICY "rls_sso_users" ON "legacy_terasmyi_dummy_sso"."sso_users"
+ALTER TABLE "sso"."sso_users" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_sso_users" ON "sso"."sso_users";
+CREATE POLICY "rls_sso_users" ON "sso"."sso_users"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."summit_announcements" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."summit_announcements" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_ann" INTEGER NULL,
     "title" TEXT NULL,
@@ -6667,13 +6667,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."summit_announcements" (
     "is_pinned" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."summit_announcements" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_summit_announcements" ON "legacy_terasmyi_dummy_sso"."summit_announcements";
-CREATE POLICY "rls_summit_announcements" ON "legacy_terasmyi_dummy_sso"."summit_announcements"
+ALTER TABLE "sso"."summit_announcements" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_summit_announcements" ON "sso"."summit_announcements";
+CREATE POLICY "rls_summit_announcements" ON "sso"."summit_announcements"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."summit_events" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."summit_events" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_event" INTEGER NULL,
     "title" TEXT NULL,
@@ -6685,13 +6685,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."summit_events" (
     "created_by" TEXT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."summit_events" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_summit_events" ON "legacy_terasmyi_dummy_sso"."summit_events";
-CREATE POLICY "rls_summit_events" ON "legacy_terasmyi_dummy_sso"."summit_events"
+ALTER TABLE "sso"."summit_events" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_summit_events" ON "sso"."summit_events";
+CREATE POLICY "rls_summit_events" ON "sso"."summit_events"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."summit_slides" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."summit_slides" (
     "_zh_tenant_id" UUID NOT NULL,
     "id_slide" INTEGER NULL,
     "title" TEXT NULL,
@@ -6701,13 +6701,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."summit_slides" (
     "is_active" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."summit_slides" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_summit_slides" ON "legacy_terasmyi_dummy_sso"."summit_slides";
-CREATE POLICY "rls_summit_slides" ON "legacy_terasmyi_dummy_sso"."summit_slides"
+ALTER TABLE "sso"."summit_slides" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_summit_slides" ON "sso"."summit_slides";
+CREATE POLICY "rls_summit_slides" ON "sso"."summit_slides"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."trusted_devices" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."trusted_devices" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -6718,13 +6718,13 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."trusted_devices" (
     "last_used" TIMESTAMPTZ NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."trusted_devices" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_trusted_devices" ON "legacy_terasmyi_dummy_sso"."trusted_devices";
-CREATE POLICY "rls_trusted_devices" ON "legacy_terasmyi_dummy_sso"."trusted_devices"
+ALTER TABLE "sso"."trusted_devices" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_trusted_devices" ON "sso"."trusted_devices";
+CREATE POLICY "rls_trusted_devices" ON "sso"."trusted_devices"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 
-CREATE SCHEMA IF NOT EXISTS "legacy_terasmyi_dummy_sso";
-CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."verification" (
+CREATE SCHEMA IF NOT EXISTS "sso";
+CREATE TABLE IF NOT EXISTS "sso"."verification" (
     "_zh_tenant_id" UUID NOT NULL,
     "id" INTEGER NULL,
     "id_user" INTEGER NULL,
@@ -6733,7 +6733,7 @@ CREATE TABLE IF NOT EXISTS "legacy_terasmyi_dummy_sso"."verification" (
     "used" SMALLINT NULL,
     "created_at" TIMESTAMPTZ NULL
 );
-ALTER TABLE "legacy_terasmyi_dummy_sso"."verification" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "rls_verification" ON "legacy_terasmyi_dummy_sso"."verification";
-CREATE POLICY "rls_verification" ON "legacy_terasmyi_dummy_sso"."verification"
+ALTER TABLE "sso"."verification" ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "rls_verification" ON "sso"."verification";
+CREATE POLICY "rls_verification" ON "sso"."verification"
     USING ("_zh_tenant_id" = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
