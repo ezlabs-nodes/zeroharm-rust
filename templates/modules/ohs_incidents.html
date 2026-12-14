@@ -1,0 +1,174 @@
+{% extends "layouts/base.html" %}
+{% block title %}Incidents & 5-Why RCA · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS Dashboard</a>
+    <a href="/ohs/permits" class="nav-link">Permit-to-Work</a>
+    <a href="/ohs/inspections" class="nav-link">Inspections</a>
+    <a href="/ohs/incidents" class="nav-link active">Incidents &amp; RCA</a>
+    <a href="/settings/license" class="nav-link">License</a>
+    <span class="badge badge-neutral mono">{{ license_badge }}</span>
+    <form method="post" action="/logout" style="margin: 0;">
+      <button type="submit" class="btn btn-secondary" style="min-height: 44px; padding: 0 12px;">Keluar</button>
+    </form>
+  </nav>
+</header>
+
+<main class="container">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>
+      <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+        EVENT NOTIFICATION · INCIDENT INVESTIGATION &amp; 5-WHY RCA
+      </p>
+      <h1 style="font-size: 26px; font-weight: 800;">Insiden &amp; Investigasi 5-Why RCA</h1>
+    </div>
+  </div>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
+      <div class="card" style="overflow-x: auto;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+          <h2 style="font-size: 17px; font-weight: 700;">Daftar Event &amp; Insiden</h2>
+          <span class="badge badge-neutral tabular">{{ incidents.len() }} Total</span>
+        </div>
+
+        {% if incidents.is_empty() %}
+        <p style="color: var(--muted); padding: 16px 0;">Belum ada laporan insiden yang tercatat.</p>
+        {% else %}
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          {% for inc in incidents %}
+          <article class="card" style="padding: 16px;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div>
+                <div class="mono" style="font-size: 12px; color: var(--muted);">{{ inc.report_code }} · {{ inc.incident_type }}</div>
+                <h3 style="font-size: 15.5px; font-weight: 700; margin-top: 4px;">{{ inc.title }}</h3>
+                <div style="font-size: 12.5px; color: var(--muted); margin-top: 4px;">
+                  {{ inc.location }} · Pelapor: {{ inc.reporter_name }}
+                </div>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                {% if inc.is_hipo %}
+                  <span class="badge badge-danger">HIPO</span>
+                {% endif %}
+                {% if inc.status == "Closed" %}
+                  <span class="badge badge-ok">Closed</span>
+                {% else %}
+                  <span class="badge badge-warn">{{ inc.status }}</span>
+                {% endif %}
+              </div>
+            </div>
+
+            {% if !inc.description.is_empty() %}
+            <p style="margin-top: 10px; font-size: 13px; color: var(--ink);">{{ inc.description }}</p>
+            {% endif %}
+
+            <details style="margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px;">
+              <summary style="cursor: pointer; font-weight: 600; font-size: 13px; color: var(--cobalt);">
+                5-Why Root Cause Analysis (RCA) &amp; CAPA
+              </summary>
+              <form method="post" action="/ohs/incidents/{{ inc.id }}/rca" style="margin-top: 12px;">
+                <div class="field">
+                  <label>Why 1 (Gejala langsung)</label>
+                  <input name="why_1" type="text" class="input" required value="{% if let Some(r) = inc.rca %}{{ r.why_1 }}{% endif %}" />
+                </div>
+                <div class="field">
+                  <label>Why 2</label>
+                  <input name="why_2" type="text" class="input" value="{% if let Some(r) = inc.rca %}{{ r.why_2 }}{% endif %}" />
+                </div>
+                <div class="field">
+                  <label>Why 3</label>
+                  <input name="why_3" type="text" class="input" value="{% if let Some(r) = inc.rca %}{{ r.why_3 }}{% endif %}" />
+                </div>
+                <div class="field">
+                  <label>Why 4</label>
+                  <input name="why_4" type="text" class="input" value="{% if let Some(r) = inc.rca %}{{ r.why_4 }}{% endif %}" />
+                </div>
+                <div class="field">
+                  <label>Why 5 (Akar masalah sistemik)</label>
+                  <input name="why_5" type="text" class="input" value="{% if let Some(r) = inc.rca %}{{ r.why_5 }}{% endif %}" />
+                </div>
+                <div class="field">
+                  <label>Ringkasan akar masalah</label>
+                  <input name="root_cause_summary" type="text" class="input" required value="{% if let Some(r) = inc.rca %}{{ r.root_cause_summary }}{% endif %}" />
+                </div>
+                <div class="field">
+                  <label>Tindakan perbaikan (CAPA)</label>
+                  <input name="corrective_action" type="text" class="input" required value="{% if let Some(r) = inc.rca %}{{ r.corrective_action }}{% endif %}" />
+                </div>
+                <div class="field">
+                  <label>Penanggung jawab (PIC)</label>
+                  <input name="pic_name" type="text" class="input" required value="{% if let Some(r) = inc.rca %}{{ r.pic_name }}{% else %}{{ user_name }}{% endif %}" />
+                </div>
+                <div class="field" style="flex-direction: row; align-items: center; gap: 8px;">
+                  <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" name="mark_closed" value="1" {% if inc.status == "Closed" %}checked{% endif %} /> Tandai investigasi selesai (Closed)
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-primary" {% if is_read_only %}disabled{% endif %}>Simpan 5-Why RCA</button>
+              </form>
+            </details>
+          </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Laporkan Insiden / Event Baru</h2>
+      <form method="post" action="/ohs/incidents">
+        <div class="field">
+          <label for="title">Judul insiden</label>
+          <input id="title" name="title" type="text" class="input" required placeholder="Contoh: Near miss material jatuh dari scaffolding" />
+        </div>
+        <div class="field">
+          <label for="incident_type">Klasifikasi kejadian</label>
+          <select id="incident_type" name="incident_type">
+            <option value="Near Miss">Near Miss</option>
+            <option value="First Aid">First Aid Case (FAC)</option>
+            <option value="Medical Treatment">Medical Treatment Case (MTC)</option>
+            <option value="LTI">Lost Time Injury (LTI)</option>
+            <option value="Property Damage">Property Damage</option>
+            <option value="Environmental">Environmental Spill</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="severity_level">Tingkat keparahan</label>
+          <select id="severity_level" name="severity_level">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+            <option value="Extreme">Extreme</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="location">Lokasi kejadian</label>
+          <input id="location" name="location" type="text" class="input" required placeholder="Contoh: Smelter Area Bay 3" />
+        </div>
+        <div class="field">
+          <label for="description">Kronologi singkat</label>
+          <textarea id="description" name="description" rows="3" required placeholder="Jelaskan urutan kejadian dan kondisi sekitar"></textarea>
+        </div>
+        <div class="field">
+          <label for="immediate_action">Tindakan segera di lapangan</label>
+          <input id="immediate_action" name="immediate_action" type="text" class="input" placeholder="Contoh: Barikade area dan hentikan pekerjaan" />
+        </div>
+        <div class="field" style="flex-direction: row; align-items: center; gap: 8px;">
+          <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="is_hipo" value="1" /> High Potential Incident (HIPO)
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>
+          Simpan Laporan Insiden
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -12,7 +12,7 @@
 | Milestone | Target Date | Status | Definition of Done |
 | :--- | :---: | :---: | :--- |
 | **M0 - Docs & Clean Repo Structure** | 2026-12-14 | DONE | `DESIGN.md`, `PRD.md`, `AGENTS.md`, `TIMELINE_AND_CHECKLIST.md`, and 8-crate directory tree ready for GitHub. |
-| **M1 - Prototype v0.1 & License Engine** | 2026-12-16 | Pending | Rust + PostgreSQL active locally, `cargo check` 0 errors, Ed25519 `.zhlic` + `/settings/license`, `/login`, `/ohs` KPI & Hazard CRUD live. |
+| **M1 - Prototype v0.1 & License Engine** | 2026-12-16 | DONE | Rust + PostgreSQL active locally, `cargo check` 0 errors, `cargo test` 5/5 passed, Ed25519 `.zhlic` + `/settings/license`, `/login`, `/ohs` KPI & Hazard CRUD live. |
 | **M2 - `zh-sso` & `zh-ohs` Core** | 2026-12-20 | Pending | Local + Google/Microsoft OAuth + 2FA TOTP + OTP Email/WA + Signed SSO from `zeroharm.tech` + PTW & Inspection active. |
 | **M3 - `zh-ohs` Full + Flutter API** | 2026-12-27 | Pending | All 21 OHS sub-modules pass Parity Manifest + PDF/CSV exports + REST API 100% compatible with `zeroharm-mobile`. |
 | **M4 - `zh-hrms` & `zh-csms`** | 2027-01-03 | Pending | Employees, Roster 2:1 / 3-Shift, Attendance + `face-service` bridge, CSMS Contractors, Certificates & QR Verify pass Parity. |
@@ -30,8 +30,8 @@
 - [x] Initialize Git repository (`git init`, `.gitignore`) and push initial commit to GitHub
 
 ### Week 1 - Prototype v0.1, License Engine & `zh-sso` (Target: 2026-12-14 to 2026-12-20)
-- [ ] Install native Rust toolchain (`rustup` / `cargo`) and PostgreSQL 16/17 on Windows
-- [x] Initialize root `Cargo.toml` workspace + `.env.example` (pending `cargo check` once `rustup` is installed)
+- [x] Install native Rust toolchain (`rustc 1.100.1` + WinLibs MinGW-w64) and PostgreSQL 17 on Windows
+- [x] Initialize root `Cargo.toml` workspace + `.env.example` (`cargo check --workspace` 0 errors, `cargo test --workspace` 5/5 passed)
 - [x] Build `zh-core`: Config loader, `Argon2id` + legacy `bcrypt` verifier, HMAC session, and **Ed25519 Enterprise License Engine**
 - [x] Build Ed25519 CLI keygen & `.zhlic` signer tool (`crates/zh-server/src/bin/zh_keygen.rs`)
 - [x] Build `zh-db`: PostgreSQL `SQLx` pool + migrations `0001_sso_and_license.sql` & `0002_ohs_core.sql` with **Row-Level Security (RLS)**
@@ -40,8 +40,8 @@
 - [x] Build `DESIGN.md` App Shell (Light/Dark, Anti-Slop) + Prototype `/ohs` (KPI `TRIR`, `Safe Man-Hours`, `Open Hazards`, `Active PTW`, and Hazard CRUD)
 
 ### Week 2 - Complete `zh-ohs` & Mobile REST API (Target: 2026-12-21 to 2026-12-27)
-- [ ] Generate `docs/parity-manifests/ohs.md` covering all 21 sub-modules from `zeroharm/dashboard-k3`
-- [ ] Migrate Permit-to-Work (`permit`), Inspection (`inspection`), and Incident + 5-Why RCA (`insiden`)
+- [x] Generate `docs/parity-manifests/ohs.md` covering all 21 sub-modules from `zeroharm/dashboard-k3`
+- [x] Migrate Permit-to-Work (`permit`), Inspection (`inspection`), and Incident + 5-Why RCA (`insiden`) with PostgreSQL RLS (`0003_ohs_ptw_inspection_incident.sql`) & CSV exports
 - [ ] Migrate Risk Register (`risk-register`), Emergency, Environment, and Safety Moment
 - [ ] Migrate Safety Calendar (`calendar`), Training, KPI/Indicator, Notifications, Threads, and AI Copilot
 - [ ] Migrate Users/RBAC & Settings + PDF and Excel/CSV report exports

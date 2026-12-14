@@ -1,17 +1,19 @@
 use askama::Template;
 use axum::{
-    extract::State,
+    extract::{Path, State},
     http::{header, HeaderMap, HeaderValue, StatusCode},
     response::{Html, IntoResponse, Redirect, Response},
     routing::{get, post},
     Form, Json, Router,
 };
-use chrono::Utc;
+use chrono::{Duration, Utc};
 use serde::{Deserialize, Serialize};
 use sqlx::PgPool;
 use std::{fs, net::SocketAddr, sync::Arc};
 use tokio::sync::RwLock;
-use tower_http::{compression::CompressionLayer, services::ServeDir, set_header::SetResponseHeaderLayer};
+use tower_http::{
+    compression::CompressionLayer, services::ServeDir, set_header::SetResponseHeaderLayer,
+};
 use tracing::{info, warn};
 use uuid::Uuid;
 use zh_core::{
@@ -19,7 +21,12 @@ use zh_core::{
     license::{LicensePayload, LicenseStatus, LicenseVerifier},
     password::{hash_password, verify_password, VerifyOutcome},
 };
-use zh_ohs::{compute_kpi, CreateHazardInput, HazardRecord};
+use zh_ohs::{
+    apply_permit_decision, compute_kpi, export_hazards_csv, export_permits_csv,
+    required_approval_level, ApprovePermitInput, CreateHazardInput, CreateIncidentInput,
+    CreateInspectionInput, CreatePermitInput, FiveWhyRca, HazardRecord, IncidentRecord,
+    InspectionRecord, PermitRecord, SaveRcaInput,
+};
 use zh_sso::{extract_session_from_cookie_header, issue_session_cookie, SESSION_COOKIE_NAME};
 
 #[derive(Clone)]
@@ -33,9 +40,13 @@ struct ActiveLicenseState {
 struct AppState {
     config: AppConfig,
     db: Option<PgPool>,
+    tenant_id: Uuid,
     license: Arc<RwLock<ActiveLicenseState>>,
     /// Prototype fallback store used only when DATABASE_URL is not yet configured locally.
     demo_hazards: Arc<RwLock<Vec<HazardRecord>>>,
+    demo_permits: Arc<RwLock<Vec<PermitRecord>>>,
+    demo_inspections: Arc<RwLock<Vec<InspectionRecord>>>,
+    demo_incidents: Arc<RwLock<Vec<IncidentRecord>>>,
     demo_admin_hash: String,
 }
 
@@ -62,6 +73,40 @@ struct OhsDashboardTemplate {
     closed_hazards: usize,
     active_ptw: usize,
     hazards: Vec<HazardRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_permits.html")]
+struct OhsPermitsTemplate {
+    app_name: String,
+    user_name: String,
+    client_name: String,
+    license_badge: String,
+    is_read_only: bool,
+    active_count: usize,
+    pending_count: usize,
+    permits: Vec<PermitRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_inspections.html")]
+struct OhsInspectionsTemplate {
+    app_name: String,
+    client_name: String,
+    license_badge: String,
+    is_read_only: bool,
+    inspections: Vec<InspectionRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_incidents.html")]
+struct OhsIncidentsTemplate {
+    app_name: String,
+    user_name: String,
+    client_name: String,
+    license_badge: String,
+    is_read_only: bool,
+    incidents: Vec<IncidentRecord>,
 }
 
 #[derive(Template)]
@@ -154,7 +199,9 @@ fn format_license_status(status: &LicenseStatus) -> String {
         LicenseStatus::RenewalSoon { days_remaining } => {
             format!("Renewal due in {days_remaining}d")
         }
-        LicenseStatus::GracePeriod { grace_days_left, .. } => {
+        LicenseStatus::GracePeriod {
+            grace_days_left, ..
+        } => {
             format!("Grace Period ({grace_days_left}d left)")
         }
         LicenseStatus::ReadOnlyLock { days_overdue } => {
@@ -162,6 +209,18 @@ fn format_license_status(status: &LicenseStatus) -> String {
         }
         LicenseStatus::Unactivated => "Prototype / Unactivated".into(),
     }
+}
+
+fn format_thousands(n: u64) -> String {
+    let s = n.to_string();
+    let mut out = String::with_capacity(s.len() + s.len() / 3);
+    for (idx, ch) in s.chars().rev().enumerate() {
+        if idx > 0 && idx % 3 == 0 {
+            out.push(',');
+        }
+        out.push(ch);
+    }
+    out.chars().rev().collect()
 }
 
 fn render_html<T: Template>(tpl: T) -> Response {
@@ -175,6 +234,30 @@ fn render_html<T: Template>(tpl: T) -> Response {
     }
 }
 
+fn require_session(state: &AppState, headers: &HeaderMap) -> Option<zh_core::session::SessionClaims> {
+    let cookie_str = headers
+        .get(header::COOKIE)
+        .and_then(|v| v.to_str().ok());
+    extract_session_from_cookie_header(cookie_str, &state.config.session_secret)
+}
+
+async fn license_chrome(state: &AppState) -> (String, String, bool) {
+    let lic = state.license.read().await;
+    let client_name = lic
+        .payload
+        .as_ref()
+        .map(|p| p.client_name.clone())
+        .unwrap_or_else(|| "ZeroHarm Prototype Workspace".into());
+    let is_read_only = matches!(lic.status, LicenseStatus::ReadOnlyLock { .. });
+    let license_badge = format_license_status(&lic.status);
+    (client_name, license_badge, is_read_only)
+}
+
+async fn is_read_only_locked(state: &AppState) -> bool {
+    let lic = state.license.read().await;
+    matches!(lic.status, LicenseStatus::ReadOnlyLock { .. })
+}
+
 async fn root_redirect() -> Redirect {
     Redirect::to("/ohs")
 }
@@ -186,10 +269,7 @@ async fn login_get(State(state): State<AppState>) -> Response {
     })
 }
 
-async fn login_post(
-    State(state): State<AppState>,
-    Form(form): Form<LoginForm>,
-) -> Response {
+async fn login_post(State(state): State<AppState>, Form(form): Form<LoginForm>) -> Response {
     let email_clean = form.email.trim().to_ascii_lowercase();
     let valid_demo = email_clean == "admin@zeroharm.tech"
         && matches!(
@@ -233,26 +313,36 @@ async fn logout_post() -> Response {
 }
 
 async fn ohs_dashboard_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
-    let cookie_str = headers
-        .get(header::COOKIE)
-        .and_then(|v| v.to_str().ok());
-    let Some(session) = extract_session_from_cookie_header(cookie_str, &state.config.session_secret)
-    else {
+    let Some(session) = require_session(&state, &headers) else {
         return Redirect::to("/login").into_response();
     };
 
-    let lic = state.license.read().await;
-    let client_name = lic
-        .payload
-        .as_ref()
-        .map(|p| p.client_name.clone())
-        .unwrap_or_else(|| "ZeroHarm Prototype Workspace".into());
-    let is_read_only = matches!(lic.status, LicenseStatus::ReadOnlyLock { .. });
-    let license_badge = format_license_status(&lic.status);
-    drop(lic);
+    let (client_name, license_badge, is_read_only) = license_chrome(&state).await;
+    let (hazards, permits, inspections, incidents) = if let Some(pool) = &state.db {
+        (
+            zh_ohs::repo::list_hazards(pool, state.tenant_id)
+                .await
+                .unwrap_or_default(),
+            zh_ohs::repo::list_permits(pool, state.tenant_id)
+                .await
+                .unwrap_or_default(),
+            zh_ohs::repo::list_inspections(pool, state.tenant_id)
+                .await
+                .unwrap_or_default(),
+            zh_ohs::repo::list_incidents(pool, state.tenant_id)
+                .await
+                .unwrap_or_default(),
+        )
+    } else {
+        (
+            state.demo_hazards.read().await.clone(),
+            state.demo_permits.read().await.clone(),
+            state.demo_inspections.read().await.clone(),
+            state.demo_incidents.read().await.clone(),
+        )
+    };
+    let kpi = compute_kpi(&hazards, &permits, &inspections, &incidents, 0);
 
-    let hazards = state.demo_hazards.read().await.clone();
-    let kpi = compute_kpi(&hazards, 14);
     let db_mode = if state.db.is_some() {
         "PostgreSQL Connected".into()
     } else {
@@ -268,7 +358,11 @@ async fn ohs_dashboard_get(State(state): State<AppState>, headers: HeaderMap) ->
         is_read_only,
         db_mode,
         trir: kpi.trir,
-        safe_man_hours: format!("1,284,500"),
+        safe_man_hours: if kpi.safe_man_hours == 0 {
+            "0".into()
+        } else {
+            format_thousands(kpi.safe_man_hours)
+        },
         open_hazards: kpi.open_hazards,
         closed_hazards: kpi.closed_hazards,
         active_ptw: kpi.active_ptw,
@@ -281,50 +375,423 @@ async fn ohs_hazard_create(
     headers: HeaderMap,
     Form(input): Form<CreateHazardInput>,
 ) -> Response {
-    let cookie_str = headers
-        .get(header::COOKIE)
-        .and_then(|v| v.to_str().ok());
-    let Some(session) = extract_session_from_cookie_header(cookie_str, &state.config.session_secret)
-    else {
+    let Some(session) = require_session(&state, &headers) else {
         return Redirect::to("/login").into_response();
     };
-
-    // Enforce Read-Only Lock if license is past grace period
-    {
-        let lic = state.license.read().await;
-        if matches!(lic.status, LicenseStatus::ReadOnlyLock { .. }) {
-            return Redirect::to("/settings/license").into_response();
-        }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
     }
 
     if !input.title.trim().is_empty() && !input.location.trim().is_empty() {
-        let mut list = state.demo_hazards.write().await;
-        let seq = list.len() + 101;
-        list.insert(
-            0,
-            HazardRecord {
-                id: Uuid::new_v4(),
-                report_code: format!("HZ-2026-{seq:04}"),
-                title: input.title.trim().to_string(),
-                location: input.location.trim().to_string(),
-                category: input.category.trim().to_string(),
-                risk_level: input.risk_level.trim().to_string(),
-                status: "Open".into(),
-                reporter_name: session.full_name,
-                created_at: Utc::now(),
-            },
-        );
+        if let Some(pool) = &state.db {
+            if let Err(e) =
+                zh_ohs::repo::insert_hazard(pool, state.tenant_id, &session.full_name, &input).await
+            {
+                warn!("Failed to insert hazard into PostgreSQL: {e}");
+            }
+        } else {
+            let mut list = state.demo_hazards.write().await;
+            let seq = list.len() + 101;
+            list.insert(
+                0,
+                HazardRecord {
+                    id: Uuid::new_v4(),
+                    report_code: format!("HZ-2026-{seq:04}"),
+                    title: input.title.trim().to_string(),
+                    location: input.location.trim().to_string(),
+                    category: input.category.trim().to_string(),
+                    risk_level: input.risk_level.trim().to_string(),
+                    status: "Open".into(),
+                    reporter_name: session.full_name,
+                    created_at: Utc::now(),
+                },
+            );
+        }
     }
 
     Redirect::to("/ohs").into_response()
 }
 
+async fn ohs_hazard_close(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<Uuid>,
+) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+
+    if let Some(pool) = &state.db {
+        if let Err(e) = zh_ohs::repo::close_hazard(pool, state.tenant_id, id).await {
+            warn!("Failed to close hazard in PostgreSQL: {e}");
+        }
+    } else {
+        let mut list = state.demo_hazards.write().await;
+        if let Some(h) = list.iter_mut().find(|item| item.id == id) {
+            h.status = "Closed".into();
+        }
+    }
+    Redirect::to("/ohs").into_response()
+}
+
+async fn ohs_hazards_export_csv(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let hazards = if let Some(pool) = &state.db {
+        zh_ohs::repo::list_hazards(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_hazards.read().await.clone()
+    };
+    let body = export_hazards_csv(&hazards);
+    let mut resp = (StatusCode::OK, body).into_response();
+    resp.headers_mut().insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("text/csv; charset=utf-8"),
+    );
+    resp.headers_mut().insert(
+        header::CONTENT_DISPOSITION,
+        HeaderValue::from_static("attachment; filename=\"zeroharm-hazards.csv\""),
+    );
+    resp
+}
+
+async fn ohs_permits_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    let (client_name, license_badge, is_read_only) = license_chrome(&state).await;
+    let permits = if let Some(pool) = &state.db {
+        zh_ohs::repo::list_permits(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_permits.read().await.clone()
+    };
+    let active_count = permits
+        .iter()
+        .filter(|p| p.status.eq_ignore_ascii_case("Active"))
+        .count();
+    let pending_count = permits
+        .iter()
+        .filter(|p| p.status.eq_ignore_ascii_case("Waiting Approval"))
+        .count();
+
+    render_html(OhsPermitsTemplate {
+        app_name: state.config.app_name.clone(),
+        user_name: session.full_name,
+        client_name,
+        license_badge,
+        is_read_only,
+        active_count,
+        pending_count,
+        permits,
+    })
+}
+
+async fn ohs_permit_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreatePermitInput>,
+) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+
+    if !input.work_description.trim().is_empty() && !input.location.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            if let Err(e) = zh_ohs::repo::insert_permit(pool, state.tenant_id, &input).await {
+                warn!("Failed to insert permit into PostgreSQL: {e}");
+            }
+        } else {
+            let mut list = state.demo_permits.write().await;
+            let seq = list.len() + 1;
+            let now = Utc::now();
+            let hours = input.duration_hours.unwrap_or(12).clamp(1, 168);
+            let req_level = required_approval_level(&input.risk_level);
+            list.insert(
+                0,
+                PermitRecord {
+                    id: Uuid::new_v4(),
+                    permit_number: format!("PTW-2026-{seq:04}"),
+                    work_type: input.work_type.trim().to_string(),
+                    work_description: input.work_description.trim().to_string(),
+                    location: input.location.trim().to_string(),
+                    working_shift: input.working_shift.trim().to_string(),
+                    contractor_name: input
+                        .contractor_name
+                        .unwrap_or_default()
+                        .trim()
+                        .to_string(),
+                    supervisor_owner: input.supervisor_owner.trim().to_string(),
+                    risk_level: input.risk_level.trim().to_string(),
+                    status: "Waiting Approval".into(),
+                    current_approval_level: 1,
+                    required_approval_level: req_level,
+                    gas_test_required: input.gas_test_required.is_some(),
+                    loto_required: input.loto_required.is_some(),
+                    valid_from: now,
+                    valid_until: now + Duration::hours(hours),
+                    created_at: now,
+                },
+            );
+        }
+    }
+
+    Redirect::to("/ohs/permits").into_response()
+}
+
+async fn ohs_permit_approve(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<Uuid>,
+    Form(input): Form<ApprovePermitInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+
+    if let Some(pool) = &state.db {
+        if let Err(e) = zh_ohs::repo::decide_permit(
+            pool,
+            state.tenant_id,
+            id,
+            &input.decision,
+            &session.full_name,
+            &session.role,
+            input.notes.as_deref().unwrap_or(""),
+        )
+        .await
+        {
+            warn!("Failed to record permit approval in PostgreSQL: {e}");
+        }
+    } else {
+        let mut list = state.demo_permits.write().await;
+        if let Some(permit) = list.iter_mut().find(|p| p.id == id) {
+            apply_permit_decision(permit, &input.decision);
+        }
+    }
+    Redirect::to("/ohs/permits").into_response()
+}
+
+async fn ohs_permits_export_csv(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let permits = if let Some(pool) = &state.db {
+        zh_ohs::repo::list_permits(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_permits.read().await.clone()
+    };
+    let body = export_permits_csv(&permits);
+    let mut resp = (StatusCode::OK, body).into_response();
+    resp.headers_mut().insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("text/csv; charset=utf-8"),
+    );
+    resp.headers_mut().insert(
+        header::CONTENT_DISPOSITION,
+        HeaderValue::from_static("attachment; filename=\"zeroharm-permits.csv\""),
+    );
+    resp
+}
+
+async fn ohs_inspections_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, license_badge, is_read_only) = license_chrome(&state).await;
+    let inspections = if let Some(pool) = &state.db {
+        zh_ohs::repo::list_inspections(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_inspections.read().await.clone()
+    };
+
+    render_html(OhsInspectionsTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        license_badge,
+        is_read_only,
+        inspections,
+    })
+}
+
+async fn ohs_inspection_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateInspectionInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+
+    if !input.equipment_or_area.trim().is_empty() && !input.location.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            if let Err(e) =
+                zh_ohs::repo::insert_inspection(pool, state.tenant_id, &session.full_name, &input)
+                    .await
+            {
+                warn!("Failed to insert inspection into PostgreSQL: {e}");
+            }
+        } else {
+            let mut list = state.demo_inspections.write().await;
+            let seq = list.len() + 1;
+            list.insert(
+                0,
+                InspectionRecord {
+                    id: Uuid::new_v4(),
+                    inspection_code: format!("INS-2026-{seq:04}"),
+                    inspection_kind: input.inspection_kind.trim().to_string(),
+                    module_slug: input.module_slug.trim().to_string(),
+                    equipment_or_area: input.equipment_or_area.trim().to_string(),
+                    location: input.location.trim().to_string(),
+                    inspector_name: session.full_name,
+                    shift: input.shift.trim().to_string(),
+                    overall_status: input.overall_status.trim().to_string(),
+                    summary_notes: input.summary_notes.unwrap_or_default().trim().to_string(),
+                    inspected_at: Utc::now(),
+                },
+            );
+        }
+    }
+
+    Redirect::to("/ohs/inspections").into_response()
+}
+
+async fn ohs_incidents_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    let (client_name, license_badge, is_read_only) = license_chrome(&state).await;
+    let incidents = if let Some(pool) = &state.db {
+        zh_ohs::repo::list_incidents(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_incidents.read().await.clone()
+    };
+
+    render_html(OhsIncidentsTemplate {
+        app_name: state.config.app_name.clone(),
+        user_name: session.full_name,
+        client_name,
+        license_badge,
+        is_read_only,
+        incidents,
+    })
+}
+
+async fn ohs_incident_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateIncidentInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+
+    if !input.title.trim().is_empty() && !input.location.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            if let Err(e) =
+                zh_ohs::repo::insert_incident(pool, state.tenant_id, &session.full_name, &input)
+                    .await
+            {
+                warn!("Failed to insert incident into PostgreSQL: {e}");
+            }
+        } else {
+            let mut list = state.demo_incidents.write().await;
+            let seq = list.len() + 1;
+            list.insert(
+                0,
+                IncidentRecord {
+                    id: Uuid::new_v4(),
+                    report_code: format!("INC-2026-{seq:04}"),
+                    title: input.title.trim().to_string(),
+                    incident_type: input.incident_type.trim().to_string(),
+                    severity_level: input.severity_level.trim().to_string(),
+                    is_hipo: input.is_hipo.is_some(),
+                    location: input.location.trim().to_string(),
+                    description: input.description.trim().to_string(),
+                    immediate_action: input.immediate_action.unwrap_or_default().trim().to_string(),
+                    reporter_name: session.full_name,
+                    status: "Open".into(),
+                    occurred_at: Utc::now(),
+                    rca: None,
+                },
+            );
+        }
+    }
+
+    Redirect::to("/ohs/incidents").into_response()
+}
+
+async fn ohs_incident_save_rca(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<Uuid>,
+    Form(input): Form<SaveRcaInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+
+    if let Some(pool) = &state.db {
+        if let Err(e) =
+            zh_ohs::repo::upsert_incident_rca(pool, state.tenant_id, id, &session.full_name, &input)
+                .await
+        {
+            warn!("Failed to save 5-Why RCA in PostgreSQL: {e}");
+        }
+    } else {
+        let mut list = state.demo_incidents.write().await;
+        if let Some(inc) = list.iter_mut().find(|item| item.id == id) {
+            inc.rca = Some(FiveWhyRca {
+                why_1: input.why_1.trim().to_string(),
+                why_2: input.why_2.trim().to_string(),
+                why_3: input.why_3.trim().to_string(),
+                why_4: input.why_4.trim().to_string(),
+                why_5: input.why_5.trim().to_string(),
+                root_cause_summary: input.root_cause_summary.trim().to_string(),
+                corrective_action: input.corrective_action.trim().to_string(),
+                pic_name: input.pic_name.trim().to_string(),
+            });
+            inc.status = if input.mark_closed.is_some() {
+                "Closed".into()
+            } else {
+                "Under Investigation".into()
+            };
+        }
+    }
+
+    Redirect::to("/ohs/incidents").into_response()
+}
+
 async fn license_settings_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
-    let cookie_str = headers
-        .get(header::COOKIE)
-        .and_then(|v| v.to_str().ok());
-    let Some(session) = extract_session_from_cookie_header(cookie_str, &state.config.session_secret)
-    else {
+    let Some(session) = require_session(&state, &headers) else {
         return Redirect::to("/login").into_response();
     };
 
@@ -337,11 +804,7 @@ async fn license_settings_post(
     headers: HeaderMap,
     Form(form): Form<LicenseUploadForm>,
 ) -> Response {
-    let cookie_str = headers
-        .get(header::COOKIE)
-        .and_then(|v| v.to_str().ok());
-    let Some(session) = extract_session_from_cookie_header(cookie_str, &state.config.session_secret)
-    else {
+    let Some(session) = require_session(&state, &headers) else {
         return Redirect::to("/login").into_response();
     };
 
@@ -461,8 +924,30 @@ async fn api_health(State(state): State<AppState>) -> Json<HealthResponse> {
 }
 
 async fn api_ohs_summary(State(state): State<AppState>) -> Json<zh_ohs::OhsKpiSummary> {
-    let hazards = state.demo_hazards.read().await;
-    Json(compute_kpi(&hazards, 14))
+    let (hazards, permits, inspections, incidents) = if let Some(pool) = &state.db {
+        (
+            zh_ohs::repo::list_hazards(pool, state.tenant_id)
+                .await
+                .unwrap_or_default(),
+            zh_ohs::repo::list_permits(pool, state.tenant_id)
+                .await
+                .unwrap_or_default(),
+            zh_ohs::repo::list_inspections(pool, state.tenant_id)
+                .await
+                .unwrap_or_default(),
+            zh_ohs::repo::list_incidents(pool, state.tenant_id)
+                .await
+                .unwrap_or_default(),
+        )
+    } else {
+        (
+            state.demo_hazards.read().await.clone(),
+            state.demo_permits.read().await.clone(),
+            state.demo_inspections.read().await.clone(),
+            state.demo_incidents.read().await.clone(),
+        )
+    };
+    Json(compute_kpi(&hazards, &permits, &inspections, &incidents, 0))
 }
 
 #[tokio::main]
@@ -475,55 +960,45 @@ async fn main() {
         .init();
 
     let config = AppConfig::from_env();
-    let db = if !config.database_url.trim().is_empty() {
+    let (db, tenant_id) = if !config.database_url.trim().is_empty() {
         match zh_db::connect_pool(&config.database_url).await {
             Ok(pool) => {
                 info!("Connected to PostgreSQL successfully");
-                Some(pool)
+                if let Err(e) = zh_db::run_migrations(&pool).await {
+                    warn!("SQLx migrations failed: {e}");
+                } else {
+                    info!("PostgreSQL migrations applied successfully");
+                }
+                let tid = zh_db::ensure_tenant(&pool, &config.domain, &config.app_name)
+                    .await
+                    .unwrap_or_else(|e| {
+                        warn!("Failed to ensure default tenant: {e}");
+                        Uuid::new_v4()
+                    });
+                (Some(pool), tid)
             }
             Err(e) => {
                 warn!("PostgreSQL unavailable ({e}); running in local prototype mode");
-                None
+                (None, Uuid::new_v4())
             }
         }
     } else {
         info!("DATABASE_URL not set; running in local prototype mode");
-        None
+        (None, Uuid::new_v4())
     };
 
     let initial_license = load_license_from_disk(&config);
     let demo_admin_hash = hash_password("ZeroHarm#2026").expect("argon2 hash");
 
-    let initial_hazards = vec![
-        HazardRecord {
-            id: Uuid::new_v4(),
-            report_code: "HZ-2026-0102".into(),
-            title: "Guardrail platform scaffolding lantai 3 belum terpasang toeboard".into(),
-            location: "Smelter Furnace Bay 2".into(),
-            category: "Unsafe Condition".into(),
-            risk_level: "High".into(),
-            status: "Open".into(),
-            reporter_name: "Andi Pratama".into(),
-            created_at: Utc::now(),
-        },
-        HazardRecord {
-            id: Uuid::new_v4(),
-            report_code: "HZ-2026-0101".into(),
-            title: "Kabel las melintas jalur pejalan kaki tanpa pelindung ramp".into(),
-            location: "Workshop Fabrikasi Sektor A".into(),
-            category: "Housekeeping".into(),
-            risk_level: "Medium".into(),
-            status: "Closed".into(),
-            reporter_name: "Budi Santoso".into(),
-            created_at: Utc::now(),
-        },
-    ];
-
     let state = AppState {
         config: config.clone(),
         db,
+        tenant_id,
         license: Arc::new(RwLock::new(initial_license)),
-        demo_hazards: Arc::new(RwLock::new(initial_hazards)),
+        demo_hazards: Arc::new(RwLock::new(Vec::new())),
+        demo_permits: Arc::new(RwLock::new(Vec::new())),
+        demo_inspections: Arc::new(RwLock::new(Vec::new())),
+        demo_incidents: Arc::new(RwLock::new(Vec::new())),
         demo_admin_hash,
     };
 
@@ -533,6 +1008,20 @@ async fn main() {
         .route("/logout", post(logout_post))
         .route("/ohs", get(ohs_dashboard_get))
         .route("/ohs/hazards", post(ohs_hazard_create))
+        .route("/ohs/hazards/{id}/close", post(ohs_hazard_close))
+        .route("/ohs/hazards/export.csv", get(ohs_hazards_export_csv))
+        .route("/ohs/permits", get(ohs_permits_get).post(ohs_permit_create))
+        .route("/ohs/permits/{id}/approve", post(ohs_permit_approve))
+        .route("/ohs/permits/export.csv", get(ohs_permits_export_csv))
+        .route(
+            "/ohs/inspections",
+            get(ohs_inspections_get).post(ohs_inspection_create),
+        )
+        .route(
+            "/ohs/incidents",
+            get(ohs_incidents_get).post(ohs_incident_create),
+        )
+        .route("/ohs/incidents/{id}/rca", post(ohs_incident_save_rca))
         .route(
             "/settings/license",
             get(license_settings_get).post(license_settings_post),

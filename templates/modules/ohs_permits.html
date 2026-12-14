@@ -1,0 +1,183 @@
+{% extends "layouts/base.html" %}
+{% block title %}Permit-to-Work (PTW) · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS Dashboard</a>
+    <a href="/ohs/permits" class="nav-link active">Permit-to-Work</a>
+    <a href="/ohs/inspections" class="nav-link">Inspections</a>
+    <a href="/ohs/incidents" class="nav-link">Incidents &amp; RCA</a>
+    <a href="/settings/license" class="nav-link">License</a>
+    <span class="badge badge-neutral mono">{{ license_badge }}</span>
+    <form method="post" action="/logout" style="margin: 0;">
+      <button type="submit" class="btn btn-secondary" style="min-height: 44px; padding: 0 12px;">Keluar</button>
+    </form>
+  </nav>
+</header>
+
+<main class="container">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>
+      <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+        CONTROL OF WORK · PERMIT-TO-WORK (MULTI-LEVEL APPROVAL)
+      </p>
+      <h1 style="font-size: 26px; font-weight: 800;">Permit-to-Work (PTW)</h1>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <a href="/ohs/permits/export.csv" class="btn btn-secondary">Ekspor CSV</a>
+    </div>
+  </div>
+
+  {% if is_read_only %}
+  <div class="card" style="margin-top: 16px; border-color: var(--amber); background: var(--amber-soft);">
+    <strong>Mode Read-Only Lisensi:</strong> Data PTW tetap dapat dilihat dan diekspor ke CSV, namun pengajuan atau persetujuan baru dijeda hingga lisensi diperbarui di <a href="/settings/license">License Settings</a>.
+  </div>
+  {% endif %}
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div class="card" style="overflow-x: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; flex-wrap: wrap;">
+        <h2 style="font-size: 17px; font-weight: 700;">Daftar Permit-to-Work</h2>
+        <span class="badge badge-neutral tabular">{{ active_count }} Active · {{ pending_count }} Waiting Approval</span>
+      </div>
+
+      {% if permits.is_empty() %}
+      <p style="color: var(--muted); padding: 16px 0;">Belum ada data Permit-to-Work yang tercatat.</p>
+      {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Nomor PTW</th>
+            <th>Pekerjaan &amp; Lokasi</th>
+            <th>Risiko &amp; Approval</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in permits %}
+          <tr>
+            <td class="mono" style="white-space: nowrap;">
+              <div>{{ p.permit_number }}</div>
+              <div style="font-size: 11px; color: var(--muted);">{{ p.working_shift }}</div>
+            </td>
+            <td>
+              <div style="font-weight: 600;">{{ p.work_type }} · {{ p.work_description }}</div>
+              <div style="font-size: 12px; color: var(--muted);">
+                {{ p.location }} · PIC: {{ p.supervisor_owner }}
+                {% if !p.contractor_name.is_empty() %} ({{ p.contractor_name }}){% endif %}
+              </div>
+            </td>
+            <td>
+              <div>
+                {% if p.risk_level == "Extreme" || p.risk_level == "High" %}
+                  <span class="badge badge-danger">{{ p.risk_level }}</span>
+                {% else if p.risk_level == "Medium" %}
+                  <span class="badge badge-warn">{{ p.risk_level }}</span>
+                {% else %}
+                  <span class="badge badge-ok">{{ p.risk_level }}</span>
+                {% endif %}
+              </div>
+              <div class="mono tabular" style="font-size: 11.5px; color: var(--muted); margin-top: 4px;">
+                Level {{ p.current_approval_level }}/{{ p.required_approval_level }}
+              </div>
+            </td>
+            <td>
+              {% if p.status == "Active" %}
+                <span class="badge badge-ok">Active</span>
+              {% else if p.status == "Waiting Approval" %}
+                <span class="badge badge-warn">Waiting Approval</span>
+              {% else %}
+                <span class="badge badge-danger">{{ p.status }}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if p.status == "Waiting Approval" && !is_read_only %}
+              <div style="display: flex; gap: 6px;">
+                <form method="post" action="/ohs/permits/{{ p.id }}/approve" style="margin: 0;">
+                  <input type="hidden" name="decision" value="approve" />
+                  <button type="submit" class="btn btn-primary" style="min-height: 44px; padding: 0 12px;">Setujui L{{ p.current_approval_level }}</button>
+                </form>
+                <form method="post" action="/ohs/permits/{{ p.id }}/approve" style="margin: 0;">
+                  <input type="hidden" name="decision" value="reject" />
+                  <button type="submit" class="btn btn-secondary" style="min-height: 44px; padding: 0 12px;">Tolak</button>
+                </form>
+              </div>
+              {% else %}
+              <span style="font-size: 12px; color: var(--muted);">-</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Ajukan Permit-to-Work Baru</h2>
+      <form method="post" action="/ohs/permits">
+        <div class="field">
+          <label for="work_type">Jenis pekerjaan</label>
+          <select id="work_type" name="work_type">
+            <option value="Hot Work">Hot Work (Pengelasan / Gerinda)</option>
+            <option value="Working at Height">Working at Height</option>
+            <option value="Confined Space">Confined Space</option>
+            <option value="Electrical / LOTO">Electrical / LOTO</option>
+            <option value="Cold Work">Cold Work</option>
+            <option value="Lifting & Rigging">Lifting &amp; Rigging</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="work_description">Deskripsi pekerjaan</label>
+          <input id="work_description" name="work_description" type="text" class="input" required placeholder="Contoh: Pengelasan pipa steam line jalur B" />
+        </div>
+        <div class="field">
+          <label for="location">Lokasi area / site</label>
+          <input id="location" name="location" type="text" class="input" required placeholder="Contoh: Boiler House Lantai 2" />
+        </div>
+        <div class="field">
+          <label for="working_shift">Shift kerja</label>
+          <select id="working_shift" name="working_shift">
+            <option value="Day Shift">Day Shift</option>
+            <option value="Night Shift">Night Shift</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="supervisor_owner">Supervisor / Permit Owner</label>
+          <input id="supervisor_owner" name="supervisor_owner" type="text" class="input" required value="{{ user_name }}" />
+        </div>
+        <div class="field">
+          <label for="contractor_name">Kontraktor (opsional)</label>
+          <input id="contractor_name" name="contractor_name" type="text" class="input" placeholder="Contoh: PT Karya Teknik" />
+        </div>
+        <div class="field">
+          <label for="risk_level">Tingkat risiko (menentukan level approval 1-4)</label>
+          <select id="risk_level" name="risk_level">
+            <option value="Low">Low (1 level approval)</option>
+            <option value="Medium" selected>Medium (2 level approval)</option>
+            <option value="High">High (3 level approval)</option>
+            <option value="Extreme">Extreme (4 level approval)</option>
+          </select>
+        </div>
+        <div class="field" style="flex-direction: row; gap: 16px; align-items: center;">
+          <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="gas_test_required" value="1" /> Gas Test
+          </label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" name="loto_required" value="1" /> LOTO Isolation
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>
+          Kirim Pengajuan PTW
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

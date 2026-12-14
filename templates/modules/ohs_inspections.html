@@ -1,0 +1,135 @@
+{% extends "layouts/base.html" %}
+{% block title %}Safety Inspections · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS Dashboard</a>
+    <a href="/ohs/permits" class="nav-link">Permit-to-Work</a>
+    <a href="/ohs/inspections" class="nav-link active">Inspections</a>
+    <a href="/ohs/incidents" class="nav-link">Incidents &amp; RCA</a>
+    <a href="/settings/license" class="nav-link">License</a>
+    <span class="badge badge-neutral mono">{{ license_badge }}</span>
+    <form method="post" action="/logout" style="margin: 0;">
+      <button type="submit" class="btn btn-secondary" style="min-height: 44px; padding: 0 12px;">Keluar</button>
+    </form>
+  </nav>
+</header>
+
+<main class="container">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>
+      <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+        PRE-USE EQUIPMENT &amp; PERIODIC HSE INSPECTION
+      </p>
+      <h1 style="font-size: 26px; font-weight: 800;">Inspeksi Keselamatan &amp; Pre-Use</h1>
+    </div>
+  </div>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div class="card" style="overflow-x: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h2 style="font-size: 17px; font-weight: 700;">Riwayat Inspeksi</h2>
+        <span class="badge badge-neutral tabular">{{ inspections.len() }} Total</span>
+      </div>
+
+      {% if inspections.is_empty() %}
+      <p style="color: var(--muted); padding: 16px 0;">Belum ada catatan inspeksi.</p>
+      {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Peralatan / Area</th>
+            <th>Jenis</th>
+            <th>Status Kelayakan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in inspections %}
+          <tr>
+            <td class="mono" style="white-space: nowrap;">{{ item.inspection_code }}</td>
+            <td>
+              <div style="font-weight: 600;">{{ item.equipment_or_area }}</div>
+              <div style="font-size: 12px; color: var(--muted);">{{ item.location }} · {{ item.inspector_name }} ({{ item.shift }})</div>
+              {% if !item.summary_notes.is_empty() %}
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">{{ item.summary_notes }}</div>
+              {% endif %}
+            </td>
+            <td><span class="badge badge-neutral">{{ item.inspection_kind }}</span></td>
+            <td>
+              {% if item.overall_status == "Safe to Operate" %}
+                <span class="badge badge-ok">Safe to Operate</span>
+              {% else if item.overall_status == "Action Required" %}
+                <span class="badge badge-warn">Action Required</span>
+              {% else %}
+                <span class="badge badge-danger">{{ item.overall_status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Catat Inspeksi Baru</h2>
+      <form method="post" action="/ohs/inspections">
+        <div class="field">
+          <label for="inspection_kind">Kategori inspeksi</label>
+          <select id="inspection_kind" name="inspection_kind">
+            <option value="Pre-Use">Pre-Use Equipment</option>
+            <option value="Periodic">Periodic HSE Inspection</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="module_slug">Katalog peralatan / area</label>
+          <select id="module_slug" name="module_slug">
+            <option value="light_vehicle">Light Vehicle / Safe Driving</option>
+            <option value="scaffolding">Scaffolding &amp; Access</option>
+            <option value="lifting_gear">Mobile &amp; Lifting Gear</option>
+            <option value="fall_protection">Fall Protection Harness</option>
+            <option value="power_tools">General Power Tools</option>
+            <option value="weekly_5r">Weekly 5R / Housekeeping</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="equipment_or_area">Nama peralatan / kode unit / area</label>
+          <input id="equipment_or_area" name="equipment_or_area" type="text" class="input" required placeholder="Contoh: LV-04 Toyota Hilux 4x4" />
+        </div>
+        <div class="field">
+          <label for="location">Lokasi</label>
+          <input id="location" name="location" type="text" class="input" required placeholder="Contoh: Pit North Staging Area" />
+        </div>
+        <div class="field">
+          <label for="shift">Shift</label>
+          <select id="shift" name="shift">
+            <option value="Day Shift">Day Shift</option>
+            <option value="Night Shift">Night Shift</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="overall_status">Hasil kelayakan</label>
+          <select id="overall_status" name="overall_status">
+            <option value="Safe to Operate">Safe to Operate</option>
+            <option value="Action Required">Action Required</option>
+            <option value="Unsafe / Do Not Use">Unsafe / Do Not Use</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="summary_notes">Catatan temuan</label>
+          <textarea id="summary_notes" name="summary_notes" rows="3" placeholder="Ringkasan pemeriksaan visual, fungsi rem, APAR, atau temuan deviasi"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>
+          Simpan Hasil Inspeksi
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}
