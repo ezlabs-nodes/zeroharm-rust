@@ -25,6 +25,8 @@ Always obey `DESIGN.md` in this directory. Instant-fail violations:
 
 ## 3. Rust & PostgreSQL Security Discipline
 
+- **100% English Schema Naming (Mandatory):** Every PostgreSQL table, column, index, constraint, and enum value MUST use clean international English `snake_case` (e.g., `users`, `licenses`, `audit_logs`, `ohs_hazards`, `ohs_permits`, `hrms_employees`). Never create Indonesian or legacy unused tables/columns.
+- **Hardened PostgreSQL RLS:** Every tenant-scoped table MUST have `ENABLE ROW LEVEL SECURITY`, `FORCE ROW LEVEL SECURITY`, and policies with both `USING` and `WITH CHECK`. `audit_logs` must remain immutable (no `UPDATE`/`DELETE`).
 - **PostgreSQL only via `SQLx`:** Never construct SQL strings with `format!()` for user inputs. Always use parameterized `$1, $2` bindings.
 - **Tenant & Role isolation:** Enforce authentication middleware, RBAC checks, and PostgreSQL RLS context on every protected route.
 - **Zero hardcoded secrets:** Never put DB passwords, SMTP credentials, JWT secrets, or API keys in Rust source files. Load exclusively from `.env`.
