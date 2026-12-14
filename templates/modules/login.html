@@ -1,39 +1,97 @@
 {% extends "layouts/base.html" %}
-{% block title %}Masuk · {{ app_name }}{% endblock %}
+{% block title %}SUMMIT Sign In · zeroharm.tech{% endblock %}
 {% block body %}
-<main style="min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px;">
-  <section class="card" style="width: 100%; max-width: 420px; padding: 28px;">
-    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
-      <span class="brand-mark mono">ZH</span>
+<main class="summit-login-page">
+  <section class="summit-login-card" aria-label="SUMMIT Sign In">
+    <!-- Left Photo Panel (1:1 SUMMIT Login) -->
+    <div class="summit-login-hero">
+      <img src="/static/img/login-hero-day.jpg" alt="ZeroHarm Industrial Operations Complex" class="hero-bg" />
+
+      <div class="summit-hero-top">
+        <div class="hero-brand-pill">
+          <img src="/static/img/zeroharm-mark.svg" alt="ZeroHarm" width="18" height="18" style="filter: invert(1);" />
+          <span>zeroharm.tech</span>
+        </div>
+      </div>
+
+      <div class="summit-hero-bottom">
+        <h2 style="font-size: 24px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;">
+          Integrated<br />Management System (IMS)
+        </h2>
+        <div class="hero-tags">
+          <span class="hero-tag">Health, Safety, Security &amp; Environment (HSSE)</span>
+          <span class="hero-tag">HRMS</span>
+          <span class="hero-tag">CSMS</span>
+          <span class="hero-tag">Document Control</span>
+          <span class="hero-tag">Audit</span>
+          <span class="hero-tag">Logistics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sign In Form Panel -->
+    <div class="summit-login-form-panel">
       <div>
-        <h1 style="font-size: 19px; font-weight: 800;">{{ app_name }}</h1>
-        <p style="font-size: 12.5px; color: var(--muted);">Rust + PostgreSQL Enterprise Suite</p>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 22px;">
+          <img src="/static/img/zeroharm-mark.svg" alt="ZeroHarm" width="22" height="22" />
+          <span style="font-size: 16px; font-weight: 800; color: var(--ink);">zeroharm.tech</span>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 24px;">
+          <h1 style="font-size: 23px; font-weight: 800; color: var(--ink);">Welcome to SUMMIT</h1>
+          <p style="font-size: 13px; color: var(--muted); margin-top: 6px;">
+            Enter your credentials to access your zeroharm.tech workspace.
+          </p>
+        </div>
+
+        {% if !error.is_empty() %}
+        <div class="card" style="margin-bottom: 16px; padding: 12px 14px; border-color: var(--crimson); background: var(--crimson-soft); font-size: 13px; color: var(--crimson);">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="post" action="/login">
+          <div class="field">
+            <label for="email">Work Email or Username</label>
+            <input id="email" name="email" type="text" class="input" required autocomplete="username" placeholder="name@zeroharm.tech or username" value="admin@zeroharm.tech" />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" class="input" required autocomplete="current-password" placeholder="Enter your password" />
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+            <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); cursor: pointer;">
+              <input type="checkbox" name="remember" value="1" checked /> Remember this device
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-dark" style="width: 100%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span>Sign In</span>
+          </button>
+        </form>
+
+        <div class="sso-divider">OR CONTINUE WITH SSO</div>
+
+        <div class="sso-grid">
+          <a href="/auth/microsoft" class="btn btn-secondary" style="font-size: 13px;">
+            <svg width="16" height="16" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+            <span>Outlook / M365</span>
+          </a>
+          <a href="/auth/google" class="btn btn-secondary" style="font-size: 13px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.9-5H1.1v3.1C3.1 21.3 7.2 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.2c-.2-.7-.4-1.5-.4-2.2s.1-1.5.4-2.2V6.7H1.1C.4 8.3 0 10.1 0 12s.4 3.7 1.1 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.2 0 3.1 2.7 1.1 6.7l4 3.1c1-2.9 3.7-5 6.9-5z"/></svg>
+            <span>Google</span>
+          </a>
+        </div>
       </div>
+
+      <footer style="display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);">
+        <span>&copy; 2026 zeroharm.tech</span>
+        <a href="https://zeroharm.tech" target="_blank" rel="noopener" style="color: var(--ink); font-weight: 600; text-decoration: none;">zeroharm.tech &rarr;</a>
+      </footer>
     </div>
-
-    {% if !error.is_empty() %}
-    <div style="padding: 12px; border-radius: 8px; background: var(--crimson-soft); color: var(--crimson); font-size: 13px; margin-bottom: 16px;">
-      {{ error }}
-    </div>
-    {% endif %}
-
-    <form method="post" action="/login">
-      <div class="field">
-        <label for="email">Email kerja</label>
-        <input id="email" name="email" type="email" class="input" required value="admin@zeroharm.tech" />
-      </div>
-      <div class="field">
-        <label for="password">Kata sandi</label>
-        <input id="password" name="password" type="password" class="input" required value="ZeroHarm#2026" />
-      </div>
-      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
-        Masuk ke Workspace
-      </button>
-    </form>
-
-    <p style="margin-top: 16px; font-size: 12px; color: var(--muted);">
-      Akun prototype lokal: <span class="mono">admin@zeroharm.tech</span>
-    </p>
   </section>
 </main>
 {% endblock %}

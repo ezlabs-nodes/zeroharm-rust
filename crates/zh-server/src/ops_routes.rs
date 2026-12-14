@@ -21,6 +21,7 @@ use crate::{is_read_only_locked, license_chrome, require_session, AppState};
 pub fn router() -> Router<AppState> {
     Router::new()
         .route("/summit", get(summit_launcher_get))
+        .route("/ecosystem", get(ecosystem_get))
         .route("/ops", get(ops_suite_get))
         .route("/ops/audit", post(ops_audit_create))
         .route("/ops/documents", post(ops_document_create))
@@ -35,9 +36,16 @@ pub fn router() -> Router<AppState> {
 #[derive(Template)]
 #[template(path = "modules/summit_launcher.html")]
 struct SummitLauncherTemplate {
-    app_name: String,
+    user_name: String,
+    today_label: String,
     client_name: String,
     license_badge: String,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ecosystem.html")]
+struct EcosystemTemplate {
+    client_name: String,
 }
 
 #[derive(Template)]
@@ -67,15 +75,25 @@ fn render_html<T: Template>(tpl: T) -> Response {
 }
 
 async fn summit_launcher_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
-    if require_session(&state, &headers).is_none() {
+    let Some(session) = require_session(&state, &headers) else {
         return Redirect::to("/login").into_response();
-    }
+    };
     let (client_name, license_badge, _) = license_chrome(&state).await;
+    let today_label = Utc::now().format("%A, %d %B %Y").to_string();
     render_html(SummitLauncherTemplate {
-        app_name: state.config.app_name.clone(),
+        user_name: session.full_name,
+        today_label,
         client_name,
         license_badge,
     })
+}
+
+async fn ecosystem_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, _) = license_chrome(&state).await;
+    render_html(EcosystemTemplate { client_name })
 }
 
 async fn ops_suite_get(State(state): State<AppState>, headers: HeaderMap) -> Response {

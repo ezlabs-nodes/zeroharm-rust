@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 80" fill="none">
+  <g transform="translate(2, 2)">
+    <rect x="4" y="27" width="6.8" height="22" rx="3.4" fill="#0d0d0c" fill-opacity="0.68"/>
+    <rect x="14.2" y="19" width="6.8" height="38" rx="3.4" fill="#0d0d0c" fill-opacity="0.82"/>
+    <rect x="24.4" y="12" width="6.8" height="52" rx="3.4" fill="#0d0d0c" fill-opacity="0.94"/>
+    <rect x="34.6" y="8" width="6.8" height="60" rx="3.4" fill="#0d0d0c"/>
+    <rect x="44.8" y="12" width="6.8" height="52" rx="3.4" fill="#0d0d0c" fill-opacity="0.94"/>
+    <rect x="55" y="19" width="6.8" height="38" rx="3.4" fill="#0d0d0c" fill-opacity="0.82"/>
+    <rect x="65.2" y="27" width="6.8" height="22" rx="3.4" fill="#0d0d0c" fill-opacity="0.68"/>
+  </g>
+  <text x="90" y="57" fill="#0d0d0c" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="600" letter-spacing="-1.6">zeroharm.tech</text>
+</svg>

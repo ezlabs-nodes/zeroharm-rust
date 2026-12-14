@@ -442,7 +442,7 @@ pub(crate) async fn is_read_only_locked(state: &AppState) -> bool {
 }
 
 async fn root_redirect() -> Redirect {
-    Redirect::to("/ohs")
+    Redirect::to("/summit")
 }
 
 async fn login_get(State(state): State<AppState>) -> Response {
@@ -504,7 +504,7 @@ async fn login_post(State(state): State<AppState>, Form(form): Form<LoginForm>) 
         Err(e) => return (StatusCode::INTERNAL_SERVER_ERROR, e).into_response(),
     };
 
-    let mut resp = Redirect::to("/ohs").into_response();
+    let mut resp = Redirect::to("/summit").into_response();
     if let Ok(val) = HeaderValue::from_str(&cookie) {
         resp.headers_mut().insert(header::SET_COOKIE, val);
     }
@@ -533,7 +533,7 @@ async fn sso_handoff_get(
                 Ok(c) => c,
                 Err(e) => return (StatusCode::INTERNAL_SERVER_ERROR, e).into_response(),
             };
-            let mut resp = Redirect::to("/ohs").into_response();
+            let mut resp = Redirect::to("/summit").into_response();
             if let Ok(val) = HeaderValue::from_str(&cookie) {
                 resp.headers_mut().insert(header::SET_COOKIE, val);
             }
