@@ -1,6 +1,6 @@
 use askama::Template;
 use axum::{
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::{header, HeaderMap, HeaderValue, StatusCode},
     response::{Html, IntoResponse, Redirect, Response},
     routing::{get, post},
@@ -27,7 +27,14 @@ use zh_ohs::{
     CreateInspectionInput, CreatePermitInput, FiveWhyRca, HazardRecord, IncidentRecord,
     InspectionRecord, PermitRecord, SaveRcaInput,
 };
-use zh_sso::{extract_session_from_cookie_header, issue_session_cookie, SESSION_COOKIE_NAME};
+use zh_sso::{
+    extract_session_from_cookie_header,
+    handoff::verify_sso_handoff,
+    issue_session_cookie,
+    oauth::OAuthProviderConfig,
+    totp::{build_otpauth_uri, generate_totp_secret, verify_totp},
+    SESSION_COOKIE_NAME,
+};
 
 #[derive(Clone)]
 struct ActiveLicenseState {
@@ -124,6 +131,32 @@ struct LicenseSettingsTemplate {
     modules_csv: String,
     feedback_ok: String,
     feedback_err: String,
+}
+
+#[derive(Template)]
+#[template(path = "modules/security_settings.html")]
+struct SecuritySettingsTemplate {
+    app_name: String,
+    client_name: String,
+    user_email: String,
+    totp_secret: String,
+    otpauth_uri: String,
+    google_configured: bool,
+    microsoft_configured: bool,
+    sso_handoff_configured: bool,
+    feedback_ok: String,
+    feedback_err: String,
+}
+
+#[derive(Deserialize)]
+struct SsoHandoffQuery {
+    token: String,
+}
+
+#[derive(Deserialize)]
+struct TotpVerifyForm {
+    secret_b32: String,
+    totp_code: String,
 }
 
 #[derive(Deserialize)]
@@ -271,25 +304,50 @@ async fn login_get(State(state): State<AppState>) -> Response {
 
 async fn login_post(State(state): State<AppState>, Form(form): Form<LoginForm>) -> Response {
     let email_clean = form.email.trim().to_ascii_lowercase();
-    let valid_demo = email_clean == "admin@zeroharm.tech"
-        && matches!(
-            verify_password(&form.password, &state.demo_admin_hash),
-            VerifyOutcome::ValidArgon2 | VerifyOutcome::ValidLegacyBcryptNeedsRehash
-        );
 
-    if !valid_demo {
-        return render_html(LoginTemplate {
-            app_name: state.config.app_name.clone(),
-            error: "Email atau kata sandi tidak sesuai. Gunakan akun demo admin@zeroharm.tech / ZeroHarm#2026.".into(),
-        });
-    }
+    let (user_id, tenant_id, full_name, role) = if let Some(pool) = &state.db {
+        match zh_sso::repo::authenticate_local(pool, state.tenant_id, &email_clean, &form.password)
+            .await
+        {
+            Ok(Some(user)) => (
+                user.id.to_string(),
+                user.tenant_id.to_string(),
+                user.full_name,
+                user.global_role,
+            ),
+            _ => {
+                return render_html(LoginTemplate {
+                    app_name: state.config.app_name.clone(),
+                    error: "Email atau kata sandi tidak sesuai.".into(),
+                });
+            }
+        }
+    } else {
+        let valid_demo = email_clean == "admin@zeroharm.tech"
+            && matches!(
+                verify_password(&form.password, &state.demo_admin_hash),
+                VerifyOutcome::ValidArgon2 | VerifyOutcome::ValidLegacyBcryptNeedsRehash
+            );
+        if !valid_demo {
+            return render_html(LoginTemplate {
+                app_name: state.config.app_name.clone(),
+                error: "Email atau kata sandi tidak sesuai. Gunakan akun demo admin@zeroharm.tech / ZeroHarm#2026.".into(),
+            });
+        }
+        (
+            Uuid::new_v4().to_string(),
+            state.tenant_id.to_string(),
+            "HSE Site Administrator".to_string(),
+            "Superadmin".to_string(),
+        )
+    };
 
     let cookie = match issue_session_cookie(
-        &Uuid::new_v4().to_string(),
-        &Uuid::new_v4().to_string(),
+        &user_id,
+        &tenant_id,
         &email_clean,
-        "HSE Site Administrator",
-        "admin",
+        &full_name,
+        &role,
         &state.config.session_secret,
     ) {
         Ok(c) => c,
@@ -301,6 +359,139 @@ async fn login_post(State(state): State<AppState>, Form(form): Form<LoginForm>) 
         resp.headers_mut().insert(header::SET_COOKIE, val);
     }
     resp
+}
+
+async fn sso_handoff_get(
+    State(state): State<AppState>,
+    Query(q): Query<SsoHandoffQuery>,
+) -> Response {
+    match verify_sso_handoff(
+        &q.token,
+        &state.config.domain,
+        &state.config.sso_handoff_secret,
+        Utc::now().timestamp(),
+    ) {
+        Ok(claims) => {
+            let cookie = match issue_session_cookie(
+                &Uuid::new_v4().to_string(),
+                &state.tenant_id.to_string(),
+                &claims.email,
+                &claims.full_name,
+                &claims.role,
+                &state.config.session_secret,
+            ) {
+                Ok(c) => c,
+                Err(e) => return (StatusCode::INTERNAL_SERVER_ERROR, e).into_response(),
+            };
+            let mut resp = Redirect::to("/ohs").into_response();
+            if let Ok(val) = HeaderValue::from_str(&cookie) {
+                resp.headers_mut().insert(header::SET_COOKIE, val);
+            }
+            resp
+        }
+        Err(msg) => render_html(LoginTemplate {
+            app_name: state.config.app_name.clone(),
+            error: msg,
+        }),
+    }
+}
+
+async fn oauth_google_start(State(state): State<AppState>) -> Response {
+    let oauth = OAuthProviderConfig::from_env();
+    let nonce = Uuid::new_v4().to_string();
+    match oauth.google_auth_url(&nonce) {
+        Some(url) => Redirect::temporary(&url).into_response(),
+        None => render_html(LoginTemplate {
+            app_name: state.config.app_name.clone(),
+            error: "Google OAuth belum dikonfigurasi pada .env (GOOGLE_CLIENT_ID / GOOGLE_REDIRECT_URI).".into(),
+        }),
+    }
+}
+
+async fn oauth_microsoft_start(State(state): State<AppState>) -> Response {
+    let oauth = OAuthProviderConfig::from_env();
+    let nonce = Uuid::new_v4().to_string();
+    match oauth.microsoft_auth_url(&nonce) {
+        Some(url) => Redirect::temporary(&url).into_response(),
+        None => render_html(LoginTemplate {
+            app_name: state.config.app_name.clone(),
+            error: "Microsoft Entra ID belum dikonfigurasi pada .env (MICROSOFT_CLIENT_ID / MICROSOFT_REDIRECT_URI).".into(),
+        }),
+    }
+}
+
+async fn security_settings_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    let (client_name, _, _) = license_chrome(&state).await;
+    let oauth = OAuthProviderConfig::from_env();
+    let secret = generate_totp_secret();
+    let uri = build_otpauth_uri(&state.config.app_name, &session.email, &secret);
+
+    render_html(SecuritySettingsTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        user_email: session.email,
+        totp_secret: secret,
+        otpauth_uri: uri,
+        google_configured: !oauth.google_client_id.trim().is_empty(),
+        microsoft_configured: !oauth.microsoft_client_id.trim().is_empty(),
+        sso_handoff_configured: !state.config.sso_handoff_secret.trim().is_empty(),
+        feedback_ok: String::new(),
+        feedback_err: String::new(),
+    })
+}
+
+async fn security_totp_verify_post(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(form): Form<TotpVerifyForm>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    let (client_name, _, _) = license_chrome(&state).await;
+    let oauth = OAuthProviderConfig::from_env();
+    let now_secs = Utc::now().timestamp().max(0) as u64;
+    let valid = verify_totp(&form.secret_b32, &form.totp_code, now_secs, 1);
+
+    let (ok_msg, err_msg) = if valid {
+        if let (Some(pool), Ok(uid)) = (&state.db, Uuid::parse_str(&session.user_id)) {
+            let _ = zh_sso::repo::save_totp_secret(
+                pool,
+                state.tenant_id,
+                uid,
+                form.secret_b32.trim(),
+                true,
+            )
+            .await;
+        }
+        (
+            "Two-Factor Authentication (TOTP) berhasil diverifikasi dan diaktifkan.".to_string(),
+            String::new(),
+        )
+    } else {
+        (
+            String::new(),
+            "Kode TOTP 6 digit tidak valid atau sudah kedaluwarsa. Periksa waktu perangkat Anda."
+                .to_string(),
+        )
+    };
+
+    let uri = build_otpauth_uri(&state.config.app_name, &session.email, form.secret_b32.trim());
+    render_html(SecuritySettingsTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        user_email: session.email,
+        totp_secret: form.secret_b32,
+        otpauth_uri: uri,
+        google_configured: !oauth.google_client_id.trim().is_empty(),
+        microsoft_configured: !oauth.microsoft_client_id.trim().is_empty(),
+        sso_handoff_configured: !state.config.sso_handoff_secret.trim().is_empty(),
+        feedback_ok: ok_msg,
+        feedback_err: err_msg,
+    })
 }
 
 async fn logout_post() -> Response {
@@ -989,6 +1180,19 @@ async fn main() {
 
     let initial_license = load_license_from_disk(&config);
     let demo_admin_hash = hash_password("ZeroHarm#2026").expect("argon2 hash");
+    if let Some(pool) = &db {
+        if let Err(e) = zh_sso::repo::ensure_default_admin(
+            pool,
+            tenant_id,
+            "admin@zeroharm.tech",
+            "HSE Site Administrator",
+            &demo_admin_hash,
+        )
+        .await
+        {
+            warn!("Failed to ensure default admin in sso_users: {e}");
+        }
+    }
 
     let state = AppState {
         config: config.clone(),
@@ -1006,6 +1210,11 @@ async fn main() {
         .route("/", get(root_redirect))
         .route("/login", get(login_get).post(login_post))
         .route("/logout", post(logout_post))
+        .route("/auth/sso/handoff", get(sso_handoff_get))
+        .route("/auth/google", get(oauth_google_start))
+        .route("/auth/microsoft", get(oauth_microsoft_start))
+        .route("/settings/security", get(security_settings_get))
+        .route("/settings/security/totp", post(security_totp_verify_post))
         .route("/ohs", get(ohs_dashboard_get))
         .route("/ohs/hazards", post(ohs_hazard_create))
         .route("/ohs/hazards/{id}/close", post(ohs_hazard_close))

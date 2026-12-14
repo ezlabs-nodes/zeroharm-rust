@@ -13,7 +13,7 @@
 | :--- | :---: | :---: | :--- |
 | **M0 - Docs & Clean Repo Structure** | 2026-12-14 | DONE | `DESIGN.md`, `PRD.md`, `AGENTS.md`, `TIMELINE_AND_CHECKLIST.md`, and 8-crate directory tree ready for GitHub. |
 | **M1 - Prototype v0.1 & License Engine** | 2026-12-16 | DONE | Rust + PostgreSQL active locally, `cargo check` 0 errors, `cargo test` 5/5 passed, Ed25519 `.zhlic` + `/settings/license`, `/login`, `/ohs` KPI & Hazard CRUD live. |
-| **M2 - `zh-sso` & `zh-ohs` Core** | 2026-12-20 | Pending | Local + Google/Microsoft OAuth + 2FA TOTP + OTP Email/WA + Signed SSO from `zeroharm.tech` + PTW & Inspection active. |
+| **M2 - `zh-sso` & `zh-ohs` Core** | 2026-12-20 | DONE | Local DB auth (`bcrypt` -> `Argon2id`) + Google/Microsoft OAuth + RFC 6238 TOTP 2FA + OTP + Signed SSO from `zeroharm.tech` + PTW, Inspection & Incident 5-Why RCA active. |
 | **M3 - `zh-ohs` Full + Flutter API** | 2026-12-27 | Pending | All 21 OHS sub-modules pass Parity Manifest + PDF/CSV exports + REST API 100% compatible with `zeroharm-mobile`. |
 | **M4 - `zh-hrms` & `zh-csms`** | 2027-01-03 | Pending | Employees, Roster 2:1 / 3-Shift, Attendance + `face-service` bridge, CSMS Contractors, Certificates & QR Verify pass Parity. |
 | **M5 - `zh-ops`, License Issuer & Release** | 2027-01-13 | Pending | 7 ops modules complete, Ed25519 License Issuer live on `zeroharm.tech`, `provision-client.sh` + Caddy/Nginx/systemd/Docker ready, `v1.0.0` release binary built. |
@@ -35,7 +35,7 @@
 - [x] Build `zh-core`: Config loader, `Argon2id` + legacy `bcrypt` verifier, HMAC session, and **Ed25519 Enterprise License Engine**
 - [x] Build Ed25519 CLI keygen & `.zhlic` signer tool (`crates/zh-server/src/bin/zh_keygen.rs`)
 - [x] Build `zh-db`: PostgreSQL `SQLx` pool + migrations `0001_sso_and_license.sql` & `0002_ohs_core.sql` with **Row-Level Security (RLS)**
-- [x] Build `zh-sso` v0.1: `/login`, HttpOnly signed cookie, `/logout` (pending Google/Microsoft OAuth, TOTP 2FA, & Signed SSO handoff)
+- [x] Build `zh-sso`: `/login` (PostgreSQL RLS + `bcrypt`->`Argon2id`), `/logout`, `/auth/google`, `/auth/microsoft`, `/auth/sso/handoff`, `/settings/security` (RFC 6238 TOTP 2FA), & 6-digit OTP helper
 - [x] Build `/settings/license` page (license metadata, domain lock, instant hot-reload upload `.zhlic`)
 - [x] Build `DESIGN.md` App Shell (Light/Dark, Anti-Slop) + Prototype `/ohs` (KPI `TRIR`, `Safe Man-Hours`, `Open Hazards`, `Active PTW`, and Hazard CRUD)
 

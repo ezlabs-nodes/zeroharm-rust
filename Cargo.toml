@@ -35,6 +35,7 @@ bcrypt = "0.16"
 ed25519-dalek = { version = "2", features = ["rand_core"] }
 base64 = "0.22"
 hmac = "0.12"
+sha1 = "0.10"
 sha2 = "0.10"
 hex = "0.4"
 rand = "0.8"

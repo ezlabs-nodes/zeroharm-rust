@@ -1,3 +1,8 @@
+pub mod handoff;
+pub mod oauth;
+pub mod repo;
+pub mod totp;
+
 use chrono::{Duration, Utc};
 use zh_core::session::{sign_session, verify_session, SessionClaims};
 
