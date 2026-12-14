@@ -1,6 +1,6 @@
 -- 0009_legacy_parity_tables.sql
 -- Auto-generated 100% Zero-Data-Loss parity DDL from MySQL profile: zeroharm
--- Generated at: 2026-12-14T08:07:42.306019+00:00
+-- Generated at: 2026-12-14T12:11:14.982286+00:00
 -- Every table includes _zh_tenant_id UUID + PostgreSQL Row-Level Security (RLS).
 
 CREATE SCHEMA IF NOT EXISTS "legacy_pdcs_db";

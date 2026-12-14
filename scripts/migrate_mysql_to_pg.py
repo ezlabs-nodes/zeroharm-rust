@@ -227,45 +227,136 @@ def main() -> int:
         if not args.pg_dsn:
             print("ERROR: --pg-dsn (or DATABASE_URL) is required when not using --dry-run", file=sys.stderr)
             return 2
-        try:
-            import psycopg  # type: ignore
-        except ImportError:
-            print("ERROR: Install psycopg (`pip install psycopg[binary]`) for live PostgreSQL data copy.", file=sys.stderr)
-            return 2
 
-        with psycopg.connect(args.pg_dsn) as conn:
-            with conn.cursor() as cur:
-                cur.execute("\n".join(ddl_parts))
-                cur.execute("SELECT set_config('app.current_tenant_id', %s, false)", (args.tenant_id,))
-                mismatches = 0
-                for item in report_tables:
-                    t_schema = item["mysql_schema"]
-                    t_name = item["mysql_table"]
-                    pg_schema = item["pg_schema"]
-                    cols = cols_by_table[(t_schema, t_name)]
-                    col_names = [c[0] for c in cols]
-                    full_pg = f"{pg_ident(pg_schema)}.{pg_ident(t_name)}"
-                    cur.execute(f"DELETE FROM {full_pg} WHERE \"_zh_tenant_id\" = %s", (args.tenant_id,))
-                    if item["mysql_exact_rows"] > 0:
-                        select_cols = ", ".join(f"COALESCE(CAST(`{c}` AS CHAR), '')" for c in col_names)
-                        data_rows = run_mysql_query(
-                            mysql_bin, args.mysql_host, args.mysql_port, args.mysql_user, args.mysql_password,
-                            f"SELECT {select_cols} FROM `{t_schema}`.`{t_name}`;"
-                        )
-                        pg_cols = '"_zh_tenant_id", ' + ", ".join(pg_ident(c) for c in col_names)
-                        placeholders = ", ".join(["%s"] * (len(col_names) + 1))
-                        insert_sql = f"INSERT INTO {full_pg} ({pg_cols}) VALUES ({placeholders})"
-                        for drow in data_rows:
-                            padded = (drow + [""] * len(col_names))[: len(col_names)]
-                            vals = [args.tenant_id] + [v if v != "" else None for v in padded]
-                            cur.execute(insert_sql, vals)
-                    cur.execute(f"SELECT COUNT(*) FROM {full_pg} WHERE \"_zh_tenant_id\" = %s", (args.tenant_id,))
-                    pg_cnt = cur.fetchone()[0]
-                    item["pg_verified_rows"] = pg_cnt
-                    item["status"] = "MATCH" if pg_cnt == item["mysql_exact_rows"] else "MISMATCH"
-                    if pg_cnt != item["mysql_exact_rows"]:
-                        mismatches += 1
-            conn.commit()
+        from urllib.parse import urlparse, unquote
+        import tempfile
+
+        def find_psql_exe() -> str:
+            for cand in [
+                os.environ.get("PSQL_BIN", ""),
+                r"C:\Program Files\PostgreSQL\17\bin\psql.exe",
+                r"C:\Program Files\PostgreSQL\16\bin\psql.exe",
+                "psql",
+            ]:
+                if cand and (cand == "psql" or Path(cand).exists()):
+                    return cand
+            return "psql"
+
+        def pg_lit(val, pg_type: str) -> str:
+            if val is None:
+                return "NULL"
+            s = str(val)
+            if pg_type in ("DATE", "TIMESTAMPTZ", "TIME"):
+                if s.strip() == "" or s.startswith("0000-00-00"):
+                    return "NULL"
+            if pg_type in ("SMALLINT", "INTEGER", "BIGINT", "DOUBLE PRECISION") or pg_type.startswith("NUMERIC"):
+                if s.strip() == "":
+                    return "NULL"
+                return s.strip()
+            if pg_type == "JSONB":
+                if s.strip() == "":
+                    return "NULL"
+            escaped = s.replace("'", "''")
+            return f"'{escaped}'"
+
+        u = urlparse(args.pg_dsn)
+        pg_env = os.environ.copy()
+        if u.password:
+            pg_env["PGPASSWORD"] = unquote(u.password)
+        psql_base = [
+            find_psql_exe(),
+            "-v", "ON_ERROR_STOP=1",
+            "-U", u.username or "postgres",
+            "-h", u.hostname or "127.0.0.1",
+            "-p", str(u.port or 5432),
+            "-d", u.path.lstrip("/") or "zeroharm_dev",
+        ]
+
+        sql_lines = [
+            "BEGIN;",
+            f"SELECT set_config('app.current_tenant_id', '{args.tenant_id}', false);",
+        ]
+
+        for item in report_tables:
+            t_schema = item["mysql_schema"]
+            t_name = item["mysql_table"]
+            pg_schema = item["pg_schema"]
+            cols = cols_by_table[(t_schema, t_name)]
+            col_names = [c[0] for c in cols]
+            col_pg_types = [map_mysql_type_to_pg(c[1], c[2]) for c in cols]
+            full_pg = f"{pg_ident(pg_schema)}.{pg_ident(t_name)}"
+            sql_lines.append(f"DELETE FROM {full_pg} WHERE \"_zh_tenant_id\" = '{args.tenant_id}';")
+
+            if item["mysql_exact_rows"] > 0:
+                json_args = ", ".join(
+                    f"CAST(`{c[0]}` AS CHAR)" if c[1].lower() not in ("tinyint", "smallint", "int", "integer", "mediumint", "bigint", "float", "double", "decimal", "numeric")
+                    else f"`{c[0]}`"
+                    for c in cols
+                )
+                raw_json_rows = run_mysql_query(
+                    mysql_bin, args.mysql_host, args.mysql_port, args.mysql_user, args.mysql_password,
+                    f"SELECT JSON_ARRAY({json_args}) FROM `{t_schema}`.`{t_name}`;"
+                )
+                pg_cols = '"_zh_tenant_id", ' + ", ".join(pg_ident(c) for c in col_names)
+                for r in raw_json_rows:
+                    arr = json.loads(r[0])
+                    vals = [f"'{args.tenant_id}'"] + [
+                        pg_lit(arr[i] if i < len(arr) else None, col_pg_types[i])
+                        for i in range(len(col_names))
+                    ]
+                    sql_lines.append(f"INSERT INTO {full_pg} ({pg_cols}) VALUES ({', '.join(vals)});")
+
+        sql_lines.append("COMMIT;")
+
+        with tempfile.NamedTemporaryFile("w", suffix=".sql", encoding="utf-8", delete=False) as tf:
+            tf.write("\n".join(sql_lines))
+            tmp_sql = tf.name
+
+        try:
+            proc = subprocess.run(psql_base + ["-f", tmp_sql], env=pg_env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if proc.returncode != 0:
+                print(f"ERROR executing PostgreSQL data migration:\n{proc.stderr}", file=sys.stderr)
+                return 1
+        finally:
+            try:
+                os.remove(tmp_sql)
+            except OSError:
+                pass
+
+        # 100% Exact Row-Count Verification Gate
+        verify_parts = [f"SELECT set_config('app.current_tenant_id', '{args.tenant_id}', false);"]
+        for idx, item in enumerate(report_tables):
+            full_pg = f"{pg_ident(item['pg_schema'])}.{pg_ident(item['pg_table'])}"
+            verify_parts.append(f"SELECT '{idx}' || ':' || COUNT(*) FROM {full_pg} WHERE \"_zh_tenant_id\" = '{args.tenant_id}';")
+
+        with tempfile.NamedTemporaryFile("w", suffix=".sql", encoding="utf-8", delete=False) as vf:
+            vf.write("\n".join(verify_parts))
+            tmp_v = vf.name
+
+        try:
+            vproc = subprocess.run(psql_base + ["-t", "-A", "-f", tmp_v], env=pg_env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if vproc.returncode != 0:
+                print(f"ERROR verifying PostgreSQL counts:\n{vproc.stderr}", file=sys.stderr)
+                return 1
+            counts_by_idx: Dict[int, int] = {}
+            for line in vproc.stdout.splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    if k.isdigit() and v.isdigit():
+                        counts_by_idx[int(k)] = int(v)
+        finally:
+            try:
+                os.remove(tmp_v)
+            except OSError:
+                pass
+
+        mismatches = 0
+        for idx, item in enumerate(report_tables):
+            pg_cnt = counts_by_idx.get(idx, -1)
+            item["pg_verified_rows"] = pg_cnt
+            item["status"] = "MATCH" if pg_cnt == item["mysql_exact_rows"] else "MISMATCH"
+            if pg_cnt != item["mysql_exact_rows"]:
+                mismatches += 1
         summary["mismatches"] = mismatches
 
     out_rep = Path(args.out_report)
