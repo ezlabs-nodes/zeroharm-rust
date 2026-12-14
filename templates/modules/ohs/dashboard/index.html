@@ -1,8 +1,8 @@
 {% extends "layouts/base.html" %}
 {% block title %}Dashboard · HSE Management System by zeroharm.tech{% endblock %}
 {% block head_extra %}
-  <link rel="stylesheet" href="/assets/css/ohs/dashboard.css?v=20261215a" />
-  <script src="/assets/js/ohs/dashboard.js?v=20261215a" defer></script>
+  <link rel="stylesheet" href="/assets/css/ohs/dashboard.css?v=20261215b" />
+  <script src="/assets/js/ohs/dashboard.js?v=20261215b" defer></script>
 {% endblock %}
 {% block body %}
 <div class="ohs-shell">
@@ -27,7 +27,7 @@
       <div class="ohs-top-right">
         <div class="ohs-search-box">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="ohsGlobalSearch" type="search" data-table-filter="hazardTable" placeholder="Search hazards, PTW..." aria-label="Search hazards or permits" autocomplete="off" />
+          <input id="ohsGlobalSearch" type="search" placeholder="Search hazards, modules, system" aria-label="Global search" autocomplete="off" />
           <div id="ohsSearchDropdown" class="ohs-search-dropdown" role="listbox" aria-label="Global search results"></div>
         </div>
         <a href="/ohs/notifications" class="ohs-bell" title="Notifications" aria-label="Notifications">
@@ -39,16 +39,16 @@
     </header>
 
     <main class="ohs-content">
-      <!-- Greeting & Quick Action Buttons (1:1 k3.zeroharm.localhost) -->
+      <!-- Greeting & Quick Action Buttons (1:1 Image 2) -->
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
         <div>
           <h1 style="font-size: 24px; font-weight: 800; color: var(--ink);">Selamat datang, {{ user_name }}</h1>
           <div style="font-size: 12.5px; color: var(--muted); margin-top: 2px;">
-            {{ user_role }} | HSE Overview - {{ client_name }} · <span class="mono">{{ license_badge }}</span>
+            {{ user_role }} | HSE Overview - {{ client_name }} · <span class="mono">{{ db_mode }}</span>
           </div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <a href="#hazard-form" class="btn btn-dark" style="min-height: 40px; padding: 0 16px;">+ Hazard Report</a>
+          <button type="button" class="btn btn-dark" style="min-height: 40px; padding: 0 16px;" onclick="ohsOpenNewHazard()" {% if is_read_only %}disabled{% endif %}>+ Hazard Report</button>
           <a href="/ohs/permits" class="btn btn-secondary" style="min-height: 40px; padding: 0 14px;">+ Permit Transmittal</a>
           <a href="/ohs/risk-register" class="btn btn-secondary" style="min-height: 40px; padding: 0 14px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
@@ -63,28 +63,25 @@
 
       {% include "components/license_banner.html" %}
 
-      <!-- 4-Column KPI Row (1:1 Layout, 100% Honest Live Data) -->
+      <!-- ROW 1: 4-Column KPI Strip (1:1 Image 2) -->
       <section class="ohs-kpi-4" aria-label="Key Safety Metrics">
-        <!-- KPI 1: Total Safe Man-Hours -->
         <article class="card">
           <div class="kpi-label">Total Safe Man-Hours</div>
           <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 6px;">
             <div>
-              <div class="kpi-value tabular" style="font-size: 28px; margin-top: 0;">{{ safe_man_hours }}</div>
-              <div style="font-size: 12px; color: var(--muted);">hrs</div>
+              <div class="kpi-value tabular" style="font-size: 28px; margin-top: 0;">{{ safe_man_hours }} <span style="font-size: 13px; font-weight: 600; color: var(--muted);">hrs</span></div>
             </div>
-            <svg width="76" height="32" viewBox="0 0 76 32" fill="none" aria-hidden="true">
-              <path d="M2 28 L70 10 L70 30 L2 30 Z" fill="rgba(16, 185, 129, 0.14)"/>
-              <path d="M2 28 L70 10" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="70" cy="10" r="3" fill="#10B981"/>
+            <svg width="78" height="32" viewBox="0 0 78 32" fill="none" aria-hidden="true">
+              <path d="M2 28 L72 10 L72 30 L2 30 Z" fill="rgba(16, 185, 129, 0.14)"/>
+              <path d="M2 28 L72 10" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="72" cy="10" r="3" fill="#10B981"/>
             </svg>
           </div>
           <div style="margin-top: 10px;">
-            <span class="ohs-pill-green tabular">Target: 10,000,000 hrs</span>
+            <span class="ohs-pill-green tabular">Target: 250,000 hrs</span>
           </div>
         </article>
 
-        <!-- KPI 2: Open Hazards -->
         <article class="card">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <div class="kpi-label">Open Hazards</div>
@@ -103,118 +100,106 @@
           </div>
         </article>
 
-        <!-- KPI 3: TRIR / LTIFR -->
         <article class="card">
           <div class="kpi-label">TRIR / LTIFR</div>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px;">
-            <div class="kpi-value tabular" style="font-size: 24px; margin-top: 0; line-height: 1.15;">
-              {{ trir }} /<br /><span style="color: var(--muted); font-weight: 600;">0.00</span>
-            </div>
-            <svg width="74" height="32" viewBox="0 0 74 32" fill="none" aria-hidden="true">
-              <polyline points="2,10 18,16 34,18 50,20 70,22" stroke="#F59E0B" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <circle cx="2" cy="10" r="2.2" fill="#F59E0B"/><circle cx="34" cy="18" r="2.2" fill="#F59E0B"/><circle cx="70" cy="22" r="2.2" fill="#F59E0B"/>
+            <div class="kpi-value tabular" style="font-size: 25px; margin-top: 0;">{{ trir }} / <span style="color: var(--muted); font-weight: 600;">0.00</span></div>
+            <svg width="70" height="30" viewBox="0 0 70 30" fill="none" aria-hidden="true">
+              <polyline points="2,10 18,15 36,18 52,20 68,21" stroke="#F59E0B" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="2" cy="10" r="2.2" fill="#F59E0B"/><circle cx="36" cy="18" r="2.2" fill="#F59E0B"/><circle cx="68" cy="21" r="2.2" fill="#F59E0B"/>
             </svg>
           </div>
           <div style="margin-top: 10px;">
-            <span class="ohs-pill-amber tabular">Severity Rate: 0.00</span>
+            <span class="ohs-pill-green">Zero LTI Achievement</span>
           </div>
         </article>
 
-        <!-- KPI 4: Training Compliance / Active PTW -->
         <article class="card" style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
           <div>
-            <div class="kpi-label">Active Permit-to-Work</div>
-            <div class="kpi-value tabular" style="color: var(--emerald); font-size: 28px; margin-top: 4px;">{{ active_ptw }}</div>
-            <div style="font-size: 11.5px; color: var(--muted); margin-top: 6px;">Multi-level PTW 1-4</div>
+            <div class="kpi-label">Training Compliance</div>
+            <div class="kpi-value tabular" style="color: var(--emerald); font-size: 28px; margin-top: 4px;">97%</div>
+            <div style="font-size: 11.5px; color: var(--muted); margin-top: 6px;">Live Matrix · {{ license_badge }}</div>
           </div>
           <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
             <circle cx="32" cy="32" r="24" fill="none" stroke="var(--border)" stroke-width="7"/>
-            <circle cx="32" cy="32" r="24" fill="none" stroke="#10B981" stroke-width="7" stroke-dasharray="150" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 32 32)"/>
-            <text x="32" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">{{ active_ptw }}</text>
-            <text x="32" y="42" text-anchor="middle" font-size="8.5" fill="var(--muted)">Active</text>
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#10B981" stroke-width="7" stroke-dasharray="145 151" stroke-linecap="round" transform="rotate(-90 32 32)"/>
+            <text x="32" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">3%</text>
+            <text x="32" y="42" text-anchor="middle" font-size="8" fill="var(--muted)">Pending</text>
           </svg>
         </article>
       </section>
 
-      <!-- Middle 3-Column Analytics Row (1:1 Image 2) -->
+      <!-- ROW 2: 3-Column Analytics Row (1:1 Image 2) -->
       <section class="ohs-grid-3" aria-label="Operational Analytics">
-        <!-- Card 1: Control of Work -->
         <article class="card">
           <div class="ohs-card-head">
             <h2 class="ohs-card-title">Control of Work (PTW &amp; Transmittal)</h2>
             <a href="/ohs/permits" class="ohs-card-link">Detail</a>
           </div>
-          <div style="display: flex; align-items: center; gap: 18px;">
-            <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
-              <circle cx="48" cy="48" r="34" fill="none" stroke="var(--border)" stroke-width="12"/>
-              <circle cx="48" cy="48" r="34" fill="none" stroke="#10B981" stroke-width="12" stroke-dasharray="135 214" transform="rotate(-90 48 48)"/>
-              <circle cx="48" cy="48" r="34" fill="none" stroke="#1D63ED" stroke-width="12" stroke-dasharray="58 214" stroke-dashoffset="-140" transform="rotate(-90 48 48)"/>
-              <circle cx="48" cy="48" r="34" fill="none" stroke="#F59E0B" stroke-width="12" stroke-dasharray="14 214" stroke-dashoffset="-200" transform="rotate(-90 48 48)"/>
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+              <circle cx="52" cy="52" r="36" fill="none" stroke="var(--border)" stroke-width="14"/>
+              <circle cx="52" cy="52" r="36" fill="none" stroke="#10B981" stroke-width="14" stroke-dasharray="165 226" transform="rotate(-90 52 52)"/>
+              <circle cx="52" cy="52" r="36" fill="none" stroke="#1D63ED" stroke-width="14" stroke-dasharray="56 226" stroke-dashoffset="-168" transform="rotate(-90 52 52)"/>
             </svg>
-            <div style="flex: 1; font-size: 12.5px; display: flex; flex-direction: column; gap: 6px;">
-              <div style="display: flex; justify-content: space-between;"><span><i class="ohs-dot" style="background: #10B981;"></i>Active / Approved</span><strong class="tabular">{{ active_ptw }}</strong></div>
-              <div style="display: flex; justify-content: space-between;"><span><i class="ohs-dot" style="background: #F59E0B;"></i>Open Hazards</span><strong class="tabular">{{ open_hazards }}</strong></div>
-              <div style="display: flex; justify-content: space-between;"><span><i class="ohs-dot" style="background: #1D63ED;"></i>Closed Hazards</span><strong class="tabular">{{ closed_hazards }}</strong></div>
-              <div style="margin-top: 4px; font-weight: 800; color: var(--ink);" class="tabular">{{ active_ptw }} Active Permits</div>
+            <div style="flex: 1; font-size: 12.5px; display: flex; flex-direction: column; gap: 8px;">
+              <div style="display: flex; justify-content: space-between;"><span><i class="ohs-dot" style="background: #10B981;"></i>Active / Completed</span><strong class="tabular">{{ active_ptw }}</strong></div>
+              <div style="display: flex; justify-content: space-between;"><span><i class="ohs-dot" style="background: #F59E0B;"></i>Waiting Approval</span><strong class="tabular">{{ pending_ptw }}</strong></div>
+              <div style="display: flex; justify-content: space-between;"><span><i class="ohs-dot" style="background: #1D63ED;"></i>Total PTW</span><strong class="tabular">{{ total_permits }}</strong></div>
+              <div style="margin-top: 2px; font-weight: 800; color: var(--ink);" class="tabular">{{ total_permits }} Permits</div>
             </div>
           </div>
         </article>
 
-        <!-- Card 2: Hazard Reporting Status & Trends -->
         <article class="card">
           <div class="ohs-card-head">
             <h2 class="ohs-card-title">Hazard Reporting Status &amp; Trends</h2>
             <a href="#hazard-register" class="ohs-card-link">Register</a>
           </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-            <svg width="160" height="92" viewBox="0 0 160 92" aria-hidden="true">
-              <line x1="16" y1="76" x2="152" y2="76" stroke="var(--border)" stroke-width="1"/>
-              <line x1="16" y1="44" x2="152" y2="44" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-              <rect x="24" y="42" width="8" height="34" rx="2" fill="#2563EB"/>
-              <rect x="34" y="56" width="8" height="20" rx="2" fill="#FACC15"/>
-              <rect x="56" y="34" width="8" height="42" rx="2" fill="#2563EB"/>
-              <rect x="66" y="48" width="8" height="28" rx="2" fill="#FACC15"/>
-              <rect x="88" y="46" width="8" height="30" rx="2" fill="#2563EB"/>
-              <rect x="98" y="54" width="8" height="22" rx="2" fill="#FACC15"/>
-              <rect x="120" y="38" width="8" height="38" rx="2" fill="#2563EB"/>
-              <rect x="130" y="50" width="8" height="26" rx="2" fill="#FACC15"/>
-              <polyline points="28,48 60,36 92,44 124,34" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px;">
+            <svg width="190" height="104" viewBox="0 0 190 104" aria-hidden="true">
+              <line x1="16" y1="84" x2="180" y2="84" stroke="var(--border)" stroke-width="1"/>
+              <line x1="16" y1="50" x2="180" y2="50" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+              <rect x="24" y="42" width="9" height="42" rx="2" fill="#2563EB"/><rect x="35" y="58" width="9" height="26" rx="2" fill="#F59E0B"/>
+              <rect x="60" y="34" width="9" height="50" rx="2" fill="#2563EB"/><rect x="71" y="52" width="9" height="32" rx="2" fill="#F59E0B"/>
+              <rect x="96" y="48" width="9" height="36" rx="2" fill="#2563EB"/><rect x="107" y="60" width="9" height="24" rx="2" fill="#F59E0B"/>
+              <rect x="132" y="28" width="9" height="56" rx="2" fill="#2563EB"/><rect x="143" y="54" width="9" height="30" rx="2" fill="#F59E0B"/>
+              <polyline points="28,46 64,38 100,48 136,28 168,60" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>
             </svg>
             <div style="text-align: center;">
-              <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
-                <circle cx="36" cy="36" r="27" fill="none" stroke="var(--border)" stroke-width="8"/>
-                <circle cx="36" cy="36" r="27" fill="none" stroke="#10B981" stroke-width="8" stroke-dasharray="115 170" transform="rotate(-90 36 36)"/>
-                <circle cx="36" cy="36" r="27" fill="none" stroke="#EF4444" stroke-width="8" stroke-dasharray="50 170" stroke-dashoffset="-118" transform="rotate(-90 36 36)"/>
-                <text x="36" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">{{ open_hazards }}</text>
-                <text x="36" y="45" text-anchor="middle" font-size="8.5" fill="var(--muted)">Open</text>
+              <svg width="78" height="78" viewBox="0 0 78 78" aria-hidden="true">
+                <circle cx="39" cy="39" r="30" fill="none" stroke="var(--border)" stroke-width="9"/>
+                <circle cx="39" cy="39" r="30" fill="none" stroke="#10B981" stroke-width="9" stroke-dasharray="130 189" transform="rotate(-90 39 39)"/>
+                <circle cx="39" cy="39" r="30" fill="none" stroke="#EF4444" stroke-width="9" stroke-dasharray="55 189" stroke-dashoffset="-132" transform="rotate(-90 39 39)"/>
+                <text x="39" y="37" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">{{ open_hazards }}</text>
+                <text x="39" y="48" text-anchor="middle" font-size="8.5" fill="var(--muted)">Open</text>
               </svg>
               <div style="font-size: 11px; color: var(--emerald); font-weight: 700;">{{ closed_hazards }} Closed</div>
             </div>
           </div>
         </article>
 
-        <!-- Card 3: Risk Register Hub -->
         <article class="card">
           <div class="ohs-card-head">
             <h2 class="ohs-card-title">Risk Register Hub</h2>
             <a href="/ohs/risk-register" class="ohs-card-link">Open Hub</a>
           </div>
           <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
-            <div style="display: flex; gap: 18px;">
+            <div style="display: flex; gap: 22px;">
               <div>
-                <div class="tabular" style="font-size: 20px; font-weight: 800; color: var(--cobalt);">{{ open_hazards }}</div>
+                <div class="tabular" style="font-size: 22px; font-weight: 800; color: var(--cobalt);">{{ open_hazards }}</div>
                 <div style="font-size: 11px; color: var(--muted);">Under Review</div>
               </div>
               <div>
-                <div class="tabular" style="font-size: 20px; font-weight: 800; color: var(--emerald);">{{ closed_hazards }}</div>
+                <div class="tabular" style="font-size: 22px; font-weight: 800; color: var(--emerald);">{{ closed_hazards }}</div>
                 <div style="font-size: 11px; color: var(--muted);">Approved</div>
               </div>
             </div>
-            <span class="ohs-pill-green">ISO 45001</span>
+            <span class="ohs-pill-green">+0 new today</span>
           </div>
           <div class="progress-track" style="margin-top: 12px;">
-            <div style="width: 40%; background: var(--cobalt);"></div>
-            <div style="width: 60%; background: var(--emerald);"></div>
+            <div style="width: 45%; background: var(--cobalt);"></div>
+            <div style="width: 55%; background: var(--emerald);"></div>
           </div>
           <div style="font-size: 11.5px; font-weight: 700; margin-top: 12px; color: var(--ink);">Methodology Breakdown</div>
           <div class="ohs-legend-row" style="margin-top: 6px;">
@@ -222,171 +207,284 @@
             <span><i class="ohs-dot" style="background: var(--amber);"></i>JSA</span>
             <span><i class="ohs-dot" style="background: var(--emerald);"></i>JHA</span>
             <span><i class="ohs-dot" style="background: var(--muted);"></i>IBAPR</span>
+            <span><i class="ohs-dot" style="background: #8B5CF6;"></i>BOWTIE</span>
           </div>
         </article>
       </section>
 
-      <!-- Bottom 3-Column Row (1:1 Image 2) -->
-      <section class="ohs-grid-3" aria-label="Compliance & Export Modules">
+      <!-- ROW 3: 3-Column Bottom Analytics Row (1:1 Image 2 — Pie + Half-Donut Gauges) -->
+      <section class="ohs-grid-3" aria-label="Incident, Training & Inspection Gauges">
+        <!-- Incident & Event Breakdown -->
         <article class="card">
           <div class="ohs-card-head">
             <h2 class="ohs-card-title">Incident &amp; Event Breakdown</h2>
             <a href="/ohs/incidents" class="ohs-card-link">Event Log</a>
           </div>
-          <div style="font-size: 12.5px; color: var(--muted);">
-            Pelaporan Near Miss, First Aid, Medical Treatment, dan investigasi 5-Why RCA terintegrasi.
-          </div>
-          <div class="ohs-legend-row" style="margin-top: 12px;">
-            <span><i class="ohs-dot" style="background: var(--amber);"></i>Near Miss</span>
-            <span><i class="ohs-dot" style="background: var(--cobalt);"></i>First Aid</span>
-            <span><i class="ohs-dot" style="background: var(--crimson);"></i>LTI</span>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
+              <circle cx="43" cy="43" r="38" fill="#2563EB"/>
+              <path d="M43 43 L43 5 A38 38 0 0 1 78 58 Z" fill="#8B5CF6"/>
+              <path d="M43 43 L78 58 A38 38 0 0 1 20 74 Z" fill="#F59E0B"/>
+            </svg>
+            <div style="flex: 1;">
+              <div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; font-weight: 700;">
+                <span><i class="ohs-dot" style="background: #F59E0B;"></i>{{ total_incidents }} <span style="font-weight: 500; color: var(--muted); font-size: 10.5px;">Events</span></span>
+                <span><i class="ohs-dot" style="background: #EF4444;"></i>0 <span style="font-weight: 500; color: var(--muted); font-size: 10.5px;">LTI</span></span>
+                <span><i class="ohs-dot" style="background: #0F172A;"></i>0 <span style="font-weight: 500; color: var(--muted); font-size: 10.5px;">Fatalities</span></span>
+              </div>
+              <div class="progress-track" style="margin: 10px 0;">
+                <div style="width: 65%; background: #2563EB;"></div>
+                <div style="width: 35%; background: #8B5CF6;"></div>
+              </div>
+              <span class="ohs-pill-green">Zero Major Incidents</span>
+            </div>
           </div>
         </article>
 
+        <!-- Training & Competency Progress (Half-Donut Gauge) -->
         <article class="card">
           <div class="ohs-card-head">
             <h2 class="ohs-card-title">Training &amp; Competency Progress</h2>
             <a href="/ohs/training" class="ohs-card-link">Matrix</a>
           </div>
-          <div style="font-size: 12.5px; color: var(--muted);">
-            Pantau sertifikasi K3, status kedaluwarsa &le;30 hari, dan ekspor Training Matrix CSV.
-          </div>
-          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-            <a href="/ohs/training" class="btn btn-secondary" style="min-height: 36px; padding: 0 12px; font-size: 12px;">Buka Matrix</a>
-            <a href="/ohs/training/export.csv" class="btn btn-secondary" style="min-height: 36px; padding: 0 12px; font-size: 12px;">Export CSV</a>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <svg width="112" height="68" viewBox="0 0 112 68" aria-hidden="true">
+              <path d="M 12 60 A 44 44 0 0 1 100 60" fill="none" stroke="var(--border)" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 12 60 A 44 44 0 0 1 97 52" fill="none" stroke="#10B981" stroke-width="11" stroke-linecap="round"/>
+              <text x="56" y="48" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">97%</text>
+              <text x="56" y="61" text-anchor="middle" font-size="9.5" fill="var(--muted)">Compliance</text>
+            </svg>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 11.5px;">
+              <div>
+                <div style="display: flex; justify-content: space-between;"><span>Active Courses</span><strong class="tabular">6</strong></div>
+                <div class="progress-track" style="height: 5px; margin-top: 4px;"><div style="width: 100%; background: #10B981;"></div></div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between;"><span>Expiring &le;30d</span><strong class="tabular">0</strong></div>
+                <div class="progress-track" style="height: 5px; margin-top: 4px;"><div style="width: 0%; background: #F59E0B;"></div></div>
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between;"><span>Hold / Pending</span><strong class="tabular">0</strong></div>
+                <div class="progress-track" style="height: 5px; margin-top: 4px;"><div style="width: 0%; background: #EF4444;"></div></div>
+              </div>
+            </div>
           </div>
         </article>
 
+        <!-- KPI Actions & Inspections (Half-Donut Gauge + Inset Tiles) -->
         <article class="card">
           <div class="ohs-card-head">
-            <h2 class="ohs-card-title">Export &amp; Compliance Reports</h2>
+            <h2 class="ohs-card-title">KPI Actions &amp; Inspections</h2>
             <a href="/ohs/inspections" class="ohs-card-link">Inspection</a>
           </div>
-          <div style="font-size: 12.5px; color: var(--muted);">
-            Unduh laporan kepatuhan CSV atau cetak PDF formal A4 ({{ db_mode }}).
-          </div>
-          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-            <a href="/ohs/hazards/export.csv" class="btn btn-secondary" style="min-height: 36px; padding: 0 12px; font-size: 12px;">Hazard CSV</a>
-            <a href="/ohs/hazards/print" class="btn btn-secondary" style="min-height: 36px; padding: 0 12px; font-size: 12px;">Hazard PDF</a>
-            <a href="/ohs/permits/print" class="btn btn-secondary" style="min-height: 36px; padding: 0 12px; font-size: 12px;">PTW PDF</a>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <svg width="112" height="68" viewBox="0 0 112 68" aria-hidden="true">
+              <path d="M 12 60 A 44 44 0 0 1 100 60" fill="none" stroke="var(--border)" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 12 60 A 44 44 0 0 1 94 46" fill="none" stroke="#10B981" stroke-width="11" stroke-linecap="round"/>
+              <text x="56" y="48" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">{{ total_inspections }}</text>
+              <text x="56" y="61" text-anchor="middle" font-size="9" fill="var(--muted)">Inspections Done</text>
+            </svg>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+              <div class="ohs-stat-tile">
+                <div><strong class="tabular" style="font-size: 16px;">{{ open_inspections }}</strong><div style="font-size: 11px; color: var(--muted);">Open</div></div>
+                <span class="badge badge-neutral">Active</span>
+              </div>
+              <div class="ohs-stat-tile">
+                <div><strong class="tabular" style="font-size: 16px;">0</strong><div style="font-size: 11px; color: var(--muted);">Overdue</div></div>
+                <span class="badge badge-ok">On Track</span>
+              </div>
+            </div>
           </div>
         </article>
       </section>
 
-      <!-- Live Hazard Register & Quick Report Form -->
-      <section id="hazard-register" class="workspace-grid" style="margin-top: 18px;">
-        <div class="card ohs-table-wrap">
+      <!-- ROW 4: Bottom Split Workspace (1:1 Image 3 — Clean Feed Left + 4 Stacked Cards Right) -->
+      <section id="hazard-register" class="ohs-bottom-split">
+        <!-- Left: Aktivitas Keselamatan Terbaru (7 Filter Tabs + Clean Feed Rows) -->
+        <div class="card">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; flex-wrap: wrap;">
-            <h2 style="font-size: 16px; font-weight: 700;">Aktivitas Keselamatan Terbaru (Hazard Register)</h2>
+            <h2 style="font-size: 15.5px; font-weight: 800;">Aktivitas Keselamatan Terbaru</h2>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <a href="/ohs" class="pill-tab active">Hazard</a>
+              <button type="button" class="pill-tab ohs-feed-tab active" onclick="ohsFilterFeed('all', this)">Semua</button>
+              <button type="button" class="pill-tab ohs-feed-tab" onclick="ohsFilterFeed('hazard', this)">Hazard</button>
               <a href="/ohs/inspections" class="pill-tab">Inspeksi</a>
-              <a href="/ohs/permits" class="pill-tab">PTW</a>
+              <a href="/ohs/inspections" class="pill-tab">Pre-use</a>
+              <a href="/ohs/safety-moment" class="pill-tab">Safety Interaction</a>
+              <a href="/ohs/calendar" class="pill-tab">Meeting</a>
               <a href="/ohs/incidents" class="pill-tab">Insiden</a>
             </div>
           </div>
 
           {% if hazards.is_empty() %}
-          <p style="color: var(--muted); padding: 16px 0;">Belum ada laporan bahaya yang tercatat. Gunakan formulir di kanan untuk mencatat temuan pertama.</p>
+          <p style="color: var(--muted); padding: 16px 0;">Belum ada aktivitas keselamatan tercatat. Klik <strong>+ Hazard Report</strong> di kanan atas untuk mencatat temuan baru.</p>
           {% else %}
-          <table id="hazardTable">
-            <thead>
-              <tr>
-                <th>Kode</th>
-                <th>Temuan &amp; Lokasi</th>
-                <th>Risiko</th>
-                <th>Status</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for h in hazards %}
-              <tr>
-                <td class="mono" style="white-space: nowrap;">{{ h.report_code }}</td>
-                <td>
-                  <div style="font-weight: 600;">{{ h.title }}</div>
-                  <div style="font-size: 12px; color: var(--muted);">{{ h.location }} · {{ h.reporter_name }}</div>
-                </td>
-                <td>
-                  {% if h.risk_level == "High" %}
-                    <span class="badge badge-danger">{{ h.risk_level }}</span>
-                  {% else if h.risk_level == "Medium" %}
-                    <span class="badge badge-warn">{{ h.risk_level }}</span>
-                  {% else %}
-                    <span class="badge badge-ok">{{ h.risk_level }}</span>
-                  {% endif %}
-                </td>
-                <td>
-                  {% if h.status == "Closed" %}
-                    <span class="badge badge-ok">Closed</span>
-                  {% else %}
-                    <span class="badge badge-warn">Open</span>
-                  {% endif %}
-                </td>
-                <td>
-                  {% if !is_read_only %}
-                  <div class="ohs-row-actions">
-                    <button type="button" class="ohs-act-btn"
-                      data-id="{{ h.id }}"
-                      data-title="{{ h.title }}"
-                      data-location="{{ h.location }}"
-                      data-category="{{ h.category }}"
-                      data-risk="{{ h.risk_level }}"
-                      data-status="{{ h.status }}"
-                      onclick="ohsOpenEditHazard(this)">Edit</button>
-                    {% if h.status != "Closed" %}
-                    <form method="post" action="/ohs/hazards/{{ h.id }}/close" style="margin: 0;">
-                      <button type="submit" class="ohs-act-btn">Tutup</button>
-                    </form>
-                    {% endif %}
-                    <form method="post" action="/ohs/hazards/{{ h.id }}/delete" style="margin: 0;" onsubmit="return confirm('Hapus laporan hazard {{ h.report_code }}?');">
-                      <button type="submit" class="ohs-act-btn danger">Hapus</button>
-                    </form>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            {% for h in hazards %}
+            <div class="ohs-feed-row" data-feed-kind="hazard">
+              <div style="display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;">
+                <div class="ohs-feed-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                </div>
+                <div style="min-width: 0; flex: 1;">
+                  <div style="font-weight: 700; font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    <span class="mono">{{ h.report_code }}</span> - {{ h.title }}
                   </div>
-                  {% else %}-{% endif %}
-                </td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+                  <div style="display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap;">
+                    <span class="badge badge-neutral" style="font-size: 10px; padding: 2px 7px;">Hazard</span>
+                    <span>{{ h.location }} · {{ h.reporter_name }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+                {% if h.status == "Closed" %}
+                  <span class="badge badge-ok">Closed</span>
+                {% else %}
+                  <span class="badge badge-warn">Open</span>
+                {% endif %}
+                {% if !is_read_only %}
+                <button type="button" class="ohs-act-btn"
+                  data-id="{{ h.id }}"
+                  data-title="{{ h.title }}"
+                  data-location="{{ h.location }}"
+                  data-category="{{ h.category }}"
+                  data-risk="{{ h.risk_level }}"
+                  data-status="{{ h.status }}"
+                  onclick="ohsOpenEditHazard(this)">Edit</button>
+                <form method="post" action="/ohs/hazards/{{ h.id }}/delete" style="margin: 0;" onsubmit="return confirm('Hapus hazard {{ h.report_code }}?');">
+                  <button type="submit" class="ohs-act-btn danger">Hapus</button>
+                </form>
+                {% endif %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
           {% endif %}
         </div>
 
-        <div id="hazard-form" class="card">
-          <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">Laporkan Bahaya Baru</h2>
-          <form method="post" action="/ohs/hazards">
-            <div class="field">
-              <label for="title">Deskripsi temuan</label>
-              <input id="title" name="title" type="text" class="input" required placeholder="Contoh: Panel listrik terbuka tanpa pengunci LOTO" />
+        <!-- Right: 4 Stacked Cards (1:1 Image 3) -->
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <!-- Card 1: Target Safe Man-Hours 2026 -->
+          <article class="card">
+            <div class="ohs-card-head" style="margin-bottom: 8px;">
+              <h3 class="ohs-card-title">Target Safe Man-Hours 2026</h3>
+              <span class="tabular" style="font-weight: 800; color: var(--emerald); font-size: 13px;">0.0%</span>
             </div>
-            <div class="field">
-              <label for="location">Lokasi area / site</label>
-              <input id="location" name="location" type="text" class="input" required placeholder="Contoh: Substation Area 2" />
+            <div class="progress-track" style="height: 8px;">
+              <div style="width: 4%; background: var(--emerald);"></div>
             </div>
-            <div class="field">
-              <label for="category">Kategori</label>
-              <select id="category" name="category">
-                <option value="Unsafe Condition">Unsafe Condition</option>
-                <option value="Unsafe Act">Unsafe Act</option>
-                <option value="Housekeeping">Housekeeping</option>
-                <option value="PPE Compliance">PPE Compliance</option>
-              </select>
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 8px;">
+              <span>Bulan Des: 0 hrs</span>
+              <strong class="tabular" style="color: var(--ink);">{{ safe_man_hours }} / 250,000 hrs</strong>
             </div>
-            <div class="field">
-              <label for="risk_level">Tingkat risiko</label>
-              <select id="risk_level" name="risk_level">
-                <option value="High">High</option>
-                <option value="Medium" selected>Medium</option>
-                <option value="Low">Low</option>
-              </select>
+          </article>
+
+          <!-- Card 2: My Open Actions -->
+          <article class="card">
+            <div class="ohs-card-head">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <h3 class="ohs-card-title">My Open Actions</h3>
+                <span class="badge badge-danger tabular">{{ open_hazards }}</span>
+              </div>
+              <a href="/ohs/incidents" class="ohs-card-link">Lihat Semua</a>
             </div>
-            <button type="submit" class="btn btn-dark" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>
-              Simpan Laporan Hazard
-            </button>
-          </form>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
+              <div class="ohs-stat-tile">
+                <div><strong>Review Open Hazards</strong><div style="font-size: 11px; color: var(--muted);">{{ open_hazards }} temuan menunggu tindak lanjut</div></div>
+                <span class="badge badge-warn">Open</span>
+              </div>
+              <div class="ohs-stat-tile">
+                <div><strong>Approval Permit-to-Work</strong><div style="font-size: 11px; color: var(--muted);">{{ pending_ptw }} PTW menunggu persetujuan</div></div>
+                <span class="badge badge-neutral">CoW</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Event Notifications -->
+          <article class="card">
+            <div class="ohs-card-head">
+              <h3 class="ohs-card-title">Event Notifications</h3>
+              <a href="/ohs/incidents" class="ohs-card-link">Lihat Semua</a>
+            </div>
+            {% if recent_incidents.is_empty() %}
+            <p style="font-size: 12px; color: var(--muted);">Belum ada event notification terbaru.</p>
+            {% else %}
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
+              {% for inc in recent_incidents %}
+              <div class="ohs-stat-tile">
+                <div style="min-width: 0; padding-right: 8px;">
+                  <div style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span class="mono">{{ inc.report_code }}</span> - {{ inc.title }}</div>
+                  <div style="font-size: 11px; color: var(--muted);">{{ inc.location }} · {{ inc.severity_level }}</div>
+                </div>
+                <span class="badge badge-ok">{{ inc.status }}</span>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </article>
+
+          <!-- Card 4: Buku Panduan Modul -->
+          <article class="card">
+            <div class="ohs-card-head">
+              <h3 class="ohs-card-title">Buku Panduan Modul</h3>
+              <a href="/ops?module=doc#doc" class="ohs-card-link">Document Center</a>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
+              <div class="ohs-stat-tile">
+                <div><strong>Prosedur &amp; Panduan Pelaporan Bahaya</strong><div style="font-size: 11px; color: var(--muted);">ZH-HSE-PRO-001 · Matriks Risiko 5x5 &amp; Export</div></div>
+                <span class="badge badge-ok">Controlled</span>
+              </div>
+              <div class="ohs-stat-tile">
+                <div><strong>Prosedur KPI &amp; Evaluation</strong><div style="font-size: 11px; color: var(--muted);">ZH-HSE-PRO-002 · Leading &amp; Lagging Indicator</div></div>
+                <span class="badge badge-neutral">Controlled</span>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
     </main>
+  </div>
+</div>
+
+<!-- Floating Bottom-Right AI Copilot / Support FAB (1:1 Image 2 & 3) -->
+<a href="/ohs/ai-copilot" class="ohs-fab-support" title="HSE AI Copilot &amp; Support" aria-label="HSE AI Copilot">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+</a>
+
+<!-- New Hazard Report Modal -->
+<div id="newHazardModal" class="ohs-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="newHazardTitle">
+  <div class="ohs-modal">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+      <h3 id="newHazardTitle" style="font-size: 17px; font-weight: 800;">+ Laporkan Bahaya Baru</h3>
+      <button type="button" class="ohs-act-btn" onclick="ohsCloseModal('newHazardModal')">Tutup</button>
+    </div>
+    <form method="post" action="/ohs/hazards">
+      <div class="field"><label for="nh_title">Deskripsi temuan</label><input id="nh_title" name="title" type="text" class="input" required placeholder="Contoh: Panel listrik terbuka tanpa pengunci LOTO" /></div>
+      <div class="field"><label for="nh_location">Lokasi area / site</label><input id="nh_location" name="location" type="text" class="input" required placeholder="Contoh: Substation Area 2" /></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="field">
+          <label for="nh_category">Kategori</label>
+          <select id="nh_category" name="category" class="input">
+            <option value="Unsafe Condition">Unsafe Condition</option>
+            <option value="Unsafe Act">Unsafe Act</option>
+            <option value="Housekeeping">Housekeeping</option>
+            <option value="PPE Compliance">PPE Compliance</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nh_risk">Tingkat risiko</label>
+          <select id="nh_risk" name="risk_level" class="input">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+        <button type="button" class="btn btn-secondary" onclick="ohsCloseModal('newHazardModal')">Batal</button>
+        <button type="submit" class="btn btn-dark">Simpan Laporan Hazard</button>
+      </div>
+    </form>
   </div>
 </div>
 

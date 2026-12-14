@@ -126,7 +126,13 @@ struct OhsDashboardTemplate {
     open_hazards: usize,
     closed_hazards: usize,
     active_ptw: usize,
+    pending_ptw: usize,
+    total_permits: usize,
+    total_inspections: usize,
+    open_inspections: usize,
+    total_incidents: usize,
     hazards: Vec<HazardRecord>,
+    recent_incidents: Vec<IncidentRecord>,
 }
 
 #[derive(Template)]
@@ -796,6 +802,16 @@ async fn ohs_dashboard_get(State(state): State<AppState>, headers: HeaderMap) ->
         "Prototype In-Memory (Set DATABASE_URL for PostgreSQL)".into()
     };
 
+    let total_permits = permits.len();
+    let total_inspections = inspections.len();
+    let open_inspections = inspections
+        .iter()
+        .filter(|i| i.overall_status != "Pass")
+        .count();
+    let total_incidents = incidents.len();
+    let recent_incidents: Vec<IncidentRecord> = incidents.into_iter().take(3).collect();
+    let recent_hazards: Vec<HazardRecord> = hazards.into_iter().take(12).collect();
+
     render_html(OhsDashboardTemplate {
         app_name: state.config.app_name.clone(),
         user_name: session.full_name,
@@ -813,7 +829,13 @@ async fn ohs_dashboard_get(State(state): State<AppState>, headers: HeaderMap) ->
         open_hazards: kpi.open_hazards,
         closed_hazards: kpi.closed_hazards,
         active_ptw: kpi.active_ptw,
-        hazards,
+        pending_ptw: kpi.pending_ptw,
+        total_permits,
+        total_inspections,
+        open_inspections,
+        total_incidents,
+        hazards: recent_hazards,
+        recent_incidents,
     })
 }
 
