@@ -1,0 +1,32 @@
+{% extends "layouts/base.html" %}
+{% block title %}Verifikasi Sertifikat CSMS · {{ app_name }}{% endblock %}
+{% block body %}
+<main class="container" style="max-width: 640px; padding-top: 48px;">
+  <div class="card">
+    <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 6px;">
+      PUBLIC CSMS CERTIFICATE VERIFICATION
+    </p>
+    <h1 style="font-size: 24px; font-weight: 800; margin-bottom: 16px;">Verifikasi Sertifikat Kontraktor</h1>
+
+    {% if found %}
+    <div style="margin-bottom: 16px;">
+      <span class="badge badge-ok">VALID CERTIFICATE</span>
+    </div>
+    <table>
+      <tbody>
+        <tr><th>Nomor Sertifikat</th><td class="mono">{{ certificate_no }}</td></tr>
+        <tr><th>Perusahaan</th><td><strong>{{ company_name }}</strong></td></tr>
+        <tr><th>Lingkup Pekerjaan</th><td>{{ work_scope }}</td></tr>
+        <tr><th>Grade PQ</th><td class="mono">{{ pq_grade }}</td></tr>
+        <tr><th>Berlaku Hingga</th><td class="mono tabular">{{ expires_date }}</td></tr>
+        <tr><th>Status</th><td>{{ status }}</td></tr>
+      </tbody>
+    </table>
+    {% else %}
+    <div class="card" style="border-color: var(--crimson); background: var(--crimson-soft);">
+      <strong>Sertifikat tidak ditemukan:</strong> Nomor <span class="mono">{{ certificate_no }}</span> tidak terdaftar atau tidak aktif.
+    </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

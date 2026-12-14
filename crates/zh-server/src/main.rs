@@ -1,3 +1,4 @@
+mod hrms_csms_routes;
 mod mobile_api;
 
 use askama::Template;
@@ -78,6 +79,12 @@ pub(crate) struct AppState {
     demo_notifications: Arc<RwLock<Vec<NotificationRecord>>>,
     demo_users: Arc<RwLock<Vec<UserDirectoryRecord>>>,
     demo_copilot: Arc<RwLock<Vec<CopilotLogRecord>>>,
+    pub(crate) demo_employees: Arc<RwLock<Vec<zh_hrms::EmployeeRecord>>>,
+    pub(crate) demo_roster: Arc<RwLock<Vec<zh_hrms::RosterShiftRecord>>>,
+    pub(crate) demo_attendance: Arc<RwLock<Vec<zh_hrms::AttendanceLogRecord>>>,
+    pub(crate) demo_contractors: Arc<RwLock<Vec<zh_csms::ContractorRecord>>>,
+    pub(crate) demo_certificates: Arc<RwLock<Vec<zh_csms::CsmsCertificateRecord>>>,
+    pub(crate) demo_safety_plans: Arc<RwLock<Vec<zh_csms::SafetyPlanRecord>>>,
     pub(crate) demo_admin_hash: String,
 }
 
@@ -382,14 +389,17 @@ fn render_html<T: Template>(tpl: T) -> Response {
     }
 }
 
-fn require_session(state: &AppState, headers: &HeaderMap) -> Option<zh_core::session::SessionClaims> {
+pub(crate) fn require_session(
+    state: &AppState,
+    headers: &HeaderMap,
+) -> Option<zh_core::session::SessionClaims> {
     let cookie_str = headers
         .get(header::COOKIE)
         .and_then(|v| v.to_str().ok());
     extract_session_from_cookie_header(cookie_str, &state.config.session_secret)
 }
 
-async fn license_chrome(state: &AppState) -> (String, String, bool) {
+pub(crate) async fn license_chrome(state: &AppState) -> (String, String, bool) {
     let lic = state.license.read().await;
     let client_name = lic
         .payload
@@ -401,7 +411,7 @@ async fn license_chrome(state: &AppState) -> (String, String, bool) {
     (client_name, license_badge, is_read_only)
 }
 
-async fn is_read_only_locked(state: &AppState) -> bool {
+pub(crate) async fn is_read_only_locked(state: &AppState) -> bool {
     let lic = state.license.read().await;
     matches!(lic.status, LicenseStatus::ReadOnlyLock { .. })
 }
@@ -2070,6 +2080,12 @@ async fn main() {
         demo_notifications: Arc::new(RwLock::new(Vec::new())),
         demo_users: Arc::new(RwLock::new(Vec::new())),
         demo_copilot: Arc::new(RwLock::new(Vec::new())),
+        demo_employees: Arc::new(RwLock::new(Vec::new())),
+        demo_roster: Arc::new(RwLock::new(Vec::new())),
+        demo_attendance: Arc::new(RwLock::new(Vec::new())),
+        demo_contractors: Arc::new(RwLock::new(Vec::new())),
+        demo_certificates: Arc::new(RwLock::new(Vec::new())),
+        demo_safety_plans: Arc::new(RwLock::new(Vec::new())),
         demo_admin_hash,
     };
 
@@ -2149,6 +2165,7 @@ async fn main() {
         .route("/api/v1/health", get(api_health))
         .route("/api/v1/ohs/summary", get(api_ohs_summary))
         .merge(mobile_api::router())
+        .merge(hrms_csms_routes::router())
         .nest_service("/static", ServeDir::new("static"))
         .layer(CompressionLayer::new())
         .layer(SetResponseHeaderLayer::overriding(

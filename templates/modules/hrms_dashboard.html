@@ -1,0 +1,241 @@
+{% extends "layouts/base.html" %}
+{% block title %}Human Resource Management (HRMS) · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/hrms" class="nav-link active">HRMS</a>
+    <a href="/csms" class="nav-link">CSMS</a>
+    <a href="/settings/security" class="nav-link">Security</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>
+      <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+        HUMAN RESOURCE MANAGEMENT · EMPLOYEES, 2:1 / 3-SHIFT ROSTER &amp; ATTENDANCE
+      </p>
+      <h1 style="font-size: 26px; font-weight: 800;">HRMS Operasional &amp; Roster</h1>
+    </div>
+    <span class="badge badge-neutral mono">face-service: {{ face_mode }}</span>
+  </div>
+
+  <section class="kpi-grid">
+    <article class="card">
+      <div class="kpi-label">Total Karyawan</div>
+      <div class="kpi-value tabular" style="color: var(--cobalt);">{{ employees.len() }}</div>
+    </article>
+    <article class="card">
+      <div class="kpi-label">Jadwal Roster</div>
+      <div class="kpi-value tabular">{{ shifts.len() }}</div>
+    </article>
+    <article class="card">
+      <div class="kpi-label">Log Absensi</div>
+      <div class="kpi-value tabular">{{ attendance.len() }}</div>
+    </article>
+    <article class="card">
+      <div class="kpi-label">Face Verification Bridge</div>
+      <div class="kpi-value" style="font-size: 16px; margin-top: 8px;">{{ face_mode }}</div>
+    </article>
+  </section>
+
+  <section class="workspace-grid">
+    <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">Master Karyawan</h2>
+        {% if employees.is_empty() %}
+        <p style="color: var(--muted);">Belum ada data karyawan.</p>
+        {% else %}
+        <table>
+          <thead>
+            <tr>
+              <th>Badge ID</th>
+              <th>Nama &amp; Jabatan</th>
+              <th>Roster</th>
+              <th>MCU</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in employees %}
+            <tr>
+              <td class="mono">{{ e.badge_id }}</td>
+              <td>
+                <div style="font-weight: 600;">{{ e.full_name }}</div>
+                <div style="font-size: 12px; color: var(--muted);">{{ e.position }} · {{ e.division }} ({{ e.site_name }})</div>
+              </td>
+              <td><span class="badge badge-neutral">{{ e.roster_pattern }}</span></td>
+              <td>
+                {% if e.mcu_status == "Fit to Work" %}
+                  <span class="badge badge-ok">Fit to Work</span>
+                {% else %}
+                  <span class="badge badge-warn">{{ e.mcu_status }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">Jadwal Roster (2:1 / 3-Shift)</h2>
+        {% if shifts.is_empty() %}
+        <p style="color: var(--muted);">Belum ada jadwal shift tercatat.</p>
+        {% else %}
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Karyawan</th>
+              <th>Shift / Siklus</th>
+              <th>Lokasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in shifts %}
+            <tr>
+              <td class="mono tabular">{{ s.shift_date }}</td>
+              <td><strong>{{ s.employee_name }}</strong> <span class="mono" style="color: var(--muted);">({{ s.badge_id }})</span></td>
+              <td><span class="badge badge-neutral">{{ s.shift_code }} · {{ s.roster_cycle }}</span></td>
+              <td>{{ s.location }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">Log Absensi &amp; Face Verification</h2>
+        {% if attendance.is_empty() %}
+        <p style="color: var(--muted);">Belum ada log absensi.</p>
+        {% else %}
+        <table>
+          <thead>
+            <tr>
+              <th>Karyawan</th>
+              <th>Tipe &amp; Shift</th>
+              <th>Lokasi</th>
+              <th>Face Match</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in attendance %}
+            <tr>
+              <td><strong>{{ a.employee_name }}</strong> <span class="mono" style="color: var(--muted);">({{ a.badge_id }})</span></td>
+              <td>{{ a.check_type }} · {{ a.shift_code }}</td>
+              <td>{{ a.location }}</td>
+              <td>
+                {% if a.face_verified %}
+                  <span class="badge badge-ok">Verified</span>
+                {% else %}
+                  <span class="badge badge-neutral">Manual</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
+      <div class="card">
+        <h2 style="font-size: 16.5px; font-weight: 700; margin-bottom: 12px;">Tambah Karyawan</h2>
+        <form method="post" action="/hrms/employees">
+          <div class="field">
+            <label for="badge_id">Badge ID</label>
+            <input id="badge_id" name="badge_id" type="text" class="input mono" required placeholder="EMP-0101" />
+          </div>
+          <div class="field">
+            <label for="full_name">Nama lengkap</label>
+            <input id="full_name" name="full_name" type="text" class="input" required />
+          </div>
+          <div class="field">
+            <label for="position">Jabatan</label>
+            <input id="position" name="position" type="text" class="input" required placeholder="Operator Heavy Equipment" />
+          </div>
+          <div class="field">
+            <label for="division">Divisi</label>
+            <input id="division" name="division" type="text" class="input" required placeholder="Mining Operations" />
+          </div>
+          <div class="field">
+            <label for="site_name">Site / Proyek</label>
+            <input id="site_name" name="site_name" type="text" class="input" required placeholder="Site Kalimantan Utara" />
+          </div>
+          <div class="field">
+            <label for="roster_pattern">Pola Roster</label>
+            <select id="roster_pattern" name="roster_pattern">
+              <option value="2:1 (14/7)">2:1 (14 Hari On / 7 Hari Off)</option>
+              <option value="3-Shift">3-Shift (Pagi / Siang / Malam)</option>
+              <option value="Office 5/2">Office 5/2</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mcu_status">Status MCU</label>
+            <select id="mcu_status" name="mcu_status">
+              <option value="Fit to Work">Fit to Work</option>
+              <option value="Fit with Note">Fit with Note</option>
+              <option value="Unfit">Unfit</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Karyawan</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 16.5px; font-weight: 700; margin-bottom: 12px;">Catat Roster Shift</h2>
+        <form method="post" action="/hrms/roster">
+          <div class="field"><label>Badge ID</label><input name="badge_id" type="text" class="input mono" required /></div>
+          <div class="field"><label>Nama karyawan</label><input name="employee_name" type="text" class="input" required /></div>
+          <div class="field"><label>Tanggal</label><input name="shift_date" type="date" class="input mono tabular" required /></div>
+          <div class="field">
+            <label>Shift</label>
+            <select name="shift_code">
+              <option value="Shift 1 (Pagi)">Shift 1 (Pagi)</option>
+              <option value="Shift 2 (Siang)">Shift 2 (Siang)</option>
+              <option value="Shift 3 (Malam)">Shift 3 (Malam)</option>
+              <option value="Roster On">Roster On</option>
+              <option value="Roster Off">Roster Off</option>
+            </select>
+          </div>
+          <div class="field"><label>Siklus</label><input name="roster_cycle" type="text" class="input" value="2:1" required /></div>
+          <div class="field"><label>Lokasi</label><input name="location" type="text" class="input" required /></div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Roster</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 16.5px; font-weight: 700; margin-bottom: 12px;">Catat Absensi</h2>
+        <form method="post" action="/hrms/attendance">
+          <div class="field"><label>Badge ID</label><input name="badge_id" type="text" class="input mono" required /></div>
+          <div class="field"><label>Nama karyawan</label><input name="employee_name" type="text" class="input" required /></div>
+          <div class="field">
+            <label>Tipe</label>
+            <select name="check_type">
+              <option value="Check-In">Check-In</option>
+              <option value="Check-Out">Check-Out</option>
+            </select>
+          </div>
+          <div class="field"><label>Shift</label><input name="shift_code" type="text" class="input" value="Shift 1 (Pagi)" required /></div>
+          <div class="field"><label>Lokasi</label><input name="location" type="text" class="input" required /></div>
+          <div class="field" style="flex-direction: row; align-items: center; gap: 8px;">
+            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" name="face_verified" value="1" /> Terverifikasi Face Recognition
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Absensi</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

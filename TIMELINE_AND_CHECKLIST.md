@@ -15,7 +15,7 @@
 | **M1 - Prototype v0.1 & License Engine** | 2026-12-16 | DONE | Rust + PostgreSQL active locally, `cargo check` 0 errors, `cargo test` 5/5 passed, Ed25519 `.zhlic` + `/settings/license`, `/login`, `/ohs` KPI & Hazard CRUD live. |
 | **M2 - `zh-sso` & `zh-ohs` Core** | 2026-12-20 | DONE | Local DB auth (`bcrypt` -> `Argon2id`) + Google/Microsoft OAuth + RFC 6238 TOTP 2FA + OTP + Signed SSO from `zeroharm.tech` + PTW, Inspection & Incident 5-Why RCA active. |
 | **M3 - `zh-ohs` Full + Flutter API** | 2026-12-27 | DONE | All OHS sub-modules migrated with PostgreSQL RLS (`0002`–`0005`), CSV exports, & Flutter REST API `/api/mobile/v1/*` + `/api/v1/ohs/*` verified by unit tests. |
-| **M4 - `zh-hrms` & `zh-csms`** | 2027-01-03 | Pending | Employees, Roster 2:1 / 3-Shift, Attendance + `face-service` bridge, CSMS Contractors, Certificates & QR Verify pass Parity. |
+| **M4 - `zh-hrms` & `zh-csms`** | 2027-01-03 | DONE | Employees, Roster 2:1 / 3-Shift, Attendance + `face-service` bridge, CSMS Contractors, Certificates, public `/csms/verify/{code}`, Safety Plans, `ml` bridge, & Flutter `/api/v1/hrms/*` + `/api/v1/csms/*`. |
 | **M5 - `zh-ops`, License Issuer & Release** | 2027-01-13 | Pending | 7 ops modules complete, Ed25519 License Issuer live on `zeroharm.tech`, `provision-client.sh` + Caddy/Nginx/systemd/Docker ready, `v1.0.0` release binary built. |
 
 ---
@@ -48,11 +48,11 @@
 - [x] Verify `/api/v1/ohs/*` & `/api/mobile/v1/*` JSON contracts match `zeroharm-mobile` (Flutter) (`crates/zh-server/src/mobile_api.rs` + contract unit test)
 
 ### Week 3 - `zh-hrms` & `zh-csms` (Target: 2026-12-28 to 2027-01-03)
-- [ ] Generate `docs/parity-manifests/hrms.md` and PostgreSQL HRMS migrations
-- [ ] Build `zh-hrms`: Employee master, 2:1 / 3-Shift Roster, Attendance, and `face-service` HTTP bridge
-- [ ] Generate `docs/parity-manifests/csms.md` and PostgreSQL CSMS migrations
-- [ ] Build `zh-csms`: Contractor pre-qualification, Certificates & public `/csms/verify`, Safety Plan, and `ml` HTTP bridge
-- [ ] Verify `/api/v1/hrms/*` and `/api/v1/csms/*` JSON contracts for Flutter
+- [x] Generate `docs/parity-manifests/hrms.md` and PostgreSQL HRMS migrations (`0006_hrms_core.sql` with RLS)
+- [x] Build `zh-hrms`: Employee master, 2:1 / 3-Shift Roster, Attendance, and `face-service` HTTP bridge
+- [x] Generate `docs/parity-manifests/csms.md` and PostgreSQL CSMS migrations (`0007_csms_core.sql` with RLS)
+- [x] Build `zh-csms`: Contractor pre-qualification, Certificates & public `/csms/verify/{code}`, Safety Plan, and `ml` HTTP bridge
+- [x] Verify `/api/v1/hrms/*` and `/api/v1/csms/*` JSON contracts for Flutter
 
 ### Week 4 - `zh-ops`, License Issuer, Linux Provisioning & Release (Target: 2027-01-04 to 2027-01-13)
 - [ ] Migrate `zh-ops` Part 1: ISO Audit (`audit`), ISO Document Center (`document_center` on PostgreSQL), and IT Service Desk (`it_desk`)

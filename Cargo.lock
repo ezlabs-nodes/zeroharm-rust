@@ -2702,7 +2702,12 @@ dependencies = [
 name = "zh-csms"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
+ "chrono",
  "serde",
+ "sqlx",
+ "uuid",
+ "zh-db",
 ]
 
 [[package]]
@@ -2721,7 +2726,12 @@ dependencies = [
 name = "zh-hrms"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
+ "chrono",
  "serde",
+ "sqlx",
+ "uuid",
+ "zh-db",
 ]
 
 [[package]]

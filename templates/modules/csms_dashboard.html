@@ -1,0 +1,191 @@
+{% extends "layouts/base.html" %}
+{% block title %}Contractor Safety Management (CSMS) · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/hrms" class="nav-link">HRMS</a>
+    <a href="/csms" class="nav-link active">CSMS</a>
+    <a href="/settings/security" class="nav-link">Security</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>
+      <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+        CONTRACTOR SAFETY MANAGEMENT SYSTEM · PQ SCORING, CERTIFICATES &amp; SAFETY PLAN
+      </p>
+      <h1 style="font-size: 26px; font-weight: 800;">CSMS Kontraktor &amp; Sertifikasi</h1>
+    </div>
+    <span class="badge badge-neutral mono">ML Risk Bridge: {{ ml_mode }}</span>
+  </div>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">Pra-Kualifikasi Kontraktor (PQ)</h2>
+        {% if contractors.is_empty() %}
+        <p style="color: var(--muted);">Belum ada kontraktor terdaftar.</p>
+        {% else %}
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Perusahaan &amp; Lingkup</th>
+              <th>Skor PQ</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in contractors %}
+            <tr>
+              <td class="mono">{{ c.contractor_code }}</td>
+              <td>
+                <div style="font-weight: 600;">{{ c.company_name }}</div>
+                <div style="font-size: 12px; color: var(--muted);">{{ c.work_scope }} · PIC: {{ c.pic_name }} ({{ c.risk_tier }} Risk)</div>
+              </td>
+              <td class="mono tabular"><strong>{{ c.pq_score }}/100</strong></td>
+              <td>
+                {% if c.status == "Qualified" %}
+                  <span class="badge badge-ok">Qualified</span>
+                {% else if c.status == "Conditional" %}
+                  <span class="badge badge-warn">Conditional</span>
+                {% else %}
+                  <span class="badge badge-danger">{{ c.status }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">Sertifikat CSMS &amp; Verifikasi QR Publik</h2>
+        {% if certificates.is_empty() %}
+        <p style="color: var(--muted);">Belum ada sertifikat CSMS yang diterbitkan.</p>
+        {% else %}
+        <table>
+          <thead>
+            <tr>
+              <th>No. Sertifikat</th>
+              <th>Kontraktor &amp; Grade</th>
+              <th>Berlaku s/d</th>
+              <th>Verifikasi Publik</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cert in certificates %}
+            <tr>
+              <td class="mono">{{ cert.certificate_no }}</td>
+              <td>
+                <div style="font-weight: 600;">{{ cert.company_name }} (Grade {{ cert.pq_grade }})</div>
+                <div style="font-size: 12px; color: var(--muted);">{{ cert.work_scope }}</div>
+              </td>
+              <td class="mono tabular">{{ cert.expires_date }}</td>
+              <td><a href="/csms/verify/{{ cert.certificate_no }}" class="btn btn-secondary" style="min-height: 44px; padding: 0 12px;">Buka Verifikasi QR</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">HSE Safety Plan Kontraktor</h2>
+        {% if plans.is_empty() %}
+        <p style="color: var(--muted);">Belum ada pengajuan Safety Plan.</p>
+        {% else %}
+        <table>
+          <thead>
+            <tr>
+              <th>Kontraktor</th>
+              <th>Judul Safety Plan</th>
+              <th>Status Review</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in plans %}
+            <tr>
+              <td style="font-weight: 600;">{{ p.company_name }}</td>
+              <td>{{ p.plan_title }}</td>
+              <td>
+                {% if p.review_status == "Approved" %}
+                  <span class="badge badge-ok">Approved</span>
+                {% else %}
+                  <span class="badge badge-warn">{{ p.review_status }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
+      <div class="card">
+        <h2 style="font-size: 16.5px; font-weight: 700; margin-bottom: 12px;">Registrasi Pra-Kualifikasi Kontraktor</h2>
+        <form method="post" action="/csms/contractors">
+          <div class="field"><label>Nama perusahaan</label><input name="company_name" type="text" class="input" required /></div>
+          <div class="field"><label>Nama PIC</label><input name="pic_name" type="text" class="input" required /></div>
+          <div class="field"><label>Email PIC</label><input name="pic_email" type="email" class="input" /></div>
+          <div class="field"><label>Lingkup pekerjaan</label><input name="work_scope" type="text" class="input" required placeholder="Mechanical & Scaffolding" /></div>
+          <div class="field"><label>Skor Pra-Kualifikasi (0-100)</label><input name="pq_score" type="number" min="0" max="100" value="85" class="input tabular" required /></div>
+          <div class="field">
+            <label>Risk Tier</label>
+            <select name="risk_tier">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Kontraktor</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 16.5px; font-weight: 700; margin-bottom: 12px;">Terbitkan Sertifikat CSMS</h2>
+        <form method="post" action="/csms/certificates">
+          <div class="field"><label>Nama perusahaan</label><input name="company_name" type="text" class="input" required /></div>
+          <div class="field"><label>Lingkup pekerjaan</label><input name="work_scope" type="text" class="input" required /></div>
+          <div class="field">
+            <label>Grade PQ</label>
+            <select name="pq_grade">
+              <option value="A">Grade A (Qualified)</option>
+              <option value="B">Grade B (Conditional)</option>
+            </select>
+          </div>
+          <div class="field"><label>Masa berlaku (hari)</label><input name="valid_days" type="number" min="30" max="1095" value="365" class="input tabular" /></div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Terbitkan Sertifikat</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 16.5px; font-weight: 700; margin-bottom: 12px;">Catat Safety Plan Kontraktor</h2>
+        <form method="post" action="/csms/safety-plans">
+          <div class="field"><label>Nama perusahaan</label><input name="company_name" type="text" class="input" required /></div>
+          <div class="field"><label>Judul Safety Plan</label><input name="plan_title" type="text" class="input" required /></div>
+          <div class="field">
+            <label>Status Review</label>
+            <select name="review_status">
+              <option value="Submitted">Submitted</option>
+              <option value="Approved">Approved</option>
+              <option value="Revision Required">Revision Required</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Safety Plan</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
