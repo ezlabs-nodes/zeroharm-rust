@@ -446,8 +446,13 @@ pub(crate) async fn is_read_only_locked(state: &AppState) -> bool {
     matches!(lic.status, LicenseStatus::ReadOnlyLock { .. })
 }
 
-async fn root_redirect() -> Redirect {
-    Redirect::to("/summit")
+async fn root_redirect(State(state): State<AppState>, headers: HeaderMap) -> Redirect {
+    let cookie = headers.get(header::COOKIE).and_then(|v| v.to_str().ok());
+    let is_authenticated =
+        extract_session_from_cookie_header(cookie, &state.config.session_secret).is_some();
+    let host = routes::subdomain::extract_request_host(&headers);
+    let target = routes::subdomain::resolve_root_target_from_host(&host, is_authenticated);
+    Redirect::to(target)
 }
 
 async fn login_get(State(state): State<AppState>) -> Response {

@@ -1,0 +1,24 @@
+# ZeroHarm Enterprise Suite (Rust) — 13-Subdomain Production Caddyfile
+# Replace `zeroharm.tech` with the client's base domain (e.g., `clientcompany.com`).
+# Set `COOKIE_DOMAIN=.zeroharm.tech` in `.env` so one SSO login works across all 13 subdomains.
+
+sso.zeroharm.tech,
+summit.zeroharm.tech,
+ecosystem.zeroharm.tech,
+k3.zeroharm.tech,
+hris.zeroharm.tech,
+csms.zeroharm.tech,
+doc.zeroharm.tech,
+elearning.zeroharm.tech,
+itdesk.zeroharm.tech,
+audit.zeroharm.tech,
+logistic.zeroharm.tech,
+material.zeroharm.tech,
+project.zeroharm.tech {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8080 {
+        header_up Host {host}
+        header_up X-Forwarded-Host {host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+}

@@ -1,22 +1,42 @@
 (function () {
   function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem("zh_theme", theme); } catch (_) {}
+    var isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (document.body) {
+      document.body.classList.toggle("dark-mode", isDark);
+      document.body.classList.toggle("light-mode", !isDark);
+    }
+    try {
+      localStorage.setItem("zh_theme", isDark ? "dark" : "light");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch (_) {}
 
     var btnDark = document.getElementById("theme-btn-dark");
     var btnLight = document.getElementById("theme-btn-light");
     if (btnDark && btnLight) {
-      btnDark.classList.toggle("active", theme === "dark");
-      btnLight.classList.toggle("active", theme !== "dark");
+      btnDark.classList.toggle("active", isDark);
+      btnLight.classList.toggle("active", !isDark);
     }
+    document.dispatchEvent(new CustomEvent("themeChanged", { detail: { isDark: isDark } }));
   }
 
   function initialTheme() {
     try {
-      var saved = localStorage.getItem("zh_theme");
+      var saved = localStorage.getItem("zh_theme") || localStorage.getItem("theme");
       if (saved === "dark" || saved === "light") return saved;
     } catch (_) {}
     return "light";
+  }
+
+  function syncActiveRailNav() {
+    var path = window.location.pathname.replace(/\/+$/, "") || "/";
+    var buttons = document.querySelectorAll(".icon-rail .rail-btn[href]");
+    if (!buttons.length) return;
+    buttons.forEach(function (el) {
+      var href = (el.getAttribute("href") || "").replace(/\/+$/, "") || "/";
+      var isMatch = path === href || (href !== "/" && href !== "/ohs" && path.indexOf(href + "/") === 0);
+      el.classList.toggle("active", isMatch);
+    });
   }
 
   window.zhSetTheme = function (theme) {
@@ -37,8 +57,12 @@
   var init = initialTheme();
   document.documentElement.setAttribute("data-theme", init);
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { applyTheme(init); });
+    document.addEventListener("DOMContentLoaded", function () {
+      applyTheme(init);
+      syncActiveRailNav();
+    });
   } else {
     applyTheme(init);
+    syncActiveRailNav();
   }
 })();

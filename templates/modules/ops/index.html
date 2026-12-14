@@ -1,10 +1,16 @@
 {% extends "layouts/base.html" %}
 {% block title %}Enterprise Operations Suite (zh-ops) · {{ app_name }}{% endblock %}
+{% block head_extra %}
+  <link rel="stylesheet" href="/static/assets/css/ops/ops.css?v=20261214e" />
+  <script src="/static/assets/js/ops/ops.js?v=20261214e" defer></script>
+  <script src="/static/assets/js/ohs/dashboard.js?v=20261214e" defer></script>
+{% endblock %}
 {% block body %}
 <header class="topbar">
   <a href="/summit" class="brand">
-    <span class="brand-mark mono">ZH</span>
-    <span>{{ client_name }}</span>
+    <img src="/static/assets/img/zeroharm-logo.svg" alt="zeroharm.tech" class="logo-light" style="height: 22px; width: auto;" />
+    <img src="/static/assets/img/zeroharm-logo-white.svg" alt="zeroharm.tech" class="logo-dark" style="height: 22px; width: auto;" />
+    <span style="font-size: 12.5px; color: var(--muted); font-weight: 600;">/ Operations</span>
   </a>
   <nav class="nav-links" aria-label="Main navigation">
     <a href="/summit" class="nav-link">SUMMIT</a>
@@ -12,6 +18,7 @@
     <a href="/hrms" class="nav-link">HRMS</a>
     <a href="/csms" class="nav-link">CSMS</a>
     <a href="/ops" class="nav-link active">Operations Suite</a>
+    <button type="button" class="btn btn-secondary" onclick="zhToggleTheme()" style="min-height: 36px; padding: 0 12px;">Light / Dark</button>
     <a href="/settings/license" class="nav-link">License</a>
   </nav>
 </header>
@@ -21,6 +28,16 @@
     ZH-OPS · ISO AUDIT, DOCUMENT CENTER, IT DESK, PROJECT CONTROL, FLEET, WAREHOUSE &amp; LMS
   </p>
   <h1 style="font-size: 26px; font-weight: 800;">Enterprise Operations &amp; Governance</h1>
+
+  <nav class="ops-module-tabs" aria-label="Operations Modules">
+    <a href="#audit" class="ops-module-tab" data-ops-mod="audit">Audit ISO</a>
+    <a href="#doc" class="ops-module-tab" data-ops-mod="doc">Document Center</a>
+    <a href="#itdesk" class="ops-module-tab" data-ops-mod="itdesk">IT Desk</a>
+    <a href="#project" class="ops-module-tab" data-ops-mod="project">Project Control</a>
+    <a href="#logistic" class="ops-module-tab" data-ops-mod="logistic">Fleet &amp; Logistic</a>
+    <a href="#material" class="ops-module-tab" data-ops-mod="material">Material &amp; PPE</a>
+    <a href="#elearning" class="ops-module-tab" data-ops-mod="elearning">E-Learning LMS</a>
+  </nav>
 
   <section class="kpi-grid">
     <article class="card"><div class="kpi-label">ISO Audits</div><div class="kpi-value tabular">{{ audits.len() }}</div></article>
@@ -32,7 +49,7 @@
   <!-- PART 1: ISO Audit, Document Center, IT Service Desk -->
   <section class="workspace-grid" style="margin-bottom: 24px;">
     <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
-      <div class="card" style="overflow-x: auto;">
+      <div id="ops-audit" class="card" style="overflow-x: auto;">
         <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">1. ISO Audit &amp; NCR</h2>
         {% if audits.is_empty() %}<p style="color: var(--muted);">Belum ada temuan audit ISO.</p>{% else %}
         <table>
@@ -51,7 +68,7 @@
         {% endif %}
       </div>
 
-      <div class="card" style="overflow-x: auto;">
+      <div id="ops-doc" class="card" style="overflow-x: auto;">
         <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">2. ISO Document Center</h2>
         {% if documents.is_empty() %}<p style="color: var(--muted);">Belum ada dokumen terkendali.</p>{% else %}
         <table>
@@ -70,7 +87,7 @@
         {% endif %}
       </div>
 
-      <div class="card" style="overflow-x: auto;">
+      <div id="ops-itdesk" class="card" style="overflow-x: auto;">
         <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">3. IT Service Desk</h2>
         {% if tickets.is_empty() %}<p style="color: var(--muted);">Belum ada tiket IT Service Desk.</p>{% else %}
         <table>
@@ -89,7 +106,7 @@
         {% endif %}
       </div>
 
-      <div class="card" style="overflow-x: auto;">
+      <div id="ops-project" class="card" style="overflow-x: auto;">
         <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">4. Project Control</h2>
         {% if projects.is_empty() %}<p style="color: var(--muted);">Belum ada proyek terdaftar.</p>{% else %}
         <table>
@@ -108,7 +125,7 @@
         {% endif %}
       </div>
 
-      <div class="card" style="overflow-x: auto;">
+      <div id="ops-logistic" class="card" style="overflow-x: auto;">
         <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">5. Logistic &amp; Fleet</h2>
         {% if fleet.is_empty() %}<p style="color: var(--muted);">Belum ada log armada.</p>{% else %}
         <table>
@@ -127,7 +144,7 @@
         {% endif %}
       </div>
 
-      <div class="card" style="overflow-x: auto;">
+      <div id="ops-material" class="card" style="overflow-x: auto;">
         <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">6. Material &amp; PPE Warehouse</h2>
         {% if warehouse.is_empty() %}<p style="color: var(--muted);">Belum ada item gudang PPE / material.</p>{% else %}
         <table>
@@ -152,7 +169,7 @@
         {% endif %}
       </div>
 
-      <div class="card" style="overflow-x: auto;">
+      <div id="ops-elearning" class="card" style="overflow-x: auto;">
         <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">7. HSE E-Learning LMS</h2>
         {% if courses.is_empty() %}<p style="color: var(--muted);">Belum ada modul kursus LMS.</p>{% else %}
         <table>

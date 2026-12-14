@@ -1,16 +1,23 @@
 {% extends "layouts/base.html" %}
 {% block title %}Human Resource Management (HRMS) · {{ app_name }}{% endblock %}
+{% block head_extra %}
+  <link rel="stylesheet" href="/static/assets/css/hrms/hrms.css?v=20261214e" />
+  <script src="/static/assets/js/ohs/dashboard.js?v=20261214e" defer></script>
+{% endblock %}
 {% block body %}
 <header class="topbar">
-  <a href="/ohs" class="brand">
-    <span class="brand-mark mono">ZH</span>
-    <span>{{ client_name }}</span>
+  <a href="/summit" class="brand">
+    <img src="/static/assets/img/zeroharm-logo.svg" alt="zeroharm.tech" class="logo-light hrms-brand-logo" />
+    <img src="/static/assets/img/zeroharm-logo-white.svg" alt="zeroharm.tech" class="logo-dark hrms-brand-logo" />
+    <span style="font-size: 12.5px; color: var(--muted); font-weight: 600;">/ HRMS</span>
   </a>
   <nav class="nav-links" aria-label="Main navigation">
+    <a href="/summit" class="nav-link">SUMMIT</a>
     <a href="/ohs" class="nav-link">OHS</a>
     <a href="/hrms" class="nav-link active">HRMS</a>
     <a href="/csms" class="nav-link">CSMS</a>
-    <a href="/settings/security" class="nav-link">Security</a>
+    <a href="/ops" class="nav-link">Operations</a>
+    <button type="button" class="btn btn-secondary" onclick="zhToggleTheme()" style="min-height: 36px; padding: 0 12px;">Light / Dark</button>
     <a href="/settings/license" class="nav-link">License</a>
   </nav>
 </header>

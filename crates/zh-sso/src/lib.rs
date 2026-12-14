@@ -25,9 +25,19 @@ pub fn issue_session_cookie(
         exp: (Utc::now() + Duration::hours(12)).timestamp(),
     };
     let token = sign_session(&claims, secret)?;
-    Ok(format!(
+    let mut cookie = format!(
         "{SESSION_COOKIE_NAME}={token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=43200"
-    ))
+    );
+    if let Ok(domain) = std::env::var("COOKIE_DOMAIN") {
+        let trimmed = domain.trim();
+        if !trimmed.is_empty() {
+            cookie.push_str(&format!("; Domain={trimmed}"));
+        }
+    }
+    if std::env::var("APP_ENV").ok().as_deref() == Some("production") {
+        cookie.push_str("; Secure");
+    }
+    Ok(cookie)
 }
 
 pub fn extract_session_from_cookie_header(

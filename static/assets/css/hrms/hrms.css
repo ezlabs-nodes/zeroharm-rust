@@ -1,0 +1,13 @@
+/* ZeroHarm HRMS Module (hris.zeroharm.*) */
+.hrms-brand-logo {
+  height: 22px;
+  width: auto;
+  display: block;
+}
+.hrms-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
