@@ -1,0 +1,32 @@
+[package]
+name = "zh-server"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "zh-server"
+path = "src/main.rs"
+
+[[bin]]
+name = "zh-keygen"
+path = "src/bin/zh_keygen.rs"
+
+[dependencies]
+zh-core = { path = "../zh-core" }
+zh-db = { path = "../zh-db" }
+zh-sso = { path = "../zh-sso" }
+zh-ohs = { path = "../zh-ohs" }
+zh-hrms = { path = "../zh-hrms" }
+zh-csms = { path = "../zh-csms" }
+zh-ops = { path = "../zh-ops" }
+axum.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+sqlx.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+askama.workspace = true

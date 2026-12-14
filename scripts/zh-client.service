@@ -1,0 +1,17 @@
+[Unit]
+Description=ZeroHarm Enterprise Suite ({{SLUG}})
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory={{CLIENT_DIR}}
+EnvironmentFile={{CLIENT_DIR}}/.env
+ExecStart=/opt/zeroharm/bin/zh-server
+Restart=always
+RestartSec=1
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths={{CLIENT_DIR}}/storage {{CLIENT_DIR}}
+
+[Install]
+WantedBy=multi-user.target

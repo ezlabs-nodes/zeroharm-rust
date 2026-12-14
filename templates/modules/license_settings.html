@@ -1,0 +1,71 @@
+{% extends "layouts/base.html" %}
+{% block title %}Enterprise License · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ app_name }}</span>
+  </a>
+  <nav class="nav-links">
+    <a href="/ohs" class="nav-link">OHS Dashboard</a>
+    <a href="/settings/license" class="nav-link active">License &amp; Modules</a>
+    <form method="post" action="/logout" style="margin: 0;">
+      <button type="submit" class="btn btn-secondary" style="min-height: 36px; padding: 0 12px;">Keluar</button>
+    </form>
+  </nav>
+</header>
+
+<main class="container" style="max-width: 960px;">
+  <div style="margin-bottom: 20px;">
+    <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+      ED25519 ENTERPRISE LICENSING · HOT-RELOAD ENABLED
+    </p>
+    <h1 style="font-size: 26px; font-weight: 800;">Status Lisensi &amp; Modul Aktif</h1>
+  </div>
+
+  {% if !feedback_ok.is_empty() %}
+  <div class="card" style="margin-bottom: 16px; border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald);">
+    {{ feedback_ok }}
+  </div>
+  {% endif %}
+
+  {% if !feedback_err.is_empty() %}
+  <div class="card" style="margin-bottom: 16px; border-color: var(--crimson); background: var(--crimson-soft); color: var(--crimson);">
+    {{ feedback_err }}
+  </div>
+  {% endif %}
+
+  <div class="workspace-grid">
+    <section class="card">
+      <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">Informasi Lisensi Terpasang</h2>
+      <table>
+        <tbody>
+          <tr><th>Status</th><td><span class="badge badge-neutral mono">{{ status_label }}</span></td></tr>
+          <tr><th>License ID</th><td class="mono">{{ license_id }}</td></tr>
+          <tr><th>Perusahaan</th><td>{{ client_name }}</td></tr>
+          <tr><th>Tipe Lisensi</th><td class="mono">{{ license_type }}</td></tr>
+          <tr><th>Domain Server</th><td class="mono">{{ domain }}</td></tr>
+          <tr><th>Masa Berlaku</th><td class="mono tabular">{{ expires_at }}</td></tr>
+          <tr><th>Modul Aktif</th><td class="mono">{{ modules_csv }}</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 10px;">Aktivasi / Perbarui Lisensi (.zhlic)</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">
+        Tempel isi file <span class="mono">license.zhlic</span> bertanda tangan Ed25519 dari ZeroHarmTech. Sistem memverifikasi tanda tangan kriptografi dan mengaktifkan modul tanpa restart server.
+      </p>
+      <form method="post" action="/settings/license">
+        <div class="field">
+          <label for="raw_license_json">Payload JSON Lisensi (.zhlic)</label>
+          <textarea id="raw_license_json" name="raw_license_json" rows="8" class="mono" required placeholder='{"payload": {...}, "signature_ed25519": "..."}'></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Verifikasi &amp; Aktifkan Lisensi
+        </button>
+      </form>
+    </section>
+  </div>
+</main>
+{% endblock %}

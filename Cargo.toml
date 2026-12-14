@@ -1,0 +1,43 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/zh-core",
+    "crates/zh-db",
+    "crates/zh-sso",
+    "crates/zh-ohs",
+    "crates/zh-hrms",
+    "crates/zh-csms",
+    "crates/zh-ops",
+    "crates/zh-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["ZeroHarmTech Engineering <support@zeroharm.tech>"]
+license = "Proprietary"
+
+[workspace.dependencies]
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["fs", "trace", "compression-gzip", "set-header"] }
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "chrono", "uuid", "migrate", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+askama = "0.12"
+argon2 = "0.5"
+bcrypt = "0.16"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+base64 = "0.22"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"

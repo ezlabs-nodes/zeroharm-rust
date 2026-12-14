@@ -1,0 +1,12 @@
+[package]
+name = "zh-ohs"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+zh-core = { path = "../zh-core" }
+zh-db = { path = "../zh-db" }
+serde.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+sqlx.workspace = true

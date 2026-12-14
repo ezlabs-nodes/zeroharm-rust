@@ -1,0 +1,39 @@
+{% extends "layouts/base.html" %}
+{% block title %}Masuk · {{ app_name }}{% endblock %}
+{% block body %}
+<main style="min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px;">
+  <section class="card" style="width: 100%; max-width: 420px; padding: 28px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+      <span class="brand-mark mono">ZH</span>
+      <div>
+        <h1 style="font-size: 19px; font-weight: 800;">{{ app_name }}</h1>
+        <p style="font-size: 12.5px; color: var(--muted);">Rust + PostgreSQL Enterprise Suite</p>
+      </div>
+    </div>
+
+    {% if !error.is_empty() %}
+    <div style="padding: 12px; border-radius: 8px; background: var(--crimson-soft); color: var(--crimson); font-size: 13px; margin-bottom: 16px;">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/login">
+      <div class="field">
+        <label for="email">Email kerja</label>
+        <input id="email" name="email" type="email" class="input" required value="admin@zeroharm.tech" />
+      </div>
+      <div class="field">
+        <label for="password">Kata sandi</label>
+        <input id="password" name="password" type="password" class="input" required value="ZeroHarm#2026" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+        Masuk ke Workspace
+      </button>
+    </form>
+
+    <p style="margin-top: 16px; font-size: 12px; color: var(--muted);">
+      Akun prototype lokal: <span class="mono">admin@zeroharm.tech</span>
+    </p>
+  </section>
+</main>
+{% endblock %}

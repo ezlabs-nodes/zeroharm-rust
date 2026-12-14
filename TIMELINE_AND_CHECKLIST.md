@@ -1,0 +1,63 @@
+# ZeroHarm Enterprise Suite (`zeroharm-rust`) - Project Timeline & GitHub Progress Checklist
+
+- **Target Sprint:** 14 December 2026 - 13 January 2027 (30 Days / 4 Weeks)
+- **Target Stack:** Rust (`Axum 0.8` + `Tokio` + `SQLx 0.8` PostgreSQL 16/17 + `Askama`)
+- **Commercial Hub:** `zeroharm.tech` (Next.js 15 + React 19 + Node.js/TS)
+- **Design Standard:** `DESIGN.md` + `AGENTS.md` (100% Anti-Slop & ZeroHarm visual parity)
+
+---
+
+## Milestone Summary
+
+| Milestone | Target Date | Status | Definition of Done |
+| :--- | :---: | :---: | :--- |
+| **M0 - Docs & Clean Repo Structure** | 2026-12-14 | DONE | `DESIGN.md`, `PRD.md`, `AGENTS.md`, `TIMELINE_AND_CHECKLIST.md`, and 8-crate directory tree ready for GitHub. |
+| **M1 - Prototype v0.1 & License Engine** | 2026-12-16 | Pending | Rust + PostgreSQL active locally, `cargo check` 0 errors, Ed25519 `.zhlic` + `/settings/license`, `/login`, `/ohs` KPI & Hazard CRUD live. |
+| **M2 - `zh-sso` & `zh-ohs` Core** | 2026-12-20 | Pending | Local + Google/Microsoft OAuth + 2FA TOTP + OTP Email/WA + Signed SSO from `zeroharm.tech` + PTW & Inspection active. |
+| **M3 - `zh-ohs` Full + Flutter API** | 2026-12-27 | Pending | All 21 OHS sub-modules pass Parity Manifest + PDF/CSV exports + REST API 100% compatible with `zeroharm-mobile`. |
+| **M4 - `zh-hrms` & `zh-csms`** | 2027-01-03 | Pending | Employees, Roster 2:1 / 3-Shift, Attendance + `face-service` bridge, CSMS Contractors, Certificates & QR Verify pass Parity. |
+| **M5 - `zh-ops`, License Issuer & Release** | 2027-01-13 | Pending | 7 ops modules complete, Ed25519 License Issuer live on `zeroharm.tech`, `provision-client.sh` + Caddy/Nginx/systemd/Docker ready, `v1.0.0` release binary built. |
+
+---
+
+## Master Task Checklist (GitHub Tracked)
+
+### Phase 0 - Foundation & Documentation (Target: 2026-12-14)
+- [x] Create clean 8-crate directory tree (`zh-core`, `zh-db`, `zh-sso`, `zh-ohs`, `zh-hrms`, `zh-csms`, `zh-ops`, `zh-server`)
+- [x] Write `DESIGN.md` (100% ZeroHarm/TERAS360 tokens + Anti-Slop craft rules)
+- [x] Write `PRD.md` & `AGENTS.md` (Security, PostgreSQL RLS, & Anti-Slop guardrails)
+- [x] Create `TIMELINE_AND_CHECKLIST.md` for GitHub tracking
+- [x] Initialize Git repository (`git init`, `.gitignore`) and push initial commit to GitHub
+
+### Week 1 - Prototype v0.1, License Engine & `zh-sso` (Target: 2026-12-14 to 2026-12-20)
+- [ ] Install native Rust toolchain (`rustup` / `cargo`) and PostgreSQL 16/17 on Windows
+- [x] Initialize root `Cargo.toml` workspace + `.env.example` (pending `cargo check` once `rustup` is installed)
+- [x] Build `zh-core`: Config loader, `Argon2id` + legacy `bcrypt` verifier, HMAC session, and **Ed25519 Enterprise License Engine**
+- [x] Build Ed25519 CLI keygen & `.zhlic` signer tool (`crates/zh-server/src/bin/zh_keygen.rs`)
+- [x] Build `zh-db`: PostgreSQL `SQLx` pool + migrations `0001_sso_and_license.sql` & `0002_ohs_core.sql` with **Row-Level Security (RLS)**
+- [x] Build `zh-sso` v0.1: `/login`, HttpOnly signed cookie, `/logout` (pending Google/Microsoft OAuth, TOTP 2FA, & Signed SSO handoff)
+- [x] Build `/settings/license` page (license metadata, domain lock, instant hot-reload upload `.zhlic`)
+- [x] Build `DESIGN.md` App Shell (Light/Dark, Anti-Slop) + Prototype `/ohs` (KPI `TRIR`, `Safe Man-Hours`, `Open Hazards`, `Active PTW`, and Hazard CRUD)
+
+### Week 2 - Complete `zh-ohs` & Mobile REST API (Target: 2026-12-21 to 2026-12-27)
+- [ ] Generate `docs/parity-manifests/ohs.md` covering all 21 sub-modules from `zeroharm/dashboard-k3`
+- [ ] Migrate Permit-to-Work (`permit`), Inspection (`inspection`), and Incident + 5-Why RCA (`insiden`)
+- [ ] Migrate Risk Register (`risk-register`), Emergency, Environment, and Safety Moment
+- [ ] Migrate Safety Calendar (`calendar`), Training, KPI/Indicator, Notifications, Threads, and AI Copilot
+- [ ] Migrate Users/RBAC & Settings + PDF and Excel/CSV report exports
+- [ ] Verify `/api/v1/ohs/*` JSON contracts match `zeroharm-mobile` (Flutter) 100%
+
+### Week 3 - `zh-hrms` & `zh-csms` (Target: 2026-12-28 to 2027-01-03)
+- [ ] Generate `docs/parity-manifests/hrms.md` and PostgreSQL HRMS migrations
+- [ ] Build `zh-hrms`: Employee master, 2:1 / 3-Shift Roster, Attendance, and `face-service` HTTP bridge
+- [ ] Generate `docs/parity-manifests/csms.md` and PostgreSQL CSMS migrations
+- [ ] Build `zh-csms`: Contractor pre-qualification, Certificates & public `/csms/verify`, Safety Plan, and `ml` HTTP bridge
+- [ ] Verify `/api/v1/hrms/*` and `/api/v1/csms/*` JSON contracts for Flutter
+
+### Week 4 - `zh-ops`, License Issuer, Linux Provisioning & Release (Target: 2027-01-04 to 2027-01-13)
+- [ ] Migrate `zh-ops` Part 1: ISO Audit (`audit`), ISO Document Center (`document_center` on PostgreSQL), and IT Service Desk (`it_desk`)
+- [ ] Migrate `zh-ops` Part 2: Project Control (`project_control`), Logistic & Fleet (`logistic`), Material & PPE (`material_control`), and HSE E-Learning LMS (`e-learning`)
+- [ ] Add **Ed25519 License Generator & Revoke** panel in `zeroharm.tech/zh-ops-9x7k/console` + client license tracker in `/portal`
+- [x] Create Linux deployment kit templates: `scripts/provision-client.sh`, `Caddyfile.template`, `nginx-client.conf.template`, `zh-client.service` (`systemd`), plus optional `Dockerfile` & `docker-compose.yml` (pending live VPS test)
+- [ ] Run side-by-side 100% Feature Parity QA + OWASP / PostgreSQL RLS security audit
+- [ ] Compile single Linux release binary (`cargo build --release`) and publish GitHub release tag `v1.0.0`

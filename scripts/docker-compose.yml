@@ -1,0 +1,28 @@
+# Optional Enterprise On-Premise Docker Compose (Only if client IT requires Docker)
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: zeroharm_rust
+      POSTGRES_USER: zeroharm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-strong-password}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  zh-server:
+    build:
+      context: ..
+      dockerfile: scripts/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - ../.env
+    volumes:
+      - ../storage:/app/storage
+
+volumes:
+  pg_data:

@@ -1,0 +1,22 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Environment secrets (NEVER commit .env or private keys)
+.env
+.env.local
+.env.production
+*.zhlic
+*.key
+*.pem
+
+# Local uploads & runtime logs
+/storage/
+/logs/
+*.log
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+# ZeroHarm Caddyfile Template (Automatic HTTPS via Let's Encrypt)
+{{DOMAIN}} {
+    encode gzip zstd
+    reverse_proxy 127.0.0.1:{{PORT}}
+}

@@ -1,0 +1,138 @@
+{% extends "layouts/base.html" %}
+{% block title %}Occupational Health & Safety · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link active">OHS Dashboard</a>
+    <a href="/settings/license" class="nav-link">License &amp; Modules</a>
+    <span class="badge badge-neutral mono">{{ license_badge }}</span>
+    <form method="post" action="/logout" style="margin: 0;">
+      <button type="submit" class="btn btn-secondary" style="min-height: 36px; padding: 0 12px;">Keluar</button>
+    </form>
+  </nav>
+</header>
+
+<main class="container">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>
+      <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+        OCCUPATIONAL HEALTH &amp; SAFETY · {{ db_mode }}
+      </p>
+      <h1 style="font-size: 26px; font-weight: 800;">Ringkasan Operasional OHS</h1>
+    </div>
+    <div style="font-size: 13px; color: var(--muted);">
+      Masuk sebagai <strong style="color: var(--ink);">{{ user_name }}</strong> ({{ user_role }})
+    </div>
+  </div>
+
+  {% if is_read_only %}
+  <div class="card" style="margin-top: 16px; border-color: var(--amber); background: var(--amber-soft);">
+    <strong>Mode Read-Only Lisensi:</strong> Masa tenggang telah berakhir. Data historis tetap dapat dilihat dan diekspor, namun penambahan laporan baru dijeda hingga lisensi diperbarui di <a href="/settings/license">License Settings</a>.
+  </div>
+  {% endif %}
+
+  <section class="kpi-grid" aria-label="Key Safety Metrics">
+    <article class="card">
+      <div class="kpi-label">TRIR (Year to Date)</div>
+      <div class="kpi-value tabular" style="color: var(--emerald);">{{ trir }}</div>
+    </article>
+    <article class="card">
+      <div class="kpi-label">Safe Man-Hours</div>
+      <div class="kpi-value tabular" style="color: var(--cobalt);">{{ safe_man_hours }}</div>
+    </article>
+    <article class="card">
+      <div class="kpi-label">Open Hazards</div>
+      <div class="kpi-value tabular">{{ open_hazards }}</div>
+    </article>
+    <article class="card">
+      <div class="kpi-label">Active Permit-to-Work (PTW)</div>
+      <div class="kpi-value tabular">{{ active_ptw }}</div>
+    </article>
+  </section>
+
+  <section class="workspace-grid">
+    <div class="card" style="overflow-x: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h2 style="font-size: 17px; font-weight: 700;">Daftar Laporan Bahaya (Hazard)</h2>
+        <span class="badge badge-neutral tabular">{{ open_hazards }} Open · {{ closed_hazards }} Closed</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Temuan &amp; Lokasi</th>
+            <th>Risiko</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in hazards %}
+          <tr>
+            <td class="mono" style="white-space: nowrap;">{{ h.report_code }}</td>
+            <td>
+              <div style="font-weight: 600;">{{ h.title }}</div>
+              <div style="font-size: 12px; color: var(--muted);">{{ h.location }} · {{ h.reporter_name }}</div>
+            </td>
+            <td>
+              {% if h.risk_level == "High" %}
+                <span class="badge badge-danger">{{ h.risk_level }}</span>
+              {% else if h.risk_level == "Medium" %}
+                <span class="badge badge-warn">{{ h.risk_level }}</span>
+              {% else %}
+                <span class="badge badge-ok">{{ h.risk_level }}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if h.status == "Closed" %}
+                <span class="badge badge-ok">Closed</span>
+              {% else %}
+                <span class="badge badge-warn">Open</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Laporkan Bahaya Baru</h2>
+      <form method="post" action="/ohs/hazards">
+        <div class="field">
+          <label for="title">Deskripsi temuan</label>
+          <input id="title" name="title" type="text" class="input" required placeholder="Contoh: Panel listrik terbuka tanpa pengunci LOTO" />
+        </div>
+        <div class="field">
+          <label for="location">Lokasi area / site</label>
+          <input id="location" name="location" type="text" class="input" required placeholder="Contoh: Substation Area 2" />
+        </div>
+        <div class="field">
+          <label for="category">Kategori</label>
+          <select id="category" name="category">
+            <option value="Unsafe Condition">Unsafe Condition</option>
+            <option value="Unsafe Act">Unsafe Act</option>
+            <option value="Housekeeping">Housekeeping</option>
+            <option value="PPE Compliance">PPE Compliance</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="risk_level">Tingkat risiko</label>
+          <select id="risk_level" name="risk_level">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>
+          Simpan Laporan Hazard
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}
