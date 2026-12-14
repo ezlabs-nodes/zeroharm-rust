@@ -1,0 +1,112 @@
+{% extends "layouts/base.html" %}
+{% block title %}Environment Management · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS Dashboard</a>
+    <a href="/ohs/permits" class="nav-link">PTW</a>
+    <a href="/ohs/inspections" class="nav-link">Inspections</a>
+    <a href="/ohs/incidents" class="nav-link">Incidents</a>
+    <a href="/ohs/risk-register" class="nav-link">Risk Register</a>
+    <a href="/ohs/emergency" class="nav-link">Emergency</a>
+    <a href="/ohs/environment" class="nav-link active">Environment</a>
+    <a href="/ohs/safety-moment" class="nav-link">Safety Moment</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+    ISO 14001 ENVIRONMENTAL MONITORING · B3 WASTE, WATER pH, NOISE &amp; ENERGY
+  </p>
+  <h1 style="font-size: 26px; font-weight: 800;">Pemantauan Lingkungan (Environment)</h1>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div class="card" style="overflow-x: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h2 style="font-size: 17px; font-weight: 700;">Log Pemantauan Lingkungan</h2>
+        <span class="badge badge-neutral tabular">{{ logs.len() }} Catatan</span>
+      </div>
+      {% if logs.is_empty() %}
+      <p style="color: var(--muted); padding: 16px 0;">Belum ada data pemantauan lingkungan.</p>
+      {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Parameter &amp; Lokasi</th>
+            <th>Nilai</th>
+            <th>Kepatuhan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+          <tr>
+            <td class="mono">{{ log.log_code }}</td>
+            <td>
+              <div style="font-weight: 600;">{{ log.category }}</div>
+              <div style="font-size: 12px; color: var(--muted);">{{ log.location }} · {{ log.recorded_by }}</div>
+            </td>
+            <td class="mono tabular">{{ log.metric_value }} {{ log.unit }}</td>
+            <td>
+              {% if log.compliance_status == "Compliant" %}
+                <span class="badge badge-ok">Compliant</span>
+              {% else %}
+                <span class="badge badge-danger">{{ log.compliance_status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Catat Pengukuran Lingkungan</h2>
+      <form method="post" action="/ohs/environment">
+        <div class="field">
+          <label for="category">Kategori</label>
+          <select id="category" name="category">
+            <option value="B3 Waste">Limbah B3 (Hazardous Waste)</option>
+            <option value="Water pH">Kualitas Air / pH</option>
+            <option value="Noise dB">Kebisingan (Noise dB)</option>
+            <option value="Energy/Genset">Konsumsi Energi / Genset</option>
+            <option value="Spill">Chemical / Oil Spill</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="location">Lokasi sampling / TPS</label>
+          <input id="location" name="location" type="text" class="input" required placeholder="Contoh: Settling Pond Outlet 2" />
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+          <div class="field">
+            <label for="metric_value">Nilai ukur</label>
+            <input id="metric_value" name="metric_value" type="text" class="input mono tabular" required placeholder="Contoh: 7.2" />
+          </div>
+          <div class="field">
+            <label for="unit">Satuan</label>
+            <input id="unit" name="unit" type="text" class="input" placeholder="pH / dBA / kg / kWh" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="compliance_status">Status baku mutu</label>
+          <select id="compliance_status" name="compliance_status">
+            <option value="Compliant">Compliant (Sesuai Baku Mutu)</option>
+            <option value="Exceeds Threshold">Exceeds Threshold (Melebihi Ambang)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="notes">Catatan</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="Kondisi cuaca atau tindak lanjut jika melebihi ambang"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Log Lingkungan</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

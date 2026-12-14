@@ -22,10 +22,15 @@ use zh_core::{
     password::{hash_password, verify_password, VerifyOutcome},
 };
 use zh_ohs::{
-    apply_permit_decision, compute_kpi, export_hazards_csv, export_permits_csv,
-    required_approval_level, ApprovePermitInput, CreateHazardInput, CreateIncidentInput,
-    CreateInspectionInput, CreatePermitInput, FiveWhyRca, HazardRecord, IncidentRecord,
-    InspectionRecord, PermitRecord, SaveRcaInput,
+    apply_permit_decision, compute_kpi,
+    extended::{
+        compute_risk_rating, CreateEmergencyInput, CreateEnvLogInput, CreateRiskInput,
+        CreateSafetyMomentInput, EmergencyDrillRecord, EnvLogRecord, RiskRegisterRecord,
+        SafetyMomentRecord,
+    },
+    export_hazards_csv, export_permits_csv, required_approval_level, ApprovePermitInput,
+    CreateHazardInput, CreateIncidentInput, CreateInspectionInput, CreatePermitInput, FiveWhyRca,
+    HazardRecord, IncidentRecord, InspectionRecord, PermitRecord, SaveRcaInput,
 };
 use zh_sso::{
     extract_session_from_cookie_header,
@@ -54,6 +59,10 @@ struct AppState {
     demo_permits: Arc<RwLock<Vec<PermitRecord>>>,
     demo_inspections: Arc<RwLock<Vec<InspectionRecord>>>,
     demo_incidents: Arc<RwLock<Vec<IncidentRecord>>>,
+    demo_risks: Arc<RwLock<Vec<RiskRegisterRecord>>>,
+    demo_drills: Arc<RwLock<Vec<EmergencyDrillRecord>>>,
+    demo_env_logs: Arc<RwLock<Vec<EnvLogRecord>>>,
+    demo_moments: Arc<RwLock<Vec<SafetyMomentRecord>>>,
     demo_admin_hash: String,
 }
 
@@ -114,6 +123,42 @@ struct OhsIncidentsTemplate {
     license_badge: String,
     is_read_only: bool,
     incidents: Vec<IncidentRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_risk_register.html")]
+struct OhsRiskRegisterTemplate {
+    app_name: String,
+    client_name: String,
+    is_read_only: bool,
+    risks: Vec<RiskRegisterRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_emergency.html")]
+struct OhsEmergencyTemplate {
+    app_name: String,
+    client_name: String,
+    is_read_only: bool,
+    drills: Vec<EmergencyDrillRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_environment.html")]
+struct OhsEnvironmentTemplate {
+    app_name: String,
+    client_name: String,
+    is_read_only: bool,
+    logs: Vec<EnvLogRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_safety_moment.html")]
+struct OhsSafetyMomentTemplate {
+    app_name: String,
+    client_name: String,
+    is_read_only: bool,
+    moments: Vec<SafetyMomentRecord>,
 }
 
 #[derive(Template)]
@@ -981,6 +1026,281 @@ async fn ohs_incident_save_rca(
     Redirect::to("/ohs/incidents").into_response()
 }
 
+async fn ohs_risk_register_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let risks = if let Some(pool) = &state.db {
+        zh_ohs::extended::list_risks(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_risks.read().await.clone()
+    };
+    render_html(OhsRiskRegisterTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        is_read_only,
+        risks,
+    })
+}
+
+async fn ohs_risk_register_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateRiskInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if !input.activity_or_job.trim().is_empty() && !input.hazard_description.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            if let Err(e) =
+                zh_ohs::extended::insert_risk(pool, state.tenant_id, &session.full_name, &input)
+                    .await
+            {
+                warn!("Failed to insert risk register into PostgreSQL: {e}");
+            }
+        } else {
+            let mut list = state.demo_risks.write().await;
+            let seq = list.len() + 1;
+            let (score, rating) = compute_risk_rating(input.likelihood, input.severity);
+            list.insert(
+                0,
+                RiskRegisterRecord {
+                    id: Uuid::new_v4(),
+                    risk_code: format!("RSK-2026-{seq:04}"),
+                    methodology: input.methodology.trim().to_string(),
+                    activity_or_job: input.activity_or_job.trim().to_string(),
+                    hazard_description: input.hazard_description.trim().to_string(),
+                    location: input.location.trim().to_string(),
+                    likelihood: input.likelihood.clamp(1, 5),
+                    severity: input.severity.clamp(1, 5),
+                    risk_score: score,
+                    risk_rating: rating.to_string(),
+                    existing_controls: input.existing_controls.unwrap_or_default().trim().to_string(),
+                    owner_name: session.full_name,
+                    status: "Active".into(),
+                    created_at: Utc::now(),
+                },
+            );
+        }
+    }
+    Redirect::to("/ohs/risk-register").into_response()
+}
+
+async fn ohs_emergency_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let drills = if let Some(pool) = &state.db {
+        zh_ohs::extended::list_drills(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_drills.read().await.clone()
+    };
+    render_html(OhsEmergencyTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        is_read_only,
+        drills,
+    })
+}
+
+async fn ohs_emergency_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateEmergencyInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if !input.location.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            if let Err(e) =
+                zh_ohs::extended::insert_drill(pool, state.tenant_id, &session.full_name, &input)
+                    .await
+            {
+                warn!("Failed to insert emergency drill into PostgreSQL: {e}");
+            }
+        } else {
+            let mut list = state.demo_drills.write().await;
+            let seq = list.len() + 1;
+            list.insert(
+                0,
+                EmergencyDrillRecord {
+                    id: Uuid::new_v4(),
+                    drill_code: format!("ERP-2026-{seq:04}"),
+                    scenario_type: input.scenario_type.trim().to_string(),
+                    location: input.location.trim().to_string(),
+                    coordinator_name: session.full_name,
+                    participants_count: input.participants_count.unwrap_or(0).max(0),
+                    evacuation_minutes: input.evacuation_minutes,
+                    status: input.status.trim().to_string(),
+                    evaluation_notes: input.evaluation_notes.unwrap_or_default().trim().to_string(),
+                    scheduled_at: Utc::now(),
+                },
+            );
+        }
+    }
+    Redirect::to("/ohs/emergency").into_response()
+}
+
+async fn ohs_environment_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let logs = if let Some(pool) = &state.db {
+        zh_ohs::extended::list_env_logs(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_env_logs.read().await.clone()
+    };
+    render_html(OhsEnvironmentTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        is_read_only,
+        logs,
+    })
+}
+
+async fn ohs_environment_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateEnvLogInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if !input.location.trim().is_empty() && !input.metric_value.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            if let Err(e) =
+                zh_ohs::extended::insert_env_log(pool, state.tenant_id, &session.full_name, &input)
+                    .await
+            {
+                warn!("Failed to insert env log into PostgreSQL: {e}");
+            }
+        } else {
+            let mut list = state.demo_env_logs.write().await;
+            let seq = list.len() + 1;
+            list.insert(
+                0,
+                EnvLogRecord {
+                    id: Uuid::new_v4(),
+                    log_code: format!("ENV-2026-{seq:04}"),
+                    category: input.category.trim().to_string(),
+                    location: input.location.trim().to_string(),
+                    metric_value: input.metric_value.trim().to_string(),
+                    unit: input.unit.unwrap_or_default().trim().to_string(),
+                    compliance_status: input.compliance_status.trim().to_string(),
+                    recorded_by: session.full_name,
+                    notes: input.notes.unwrap_or_default().trim().to_string(),
+                    recorded_at: Utc::now(),
+                },
+            );
+        }
+    }
+    Redirect::to("/ohs/environment").into_response()
+}
+
+async fn ohs_safety_moment_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let moments = if let Some(pool) = &state.db {
+        zh_ohs::extended::list_safety_moments(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_moments.read().await.clone()
+    };
+    render_html(OhsSafetyMomentTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        is_read_only,
+        moments,
+    })
+}
+
+async fn ohs_safety_moment_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateSafetyMomentInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if !input.title.trim().is_empty() && !input.body.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            if let Err(e) = zh_ohs::extended::insert_safety_moment(
+                pool,
+                state.tenant_id,
+                &session.full_name,
+                &input,
+            )
+            .await
+            {
+                warn!("Failed to insert safety moment into PostgreSQL: {e}");
+            }
+        } else {
+            let mut list = state.demo_moments.write().await;
+            list.insert(
+                0,
+                SafetyMomentRecord {
+                    id: Uuid::new_v4(),
+                    title: input.title.trim().to_string(),
+                    category: input.category.trim().to_string(),
+                    body: input.body.trim().to_string(),
+                    author_name: session.full_name,
+                    likes_count: 0,
+                    created_at: Utc::now(),
+                },
+            );
+        }
+    }
+    Redirect::to("/ohs/safety-moment").into_response()
+}
+
+async fn ohs_safety_moment_like(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<Uuid>,
+) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if let Some(pool) = &state.db {
+        let _ = zh_ohs::extended::like_safety_moment(pool, state.tenant_id, id).await;
+    } else {
+        let mut list = state.demo_moments.write().await;
+        if let Some(m) = list.iter_mut().find(|item| item.id == id) {
+            m.likes_count += 1;
+        }
+    }
+    Redirect::to("/ohs/safety-moment").into_response()
+}
+
 async fn license_settings_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
     let Some(session) = require_session(&state, &headers) else {
         return Redirect::to("/login").into_response();
@@ -1203,6 +1523,10 @@ async fn main() {
         demo_permits: Arc::new(RwLock::new(Vec::new())),
         demo_inspections: Arc::new(RwLock::new(Vec::new())),
         demo_incidents: Arc::new(RwLock::new(Vec::new())),
+        demo_risks: Arc::new(RwLock::new(Vec::new())),
+        demo_drills: Arc::new(RwLock::new(Vec::new())),
+        demo_env_logs: Arc::new(RwLock::new(Vec::new())),
+        demo_moments: Arc::new(RwLock::new(Vec::new())),
         demo_admin_hash,
     };
 
@@ -1231,6 +1555,23 @@ async fn main() {
             get(ohs_incidents_get).post(ohs_incident_create),
         )
         .route("/ohs/incidents/{id}/rca", post(ohs_incident_save_rca))
+        .route(
+            "/ohs/risk-register",
+            get(ohs_risk_register_get).post(ohs_risk_register_create),
+        )
+        .route(
+            "/ohs/emergency",
+            get(ohs_emergency_get).post(ohs_emergency_create),
+        )
+        .route(
+            "/ohs/environment",
+            get(ohs_environment_get).post(ohs_environment_create),
+        )
+        .route(
+            "/ohs/safety-moment",
+            get(ohs_safety_moment_get).post(ohs_safety_moment_create),
+        )
+        .route("/ohs/safety-moment/{id}/like", post(ohs_safety_moment_like))
         .route(
             "/settings/license",
             get(license_settings_get).post(license_settings_post),

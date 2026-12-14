@@ -1,0 +1,115 @@
+{% extends "layouts/base.html" %}
+{% block title %}Emergency Preparedness &amp; Drills · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS Dashboard</a>
+    <a href="/ohs/permits" class="nav-link">PTW</a>
+    <a href="/ohs/inspections" class="nav-link">Inspections</a>
+    <a href="/ohs/incidents" class="nav-link">Incidents</a>
+    <a href="/ohs/risk-register" class="nav-link">Risk Register</a>
+    <a href="/ohs/emergency" class="nav-link active">Emergency</a>
+    <a href="/ohs/environment" class="nav-link">Environment</a>
+    <a href="/ohs/safety-moment" class="nav-link">Safety Moment</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+    EMERGENCY RESPONSE PLAN · DRILLS &amp; EVACUATION READINESS
+  </p>
+  <h1 style="font-size: 26px; font-weight: 800;">Kesiapsiagaan Darurat (Emergency)</h1>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div class="card" style="overflow-x: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h2 style="font-size: 17px; font-weight: 700;">Catatan Simulasi &amp; ERP</h2>
+        <span class="badge badge-neutral tabular">{{ drills.len() }} Total</span>
+      </div>
+      {% if drills.is_empty() %}
+      <p style="color: var(--muted); padding: 16px 0;">Belum ada catatan simulasi tanggap darurat.</p>
+      {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Skenario &amp; Lokasi</th>
+            <th>Peserta</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in drills %}
+          <tr>
+            <td class="mono">{{ d.drill_code }}</td>
+            <td>
+              <div style="font-weight: 600;">{{ d.scenario_type }}</div>
+              <div style="font-size: 12px; color: var(--muted);">{{ d.location }} · Koordinator: {{ d.coordinator_name }}</div>
+              {% if !d.evaluation_notes.is_empty() %}
+              <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">{{ d.evaluation_notes }}</div>
+              {% endif %}
+            </td>
+            <td class="tabular">{{ d.participants_count }} org</td>
+            <td>
+              {% if d.status == "Completed" %}
+                <span class="badge badge-ok">Completed</span>
+              {% else %}
+                <span class="badge badge-warn">{{ d.status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Catat Simulasi Darurat</h2>
+      <form method="post" action="/ohs/emergency">
+        <div class="field">
+          <label for="scenario_type">Jenis skenario</label>
+          <select id="scenario_type" name="scenario_type">
+            <option value="Fire Evacuation">Fire Evacuation</option>
+            <option value="Chemical Spill">Chemical Spill</option>
+            <option value="Earthquake">Earthquake</option>
+            <option value="Confined Space Rescue">Confined Space Rescue</option>
+            <option value="Medical Evacuation">Medical Evacuation</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="location">Lokasi</label>
+          <input id="location" name="location" type="text" class="input" required placeholder="Contoh: Assembly Point Utama" />
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+          <div class="field">
+            <label for="participants_count">Jumlah peserta</label>
+            <input id="participants_count" name="participants_count" type="number" min="0" value="45" class="input tabular" />
+          </div>
+          <div class="field">
+            <label for="evacuation_minutes">Waktu evakuasi (menit)</label>
+            <input id="evacuation_minutes" name="evacuation_minutes" type="number" min="0" value="4" class="input tabular" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="Completed">Completed</option>
+            <option value="Planned">Planned</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="evaluation_notes">Catatan evaluasi</label>
+          <textarea id="evaluation_notes" name="evaluation_notes" rows="2" placeholder="Evaluasi sirine, kecepatan evakuasi, dan kelengkapan tim P3K"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Catatan Drill</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

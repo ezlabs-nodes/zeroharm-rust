@@ -42,7 +42,7 @@
 ### Week 2 - Complete `zh-ohs` & Mobile REST API (Target: 2026-12-21 to 2026-12-27)
 - [x] Generate `docs/parity-manifests/ohs.md` covering all 21 sub-modules from `zeroharm/dashboard-k3`
 - [x] Migrate Permit-to-Work (`permit`), Inspection (`inspection`), and Incident + 5-Why RCA (`insiden`) with PostgreSQL RLS (`0003_ohs_ptw_inspection_incident.sql`) & CSV exports
-- [ ] Migrate Risk Register (`risk-register`), Emergency, Environment, and Safety Moment
+- [x] Migrate Risk Register (`risk-register`), Emergency, Environment, and Safety Moment with PostgreSQL RLS (`0004_ohs_risk_emergency_env_moment.sql`)
 - [ ] Migrate Safety Calendar (`calendar`), Training, KPI/Indicator, Notifications, Threads, and AI Copilot
 - [ ] Migrate Users/RBAC & Settings + PDF and Excel/CSV report exports
 - [ ] Verify `/api/v1/ohs/*` JSON contracts match `zeroharm-mobile` (Flutter) 100%
