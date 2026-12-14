@@ -1,0 +1,58 @@
+/* SUMMIT Home Module CSS (Hero Slider, Calendar, 6 Pillars) */
+.summit-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+  gap: 24px;
+  align-items: center;
+}
+@media (max-width: 900px) { .summit-hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.summit-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  font-size: 12px;
+}
+.summit-cal-head {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 0;
+}
+.summit-cal-day {
+  padding: 6px 0;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.summit-cal-day.today {
+  background: var(--cobalt);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.summit-values-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  background: rgba(29, 99, 237, 0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+@media (max-width: 1080px) { .summit-values-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .summit-values-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.summit-val-item { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.summit-val-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--cobalt);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}

@@ -1,0 +1,136 @@
+/* SUMMIT Sign In Module CSS — Smooth Dual-Layer Day/Night Crossfade */
+.summit-login-page {
+  min-height: 100dvh;
+  background: var(--canvas-login);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  transition: background-color 240ms ease-out;
+}
+.summit-login-card {
+  width: 100%;
+  max-width: 980px;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 12px;
+  transition: background-color 240ms ease-out, border-color 240ms ease-out;
+}
+@media (max-width: 820px) {
+  .summit-login-card { grid-template-columns: minmax(0, 1fr); }
+  .summit-login-hero { min-height: 260px; }
+}
+.summit-login-hero {
+  position: relative;
+  min-height: 540px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0F172A;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  color: #FFFFFF;
+}
+.summit-login-hero img.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 240ms ease-out;
+}
+.summit-login-hero img.hero-bg-night {
+  opacity: 0;
+}
+:root[data-theme="dark"] .summit-login-hero img.hero-bg-night {
+  opacity: 1;
+}
+.summit-login-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.22) 55%, rgba(15, 23, 42, 0.86) 100%);
+  pointer-events: none;
+}
+.summit-hero-top, .summit-hero-bottom { position: relative; z-index: 2; }
+.summit-hero-top { display: flex; align-items: center; justify-content: space-between; }
+
+.hero-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.78);
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.theme-pill-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 180ms ease-out, color 180ms ease-out, transform 120ms ease-out;
+}
+.theme-pill-btn.active { background: #FFFFFF; color: #0F172A; }
+
+.hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.hero-tag {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F8FAFC;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.summit-login-form-panel {
+  padding: 36px 40px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 560px) { .summit-login-form-panel { padding: 24px 16px; } }
+.pw-wrap { position: relative; display: flex; align-items: center; }
+.pw-wrap .input { padding-right: 44px; }
+.pw-eye-btn {
+  position: absolute;
+  right: 4px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.sso-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.sso-divider::before, .sso-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.sso-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

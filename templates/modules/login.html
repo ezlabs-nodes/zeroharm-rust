@@ -1,11 +1,15 @@
 {% extends "layouts/base.html" %}
 {% block title %}SUMMIT Sign In · zeroharm.tech{% endblock %}
+{% block head_extra %}
+  <link rel="stylesheet" href="/static/css/modules/login.css?v=20261214c" />
+{% endblock %}
 {% block body %}
 <main class="summit-login-page">
   <section class="summit-login-card" aria-label="SUMMIT Sign In">
-    <!-- Left Photo Panel (1:1 SUMMIT Login) -->
+    <!-- Left Photo Panel (1:1 SUMMIT Login with smooth Day/Night crossfade) -->
     <div class="summit-login-hero">
-      <img id="login-hero-img" src="/static/img/login-hero-day.jpg" alt="ZeroHarm Industrial Operations Complex" class="hero-bg" />
+      <img src="/static/img/login-hero-day.jpg" alt="ZeroHarm Industrial Operations Day" class="hero-bg hero-bg-day" />
+      <img src="/static/img/login-hero-night.jpg" alt="ZeroHarm Industrial Operations Night" class="hero-bg hero-bg-night" />
 
       <div class="summit-hero-top">
         <div class="hero-brand-pill" style="padding: 8px 14px;">

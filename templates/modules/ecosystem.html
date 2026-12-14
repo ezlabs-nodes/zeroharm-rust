@@ -1,5 +1,9 @@
 {% extends "layouts/base.html" %}
 {% block title %}Ecosystem · {{ client_name }}{% endblock %}
+{% block head_extra %}
+  <link rel="stylesheet" href="/static/css/modules/ecosystem.css?v=20261214c" />
+  <script src="/static/js/modules/ecosystem.js?v=20261214c" defer></script>
+{% endblock %}
 {% block body %}
 <header class="topbar">
   <div>
@@ -22,11 +26,14 @@
 <main class="container" style="max-width: 1180px; padding-top: 28px;">
   <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <span class="pill-tab active">All Systems (12)</span>
-      <span class="pill-tab">Core Ecosystem (8)</span>
-      <span class="pill-tab">Inventory &amp; Material</span>
+      <button type="button" class="pill-tab eco-tab active" onclick="zhFilterEcosystem('all', this)">All Systems (12)</button>
+      <button type="button" class="pill-tab eco-tab" onclick="zhFilterEcosystem('core', this)">Core Ecosystem (8)</button>
+      <button type="button" class="pill-tab eco-tab" onclick="zhFilterEcosystem('inventory', this)">Inventory &amp; Material (4)</button>
     </div>
-    <span style="font-size: 12.5px; color: var(--muted);">Showing 12 systems</span>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <input id="eco-search" type="search" class="input" style="min-height: 36px; width: 220px;" placeholder="Search systems..." oninput="zhFilterEcosystem('all', null)" />
+      <span id="eco-count" style="font-size: 12.5px; color: var(--muted);">Showing 12 systems</span>
+    </div>
   </div>
 
   <!-- 1:1 Warm Neutral Container with 12 Crisp White System Cards -->

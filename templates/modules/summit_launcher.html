@@ -1,11 +1,14 @@
 {% extends "layouts/base.html" %}
 {% block title %}SUMMIT · {{ client_name }}{% endblock %}
+{% block head_extra %}
+  <link rel="stylesheet" href="/static/css/modules/summit.css?v=20261214c" />
+{% endblock %}
 {% block body %}
 <div class="app-shell">
   <!-- Slim Left Icon Rail (1:1 SUMMIT) -->
   <aside class="icon-rail" aria-label="SUMMIT Sidebar">
     <a href="/summit" class="rail-logo" title="SUMMIT">
-      <img src="/static/img/zeroharm-mark.svg" alt="ZeroHarm" width="20" height="20" style="filter: invert(1);" />
+      <img src="/static/img/zeroharm-favicon.svg" alt="zeroharm.tech" width="34" height="34" />
     </a>
     <a href="/summit" class="rail-btn active" title="SUMMIT Home">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
@@ -17,7 +20,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
     </a>
     <a href="/settings/license" class="rail-btn" title="License & Modules">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09"/></svg>
     </a>
     <div class="rail-spacer"></div>
     <form method="post" action="/logout" style="margin: 0;">
@@ -39,6 +42,7 @@
       </nav>
       <div class="nav-links">
         <button type="button" class="btn btn-secondary" onclick="zhToggleTheme()" style="min-height: 38px; padding: 0 12px;" title="Toggle Light / Dark Mode">Light / Dark</button>
+        <a href="/ohs/notifications" class="nav-link">Publish</a>
         <a href="/ops" class="nav-link">IT Help Desk</a>
         <a href="/settings/license" class="badge badge-ok mono" style="text-decoration: none;">{{ license_badge }}</a>
         <form method="post" action="/logout" style="margin: 0;">
@@ -49,20 +53,23 @@
 
     <main class="container">
       <!-- Hero Split Card (1:1 SUMMIT Home) -->
-      <section class="card" style="padding: 24px; margin-bottom: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 24px; align-items: center;">
+      <section class="card summit-hero-grid" style="padding: 24px; margin-bottom: 18px;">
         <div>
           <div style="font-size: 12.5px; color: var(--muted); margin-bottom: 8px;">{{ today_label }}</div>
           <h1 style="font-size: 30px; font-weight: 800; color: var(--ink);">Selamat Datang, {{ user_name }}.</h1>
           <p style="font-size: 13.5px; color: var(--muted); margin-top: 10px; max-width: 48ch;">
-            Portal internal {{ client_name }} untuk informasi proyek, jadwal kegiatan, keselamatan kerja, dan pengumuman resmi seluruh divisi.
+            Portal internal zeroharm.tech untuk informasi proyek, jadwal kegiatan, dan pengumuman resmi seluruh divisi.
           </p>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;">
+          <div style="font-size: 12px; color: var(--muted); margin-top: 14px;">
+            zeroharm.tech · Refractory, Insulation, Painting &amp; Scaffolding
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
             <a href="/ecosystem" class="btn btn-dark">Buka Ecosystem (12 Sistem)</a>
             <a href="/ohs" class="btn btn-secondary">Safety Management (OHS)</a>
           </div>
         </div>
-        <div style="position: relative; border-radius: 14px; overflow: hidden; min-height: 240px; background: #0F172A;">
-          <img src="/static/img/summit-hero.jpg" alt="Industrial Facility Operations" style="width: 100%; height: 260px; object-fit: cover; display: block;" />
+        <div style="position: relative; border-radius: 14px; overflow: hidden; min-height: 250px; background: #0F172A;">
+          <img src="/static/img/summit-hero.jpg" alt="Industrial Engineering Operations" style="width: 100%; height: 265px; object-fit: cover; display: block;" />
           <div style="position: absolute; left: 14px; bottom: 14px; background: rgba(255, 255, 255, 0.94); color: #0F172A; padding: 10px 14px; border-radius: 10px; max-width: 340px;">
             <div style="font-size: 13px; font-weight: 800;">zeroharm.tech · Industrial Engineering Excellence</div>
             <div style="font-size: 11.5px; color: #475569;">Integrated HSE, HRMS, CSMS, ISO Audit &amp; Operations Platform</div>
@@ -70,20 +77,30 @@
         </div>
       </section>
 
-      <!-- Bottom 2-Column Section: Upcoming Events & Announcements -->
+      <!-- Middle 2-Column Section: Upcoming Events + Calendar & Announcements -->
       <section class="grid-2">
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
             <div class="mono" style="font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.05em;">UPCOMING EVENTS</div>
             <a href="/ohs/calendar" style="font-size: 12.5px; font-weight: 600; color: var(--cobalt); text-decoration: none;">+ Update Acara</a>
           </div>
-          <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start;">
+            <div>
+              <div style="font-weight: 700; font-size: 13px; margin-bottom: 8px;">Desember 2026</div>
+              <div class="summit-cal-grid">
+                <div class="summit-cal-head">Min</div><div class="summit-cal-head">Sen</div><div class="summit-cal-head">Sel</div><div class="summit-cal-head">Rab</div><div class="summit-cal-head">Kam</div><div class="summit-cal-head">Jum</div><div class="summit-cal-head">Sab</div>
+                <div class="summit-cal-day" style="color: var(--muted);">29</div><div class="summit-cal-day" style="color: var(--muted);">30</div><div class="summit-cal-day">1</div><div class="summit-cal-day">2</div><div class="summit-cal-day">3</div><div class="summit-cal-day">4</div><div class="summit-cal-day">5</div>
+                <div class="summit-cal-day">6</div><div class="summit-cal-day">7</div><div class="summit-cal-day">8</div><div class="summit-cal-day">9</div><div class="summit-cal-day">10</div><div class="summit-cal-day">11</div><div class="summit-cal-day">12</div>
+                <div class="summit-cal-day">13</div><div class="summit-cal-day today">14</div><div class="summit-cal-day">15</div><div class="summit-cal-day">16</div><div class="summit-cal-day">17</div><div class="summit-cal-day">18</div><div class="summit-cal-day">19</div>
+                <div class="summit-cal-day">20</div><div class="summit-cal-day">21</div><div class="summit-cal-day">22</div><div class="summit-cal-day">23</div><div class="summit-cal-day">24</div><div class="summit-cal-day">25</div><div class="summit-cal-day">26</div>
+                <div class="summit-cal-day">27</div><div class="summit-cal-day">28</div><div class="summit-cal-day">29</div><div class="summit-cal-day">30</div><div class="summit-cal-day">31</div>
+              </div>
+            </div>
             <div class="card" style="background: var(--canvas); padding: 14px;">
               <div class="mono" style="font-size: 11px; color: var(--cobalt); font-weight: 700;">COMPLIANCE AUDIT · 08:30 - 16:00 WITA</div>
               <div style="font-weight: 700; margin-top: 4px;">ISO 45001:2018 Surveillance Audit</div>
-              <div style="font-size: 12.5px; color: var(--muted); margin-top: 4px;">Audit internal dan verifikasi kesiapan keselamatan kerja seluruh area operasional.</div>
+              <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">Audit internal dan verifikasi kesiapan keselamatan kerja seluruh area operasional.</div>
             </div>
-            <a href="/ohs/calendar" class="btn btn-secondary" style="width: 100%;">Buka Kalender Keselamatan</a>
           </div>
         </div>
 
@@ -96,19 +113,29 @@
             <div class="card" style="padding: 14px;">
               <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
                 <span class="badge badge-neutral" style="color: var(--cobalt);">IT &amp; Digital</span>
-                <strong style="font-size: 13.5px;">Portal Terpadu ZeroHarm Enterprise Suite (Rust) Aktif</strong>
+                <strong style="font-size: 13.5px;">Selamat Datang di Portal IT Desk HSE Management System</strong>
               </div>
-              <p style="font-size: 12.5px; color: var(--muted);">Seluruh modul OHS, HRMS, CSMS, Document Center, Audit, dan IT Service Desk terintegrasi dalam satu SSO terpusat.</p>
+              <p style="font-size: 12.5px; color: var(--muted);">Seluruh pelaporan kendala teknis, peminjaman aset IT, dan pengajuan akun terpusat di Portal IT Desk.</p>
             </div>
             <div class="card" style="padding: 14px;">
               <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
                 <span class="badge badge-ok">Operasional</span>
-                <strong style="font-size: 13.5px;">Status Lisensi Enterprise: {{ license_badge }}</strong>
+                <strong style="font-size: 13.5px;">Lisensi Enterprise Aktif: {{ license_badge }}</strong>
               </div>
-              <p style="font-size: 12.5px; color: var(--muted);">Verifikasi kriptografi Ed25519 aktif. Kelola modul aktif kapan saja melalui <a href="/settings/license" style="color: var(--cobalt);">License Settings</a>.</p>
+              <p style="font-size: 12.5px; color: var(--muted);">Platform terpadu untuk pengelolaan K3, HRIS, CSMS, ISO Document Center, dan Audit kini aktif melayani seluruh entitas operasional.</p>
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- 6-Pillar SUMMIT Values Strip (1:1 summit.zeroharm.localhost) -->
+      <section class="summit-values-strip" aria-label="SUMMIT Core Values">
+        <div class="summit-val-item"><span class="summit-val-badge">S</span><div><div style="font-weight: 700; font-size: 12.5px;">Sinergi</div><div style="font-size: 11px; color: var(--muted);">Kolaborasi lintas divisi</div></div></div>
+        <div class="summit-val-item"><span class="summit-val-badge">U</span><div><div style="font-weight: 700; font-size: 12.5px;">Unggul</div><div style="font-size: 11px; color: var(--muted);">Standar kualitas tinggi</div></div></div>
+        <div class="summit-val-item"><span class="summit-val-badge">M</span><div><div style="font-weight: 700; font-size: 12.5px;">Modern</div><div style="font-size: 11px; color: var(--muted);">Teknologi terdepan</div></div></div>
+        <div class="summit-val-item"><span class="summit-val-badge">M</span><div><div style="font-weight: 700; font-size: 12.5px;">Maju</div><div style="font-size: 11px; color: var(--muted);">Selalu bergerak ke depan</div></div></div>
+        <div class="summit-val-item"><span class="summit-val-badge">I</span><div><div style="font-weight: 700; font-size: 12.5px;">Inovasi</div><div style="font-size: 11px; color: var(--muted);">Terus menciptakan solusi</div></div></div>
+        <div class="summit-val-item"><span class="summit-val-badge">T</span><div><div style="font-weight: 700; font-size: 12.5px;">Teknologi</div><div style="font-size: 11px; color: var(--muted);">Digitalisasi ekosistem</div></div></div>
       </section>
     </main>
   </div>

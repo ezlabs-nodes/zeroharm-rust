@@ -3,12 +3,6 @@
     document.documentElement.setAttribute("data-theme", theme);
     try { localStorage.setItem("zh_theme", theme); } catch (_) {}
 
-    var hero = document.getElementById("login-hero-img");
-    if (hero) {
-      hero.src = theme === "dark"
-        ? "/static/img/login-hero-night.jpg"
-        : "/static/img/login-hero-day.jpg";
-    }
     var btnDark = document.getElementById("theme-btn-dark");
     var btnLight = document.getElementById("theme-btn-light");
     if (btnDark && btnLight) {
