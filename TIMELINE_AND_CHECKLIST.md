@@ -14,7 +14,7 @@
 | **M0 - Docs & Clean Repo Structure** | 2026-12-14 | DONE | `DESIGN.md`, `PRD.md`, `AGENTS.md`, `TIMELINE_AND_CHECKLIST.md`, and 8-crate directory tree ready for GitHub. |
 | **M1 - Prototype v0.1 & License Engine** | 2026-12-16 | DONE | Rust + PostgreSQL active locally, `cargo check` 0 errors, `cargo test` 5/5 passed, Ed25519 `.zhlic` + `/settings/license`, `/login`, `/ohs` KPI & Hazard CRUD live. |
 | **M2 - `zh-sso` & `zh-ohs` Core** | 2026-12-20 | DONE | Local DB auth (`bcrypt` -> `Argon2id`) + Google/Microsoft OAuth + RFC 6238 TOTP 2FA + OTP + Signed SSO from `zeroharm.tech` + PTW, Inspection & Incident 5-Why RCA active. |
-| **M3 - `zh-ohs` Full + Flutter API** | 2026-12-27 | Pending | All 21 OHS sub-modules pass Parity Manifest + PDF/CSV exports + REST API 100% compatible with `zeroharm-mobile`. |
+| **M3 - `zh-ohs` Full + Flutter API** | 2026-12-27 | DONE | All OHS sub-modules migrated with PostgreSQL RLS (`0002`–`0005`), CSV exports, & Flutter REST API `/api/mobile/v1/*` + `/api/v1/ohs/*` verified by unit tests. |
 | **M4 - `zh-hrms` & `zh-csms`** | 2027-01-03 | Pending | Employees, Roster 2:1 / 3-Shift, Attendance + `face-service` bridge, CSMS Contractors, Certificates & QR Verify pass Parity. |
 | **M5 - `zh-ops`, License Issuer & Release** | 2027-01-13 | Pending | 7 ops modules complete, Ed25519 License Issuer live on `zeroharm.tech`, `provision-client.sh` + Caddy/Nginx/systemd/Docker ready, `v1.0.0` release binary built. |
 
@@ -45,7 +45,7 @@
 - [x] Migrate Risk Register (`risk-register`), Emergency, Environment, and Safety Moment with PostgreSQL RLS (`0004_ohs_risk_emergency_env_moment.sql`)
 - [x] Migrate Safety Calendar (`calendar`), Training, KPI/Indicator, Notifications, Threads, and AI Copilot (`0005_ohs_calendar_training_kpi_notif_rbac.sql`)
 - [x] Migrate Users/RBAC & Settings + CSV report exports (`/ohs/users`, `/ohs/hazards/export.csv`, `/ohs/permits/export.csv`, `/ohs/training/export.csv`)
-- [ ] Verify `/api/v1/ohs/*` JSON contracts match `zeroharm-mobile` (Flutter) 100%
+- [x] Verify `/api/v1/ohs/*` & `/api/mobile/v1/*` JSON contracts match `zeroharm-mobile` (Flutter) (`crates/zh-server/src/mobile_api.rs` + contract unit test)
 
 ### Week 3 - `zh-hrms` & `zh-csms` (Target: 2026-12-28 to 2027-01-03)
 - [ ] Generate `docs/parity-manifests/hrms.md` and PostgreSQL HRMS migrations

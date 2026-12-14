@@ -1,3 +1,5 @@
+mod mobile_api;
+
 use askama::Template;
 use axum::{
     extract::{Path, Query, State},
@@ -56,27 +58,27 @@ struct ActiveLicenseState {
 }
 
 #[derive(Clone)]
-struct AppState {
-    config: AppConfig,
-    db: Option<PgPool>,
-    tenant_id: Uuid,
+pub(crate) struct AppState {
+    pub(crate) config: AppConfig,
+    pub(crate) db: Option<PgPool>,
+    pub(crate) tenant_id: Uuid,
     license: Arc<RwLock<ActiveLicenseState>>,
     /// Prototype fallback store used only when DATABASE_URL is not yet configured locally.
-    demo_hazards: Arc<RwLock<Vec<HazardRecord>>>,
-    demo_permits: Arc<RwLock<Vec<PermitRecord>>>,
-    demo_inspections: Arc<RwLock<Vec<InspectionRecord>>>,
-    demo_incidents: Arc<RwLock<Vec<IncidentRecord>>>,
+    pub(crate) demo_hazards: Arc<RwLock<Vec<HazardRecord>>>,
+    pub(crate) demo_permits: Arc<RwLock<Vec<PermitRecord>>>,
+    pub(crate) demo_inspections: Arc<RwLock<Vec<InspectionRecord>>>,
+    pub(crate) demo_incidents: Arc<RwLock<Vec<IncidentRecord>>>,
     demo_risks: Arc<RwLock<Vec<RiskRegisterRecord>>>,
     demo_drills: Arc<RwLock<Vec<EmergencyDrillRecord>>>,
     demo_env_logs: Arc<RwLock<Vec<EnvLogRecord>>>,
     demo_moments: Arc<RwLock<Vec<SafetyMomentRecord>>>,
     demo_calendar: Arc<RwLock<Vec<CalendarTaskRecord>>>,
-    demo_trainings: Arc<RwLock<Vec<TrainingRecord>>>,
+    pub(crate) demo_trainings: Arc<RwLock<Vec<TrainingRecord>>>,
     demo_indicators: Arc<RwLock<Vec<KpiIndicatorRecord>>>,
     demo_notifications: Arc<RwLock<Vec<NotificationRecord>>>,
     demo_users: Arc<RwLock<Vec<UserDirectoryRecord>>>,
     demo_copilot: Arc<RwLock<Vec<CopilotLogRecord>>>,
-    demo_admin_hash: String,
+    pub(crate) demo_admin_hash: String,
 }
 
 #[derive(Template)]
@@ -2146,6 +2148,7 @@ async fn main() {
         )
         .route("/api/v1/health", get(api_health))
         .route("/api/v1/ohs/summary", get(api_ohs_summary))
+        .merge(mobile_api::router())
         .nest_service("/static", ServeDir::new("static"))
         .layer(CompressionLayer::new())
         .layer(SetResponseHeaderLayer::overriding(
