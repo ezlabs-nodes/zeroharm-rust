@@ -2751,7 +2751,12 @@ dependencies = [
 name = "zh-ops"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
+ "chrono",
  "serde",
+ "sqlx",
+ "uuid",
+ "zh-db",
 ]
 
 [[package]]

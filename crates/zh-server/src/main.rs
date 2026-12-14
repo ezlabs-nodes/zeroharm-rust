@@ -1,5 +1,6 @@
 mod hrms_csms_routes;
 mod mobile_api;
+mod ops_routes;
 
 use askama::Template;
 use axum::{
@@ -85,6 +86,13 @@ pub(crate) struct AppState {
     pub(crate) demo_contractors: Arc<RwLock<Vec<zh_csms::ContractorRecord>>>,
     pub(crate) demo_certificates: Arc<RwLock<Vec<zh_csms::CsmsCertificateRecord>>>,
     pub(crate) demo_safety_plans: Arc<RwLock<Vec<zh_csms::SafetyPlanRecord>>>,
+    pub(crate) demo_audits: Arc<RwLock<Vec<zh_ops::IsoAuditRecord>>>,
+    pub(crate) demo_documents: Arc<RwLock<Vec<zh_ops::IsoDocumentRecord>>>,
+    pub(crate) demo_tickets: Arc<RwLock<Vec<zh_ops::ItTicketRecord>>>,
+    pub(crate) demo_projects: Arc<RwLock<Vec<zh_ops::ProjectRecord>>>,
+    pub(crate) demo_fleet: Arc<RwLock<Vec<zh_ops::FleetLogRecord>>>,
+    pub(crate) demo_warehouse: Arc<RwLock<Vec<zh_ops::WarehouseItemRecord>>>,
+    pub(crate) demo_courses: Arc<RwLock<Vec<zh_ops::LmsCourseRecord>>>,
     pub(crate) demo_admin_hash: String,
 }
 
@@ -2086,6 +2094,13 @@ async fn main() {
         demo_contractors: Arc::new(RwLock::new(Vec::new())),
         demo_certificates: Arc::new(RwLock::new(Vec::new())),
         demo_safety_plans: Arc::new(RwLock::new(Vec::new())),
+        demo_audits: Arc::new(RwLock::new(Vec::new())),
+        demo_documents: Arc::new(RwLock::new(Vec::new())),
+        demo_tickets: Arc::new(RwLock::new(Vec::new())),
+        demo_projects: Arc::new(RwLock::new(Vec::new())),
+        demo_fleet: Arc::new(RwLock::new(Vec::new())),
+        demo_warehouse: Arc::new(RwLock::new(Vec::new())),
+        demo_courses: Arc::new(RwLock::new(Vec::new())),
         demo_admin_hash,
     };
 
@@ -2166,6 +2181,7 @@ async fn main() {
         .route("/api/v1/ohs/summary", get(api_ohs_summary))
         .merge(mobile_api::router())
         .merge(hrms_csms_routes::router())
+        .merge(ops_routes::router())
         .nest_service("/static", ServeDir::new("static"))
         .layer(CompressionLayer::new())
         .layer(SetResponseHeaderLayer::overriding(

@@ -1,0 +1,52 @@
+{% extends "layouts/base.html" %}
+{% block title %}SUMMIT Enterprise Launcher · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/summit" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/summit" class="nav-link active">SUMMIT Hub</a>
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/hrms" class="nav-link">HRMS</a>
+    <a href="/csms" class="nav-link">CSMS</a>
+    <a href="/ops" class="nav-link">Operations Suite</a>
+    <a href="/settings/security" class="nav-link">Security</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+    ZEROHARM ENTERPRISE SUITE · SUMMIT UNIFIED LAUNCHER
+  </p>
+  <h1 style="font-size: 26px; font-weight: 800;">Pusat Aplikasi Enterprise</h1>
+  <p style="color: var(--muted); margin-top: 6px; max-width: 65ch;">
+    Pilih modul operasional yang aktif untuk tenant <strong>{{ client_name }}</strong>. Status lisensi saat ini: <span class="badge badge-neutral mono">{{ license_badge }}</span>
+  </p>
+
+  <section class="kpi-grid" style="margin-top: 24px;">
+    <a href="/ohs" class="card" style="text-decoration: none; color: inherit;">
+      <div class="mono" style="font-size: 11.5px; color: var(--cobalt); font-weight: 700;">ZH-OHS</div>
+      <h2 style="font-size: 18px; font-weight: 800; margin-top: 6px;">Occupational Health &amp; Safety</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 8px;">Dashboard TRIR, Hazard, PTW 1-4 Level, Inspection, Incident 5-Why RCA, Risk Register, Emergency, Environment, Training.</p>
+    </a>
+    <a href="/hrms" class="card" style="text-decoration: none; color: inherit;">
+      <div class="mono" style="font-size: 11.5px; color: var(--cobalt); font-weight: 700;">ZH-HRMS</div>
+      <h2 style="font-size: 18px; font-weight: 800; margin-top: 6px;">Human Resource Management</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 8px;">Master Karyawan, Roster 2:1 / 3-Shift, Absensi &amp; bridge Face Recognition.</p>
+    </a>
+    <a href="/csms" class="card" style="text-decoration: none; color: inherit;">
+      <div class="mono" style="font-size: 11.5px; color: var(--cobalt); font-weight: 700;">ZH-CSMS</div>
+      <h2 style="font-size: 18px; font-weight: 800; margin-top: 6px;">Contractor Safety Management</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 8px;">Pra-Kualifikasi Kontraktor, Sertifikat &amp; Verifikasi QR Publik, Safety Plan, ML Risk Bridge.</p>
+    </a>
+    <a href="/ops" class="card" style="text-decoration: none; color: inherit;">
+      <div class="mono" style="font-size: 11.5px; color: var(--cobalt); font-weight: 700;">ZH-OPS</div>
+      <h2 style="font-size: 18px; font-weight: 800; margin-top: 6px;">Enterprise Operations Suite</h2>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 8px;">ISO Audit, Document Center, IT Service Desk, Project Control, Logistic &amp; Fleet, PPE Warehouse, HSE LMS.</p>
+    </a>
+  </section>
+</main>
+{% endblock %}

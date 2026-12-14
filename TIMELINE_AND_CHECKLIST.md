@@ -55,8 +55,8 @@
 - [x] Verify `/api/v1/hrms/*` and `/api/v1/csms/*` JSON contracts for Flutter
 
 ### Week 4 - `zh-ops`, License Issuer, Linux Provisioning & Release (Target: 2027-01-04 to 2027-01-13)
-- [ ] Migrate `zh-ops` Part 1: ISO Audit (`audit`), ISO Document Center (`document_center` on PostgreSQL), and IT Service Desk (`it_desk`)
-- [ ] Migrate `zh-ops` Part 2: Project Control (`project_control`), Logistic & Fleet (`logistic`), Material & PPE (`material_control`), and HSE E-Learning LMS (`e-learning`)
+- [x] Migrate `zh-ops` Part 1: ISO Audit (`audit`), ISO Document Center (`document_center` on PostgreSQL), and IT Service Desk (`it_desk`) (`0008_ops_suite.sql` with RLS)
+- [x] Migrate `zh-ops` Part 2: Project Control (`project_control`), Logistic & Fleet (`logistic`), Material & PPE (`material_control`), HSE E-Learning LMS (`e-learning`), & SUMMIT Launcher (`/summit`)
 - [ ] Add **Ed25519 License Generator & Revoke** panel in `zeroharm.tech/zh-ops-9x7k/console` + client license tracker in `/portal`
 - [x] Create Linux deployment kit templates: `scripts/provision-client.sh`, `Caddyfile.template`, `nginx-client.conf.template`, `zh-client.service` (`systemd`), plus optional `Dockerfile` & `docker-compose.yml` (pending live VPS test)
 - [ ] Run side-by-side 100% Feature Parity QA + OWASP / PostgreSQL RLS security audit

@@ -1,0 +1,264 @@
+{% extends "layouts/base.html" %}
+{% block title %}Enterprise Operations Suite (zh-ops) · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/summit" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/summit" class="nav-link">SUMMIT</a>
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/hrms" class="nav-link">HRMS</a>
+    <a href="/csms" class="nav-link">CSMS</a>
+    <a href="/ops" class="nav-link active">Operations Suite</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+    ZH-OPS · ISO AUDIT, DOCUMENT CENTER, IT DESK, PROJECT CONTROL, FLEET, WAREHOUSE &amp; LMS
+  </p>
+  <h1 style="font-size: 26px; font-weight: 800;">Enterprise Operations &amp; Governance</h1>
+
+  <section class="kpi-grid">
+    <article class="card"><div class="kpi-label">ISO Audits</div><div class="kpi-value tabular">{{ audits.len() }}</div></article>
+    <article class="card"><div class="kpi-label">ISO Documents</div><div class="kpi-value tabular">{{ documents.len() }}</div></article>
+    <article class="card"><div class="kpi-label">IT Service Tickets</div><div class="kpi-value tabular">{{ tickets.len() }}</div></article>
+    <article class="card"><div class="kpi-label">Projects / Fleet / PPE / LMS</div><div class="kpi-value tabular">{{ projects.len() + fleet.len() + warehouse.len() + courses.len() }}</div></article>
+  </section>
+
+  <!-- PART 1: ISO Audit, Document Center, IT Service Desk -->
+  <section class="workspace-grid" style="margin-bottom: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">1. ISO Audit &amp; NCR</h2>
+        {% if audits.is_empty() %}<p style="color: var(--muted);">Belum ada temuan audit ISO.</p>{% else %}
+        <table>
+          <thead><tr><th>Kode</th><th>Standar &amp; Area</th><th>Temuan</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for a in audits %}
+            <tr>
+              <td class="mono">{{ a.audit_code }}</td>
+              <td><strong>{{ a.standard_name }}</strong> · {{ a.area_audited }}<div style="font-size: 12px; color: var(--muted);">{{ a.summary }}</div></td>
+              <td><span class="badge badge-warn">{{ a.finding_type }}</span></td>
+              <td><span class="badge badge-neutral">{{ a.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">2. ISO Document Center</h2>
+        {% if documents.is_empty() %}<p style="color: var(--muted);">Belum ada dokumen terkendali.</p>{% else %}
+        <table>
+          <thead><tr><th>No. Dokumen</th><th>Judul &amp; Dept</th><th>Revisi</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for d in documents %}
+            <tr>
+              <td class="mono">{{ d.doc_number }}</td>
+              <td><strong>{{ d.title }}</strong><div style="font-size: 12px; color: var(--muted);">{{ d.doc_type }} · {{ d.owner_dept }}</div></td>
+              <td class="mono">{{ d.revision }}</td>
+              <td><span class="badge badge-ok">{{ d.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">3. IT Service Desk</h2>
+        {% if tickets.is_empty() %}<p style="color: var(--muted);">Belum ada tiket IT Service Desk.</p>{% else %}
+        <table>
+          <thead><tr><th>Tiket</th><th>Subjek &amp; Pemohon</th><th>Prioritas</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for t in tickets %}
+            <tr>
+              <td class="mono">{{ t.ticket_code }}</td>
+              <td><strong>{{ t.subject }}</strong><div style="font-size: 12px; color: var(--muted);">{{ t.category }} · {{ t.requester_name }}</div></td>
+              <td><span class="badge badge-warn">{{ t.priority }}</span></td>
+              <td><span class="badge badge-neutral">{{ t.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">4. Project Control</h2>
+        {% if projects.is_empty() %}<p style="color: var(--muted);">Belum ada proyek terdaftar.</p>{% else %}
+        <table>
+          <thead><tr><th>Kode</th><th>Proyek &amp; PM</th><th>Progress</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for p in projects %}
+            <tr>
+              <td class="mono">{{ p.project_code }}</td>
+              <td><strong>{{ p.project_name }}</strong><div style="font-size: 12px; color: var(--muted);">{{ p.site_location }} · PM: {{ p.project_manager }}</div></td>
+              <td class="mono tabular">{{ p.progress_pct }}%</td>
+              <td><span class="badge badge-ok">{{ p.health_status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">5. Logistic &amp; Fleet</h2>
+        {% if fleet.is_empty() %}<p style="color: var(--muted);">Belum ada log armada.</p>{% else %}
+        <table>
+          <thead><tr><th>Unit</th><th>Driver &amp; Rute</th><th>Odometer</th><th>Kesiapan</th></tr></thead>
+          <tbody>
+            {% for f in fleet %}
+            <tr>
+              <td class="mono">{{ f.unit_code }}</td>
+              <td><strong>{{ f.vehicle_type }}</strong> · {{ f.driver_name }}<div style="font-size: 12px; color: var(--muted);">{{ f.route_or_site }}</div></td>
+              <td class="mono tabular">{{ f.odometer_km }} km</td>
+              <td><span class="badge badge-ok">{{ f.readiness_status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">6. Material &amp; PPE Warehouse</h2>
+        {% if warehouse.is_empty() %}<p style="color: var(--muted);">Belum ada item gudang PPE / material.</p>{% else %}
+        <table>
+          <thead><tr><th>SKU</th><th>Item &amp; Lokasi</th><th>Stok</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for w in warehouse %}
+            <tr>
+              <td class="mono">{{ w.sku_code }}</td>
+              <td><strong>{{ w.item_name }}</strong><div style="font-size: 12px; color: var(--muted);">{{ w.category }} · {{ w.warehouse_location }}</div></td>
+              <td class="mono tabular">{{ w.stock_qty }} {{ w.unit }} (min {{ w.min_stock_qty }})</td>
+              <td>
+                {% if w.low_stock %}
+                  <span class="badge badge-danger">Low Stock</span>
+                {% else %}
+                  <span class="badge badge-ok">Sufficient</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 12px;">7. HSE E-Learning LMS</h2>
+        {% if courses.is_empty() %}<p style="color: var(--muted);">Belum ada modul kursus LMS.</p>{% else %}
+        <table>
+          <thead><tr><th>Kode</th><th>Judul Kursus</th><th>Durasi / Lulus</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for c in courses %}
+            <tr>
+              <td class="mono">{{ c.course_code }}</td>
+              <td><strong>{{ c.title }}</strong><div style="font-size: 12px; color: var(--muted);">{{ c.category }}</div></td>
+              <td class="mono tabular">{{ c.duration_minutes }}m · &ge;{{ c.pass_score }}%</td>
+              <td><span class="badge badge-ok">{{ c.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
+      <div class="card">
+        <h3 style="font-size: 15.5px; font-weight: 700; margin-bottom: 10px;">+ Catat ISO Audit</h3>
+        <form method="post" action="/ops/audit">
+          <div class="field"><label>Standar</label><input name="standard_name" type="text" class="input" value="ISO 45001:2018" required /></div>
+          <div class="field"><label>Area audit</label><input name="area_audited" type="text" class="input" required /></div>
+          <div class="field"><label>Kategori temuan</label><select name="finding_type"><option value="Minor NCR">Minor NCR</option><option value="Major NCR">Major NCR</option><option value="OFI">OFI</option><option value="Conforming">Conforming</option></select></div>
+          <div class="field"><label>Ringkasan</label><input name="summary" type="text" class="input" required /></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Audit</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 15.5px; font-weight: 700; margin-bottom: 10px;">+ Tambah Dokumen ISO</h3>
+        <form method="post" action="/ops/documents">
+          <div class="field"><label>No. Dokumen</label><input name="doc_number" type="text" class="input mono" required placeholder="SOP-HSE-001" /></div>
+          <div class="field"><label>Judul</label><input name="title" type="text" class="input" required /></div>
+          <div class="field"><label>Tipe</label><select name="doc_type"><option value="SOP">SOP</option><option value="Work Instruction">Work Instruction</option><option value="Policy">Policy</option><option value="Form">Form</option></select></div>
+          <div class="field"><label>Revisi</label><input name="revision" type="text" class="input mono" value="Rev 00" required /></div>
+          <div class="field"><label>Departemen</label><input name="owner_dept" type="text" class="input" value="HSE" required /></div>
+          <div class="field"><label>Status</label><select name="status"><option value="Controlled">Controlled</option><option value="Draft">Draft</option></select></div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Dokumen</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 15.5px; font-weight: 700; margin-bottom: 10px;">+ Tiket IT Service Desk</h3>
+        <form method="post" action="/ops/it-desk">
+          <div class="field"><label>Kategori</label><select name="category"><option value="Access & Account">Access &amp; Account</option><option value="Hardware">Hardware</option><option value="Network">Network</option><option value="Application">Application</option></select></div>
+          <div class="field"><label>Prioritas</label><select name="priority"><option value="Medium">Medium</option><option value="High">High</option><option value="Critical">Critical</option><option value="Low">Low</option></select></div>
+          <div class="field"><label>Subjek</label><input name="subject" type="text" class="input" required /></div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Kirim Tiket</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 15.5px; font-weight: 700; margin-bottom: 10px;">+ Project Control</h3>
+        <form method="post" action="/ops/projects">
+          <div class="field"><label>Kode Proyek</label><input name="project_code" type="text" class="input mono" required placeholder="PRJ-2026-01" /></div>
+          <div class="field"><label>Nama Proyek</label><input name="project_name" type="text" class="input" required /></div>
+          <div class="field"><label>Lokasi</label><input name="site_location" type="text" class="input" required /></div>
+          <div class="field"><label>Project Manager</label><input name="project_manager" type="text" class="input" required /></div>
+          <div class="field"><label>Progress (%)</label><input name="progress_pct" type="number" min="0" max="100" value="50" class="input tabular" required /></div>
+          <div class="field"><label>Status</label><select name="health_status"><option value="On Track">On Track</option><option value="At Risk">At Risk</option><option value="Delayed">Delayed</option><option value="Completed">Completed</option></select></div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Proyek</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 15.5px; font-weight: 700; margin-bottom: 10px;">+ Logistic &amp; Fleet</h3>
+        <form method="post" action="/ops/logistic">
+          <div class="field"><label>Kode Unit</label><input name="unit_code" type="text" class="input mono" required placeholder="LV-01" /></div>
+          <div class="field"><label>Tipe Kendaraan</label><input name="vehicle_type" type="text" class="input" required placeholder="Light Vehicle 4x4" /></div>
+          <div class="field"><label>Driver</label><input name="driver_name" type="text" class="input" required /></div>
+          <div class="field"><label>Rute / Site</label><input name="route_or_site" type="text" class="input" required /></div>
+          <div class="field"><label>Odometer (km)</label><input name="odometer_km" type="number" min="0" value="12500" class="input tabular" required /></div>
+          <div class="field"><label>Kesiapan</label><select name="readiness_status"><option value="Ready">Ready</option><option value="Maintenance">Maintenance</option><option value="Breakdown">Breakdown</option></select></div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Log Armada</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 15.5px; font-weight: 700; margin-bottom: 10px;">+ Material &amp; PPE Warehouse</h3>
+        <form method="post" action="/ops/warehouse">
+          <div class="field"><label>SKU</label><input name="sku_code" type="text" class="input mono" required placeholder="PPE-HLM-01" /></div>
+          <div class="field"><label>Nama Item</label><input name="item_name" type="text" class="input" required placeholder="Safety Helmet ANSI Z89.1" /></div>
+          <div class="field"><label>Kategori</label><select name="category"><option value="PPE">PPE</option><option value="Safety Sign">Safety Sign</option><option value="Consumable">Consumable</option></select></div>
+          <div class="field"><label>Stok Saat Ini</label><input name="stock_qty" type="number" min="0" value="25" class="input tabular" required /></div>
+          <div class="field"><label>Stok Minimum</label><input name="min_stock_qty" type="number" min="0" value="10" class="input tabular" required /></div>
+          <div class="field"><label>Satuan</label><input name="unit" type="text" class="input" value="Pcs" required /></div>
+          <div class="field"><label>Lokasi Gudang</label><input name="warehouse_location" type="text" class="input" value="Main Store" required /></div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Item Gudang</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 15.5px; font-weight: 700; margin-bottom: 10px;">+ Kursus HSE E-Learning LMS</h3>
+        <form method="post" action="/ops/lms">
+          <div class="field"><label>Kode Kursus</label><input name="course_code" type="text" class="input mono" required placeholder="LMS-IND-01" /></div>
+          <div class="field"><label>Judul Kursus</label><input name="title" type="text" class="input" required placeholder="General Safety Induction" /></div>
+          <div class="field"><label>Kategori</label><input name="category" type="text" class="input" value="Mandatory HSE" required /></div>
+          <div class="field"><label>Durasi (menit)</label><input name="duration_minutes" type="number" min="5" value="30" class="input tabular" required /></div>
+          <div class="field"><label>Nilai Lulus (%)</label><input name="pass_score" type="number" min="50" max="100" value="80" class="input tabular" required /></div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Publikasikan Kursus</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
