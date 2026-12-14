@@ -1,0 +1,2991 @@
+{
+  "profile": "zeroharm",
+  "generated_at": "2026-12-14T08:07:58.356811+00:00",
+  "dry_run": true,
+  "schemas_audited": 10,
+  "total_tables": 298,
+  "total_mysql_exact_rows": 2789,
+  "ddl_output": "migrations\\0009_legacy_parity_tables.sql",
+  "tables": [
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "alerts",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "alerts",
+      "columns": 12,
+      "mysql_exact_rows": 1,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "apriori_rules",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "apriori_rules",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "cv_settings",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "cv_settings",
+      "columns": 7,
+      "mysql_exact_rows": 11,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "dashboard_logs",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "dashboard_logs",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "detections",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "detections",
+      "columns": 11,
+      "mysql_exact_rows": 293,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "fatigue_data",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "fatigue_data",
+      "columns": 13,
+      "mysql_exact_rows": 49,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "forecast_data",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "forecast_data",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "hazard_reports",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "hazard_reports",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "karyawan",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "karyawan",
+      "columns": 16,
+      "mysql_exact_rows": 8,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "karyawan_clusters",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "karyawan_clusters",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "notification_log",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "notification_log",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "pdcs_sessions",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "pdcs_sessions",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "pdcs_users",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "pdcs_users",
+      "columns": 12,
+      "mysql_exact_rows": 2,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "personal_risk_scores",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "personal_risk_scores",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "pinch_data",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "pinch_data",
+      "columns": 11,
+      "mysql_exact_rows": 13,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "safety_score",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "safety_score",
+      "columns": 11,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "spatial_hotspots",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "spatial_hotspots",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "users",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "users",
+      "columns": 12,
+      "mysql_exact_rows": 1,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "pdcs_db",
+      "mysql_table": "wearable_data",
+      "pg_schema": "legacy_pdcs_db",
+      "pg_table": "wearable_data",
+      "columns": 13,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_audit",
+      "mysql_table": "audit_checklists",
+      "pg_schema": "legacy_terasmyi_dummy_audit",
+      "pg_table": "audit_checklists",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_audit",
+      "mysql_table": "audit_plans",
+      "pg_schema": "legacy_terasmyi_dummy_audit",
+      "pg_table": "audit_plans",
+      "columns": 9,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_audit",
+      "mysql_table": "audit_programs",
+      "pg_schema": "legacy_terasmyi_dummy_audit",
+      "pg_table": "audit_programs",
+      "columns": 6,
+      "mysql_exact_rows": 1,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_audit",
+      "mysql_table": "audit_reports",
+      "pg_schema": "legacy_terasmyi_dummy_audit",
+      "pg_table": "audit_reports",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_audit",
+      "mysql_table": "evidence_documents",
+      "pg_schema": "legacy_terasmyi_dummy_audit",
+      "pg_table": "evidence_documents",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_audit",
+      "mysql_table": "iso_45001_clauses",
+      "pg_schema": "legacy_terasmyi_dummy_audit",
+      "pg_table": "iso_45001_clauses",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_audit",
+      "mysql_table": "nonconformities",
+      "pg_schema": "legacy_terasmyi_dummy_audit",
+      "pg_table": "nonconformities",
+      "columns": 15,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_audit",
+      "mysql_table": "users",
+      "pg_schema": "legacy_terasmyi_dummy_audit",
+      "pg_table": "users",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_alerts",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_alerts",
+      "columns": 14,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_audit_findings",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_audit_findings",
+      "columns": 13,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_audit_log",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_audit_log",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_audit_schedules",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_audit_schedules",
+      "columns": 14,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_certificates",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_certificates",
+      "columns": 13,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_contractor_documents",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_contractor_documents",
+      "columns": 13,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_contractors",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_contractors",
+      "columns": 27,
+      "mysql_exact_rows": 8,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_document_verifications",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_document_verifications",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_ml_prediction_logs",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_ml_prediction_logs",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_risk_snapshots",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_risk_snapshots",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_csms",
+      "mysql_table": "csms_sensor_readings",
+      "pg_schema": "legacy_terasmyi_dummy_csms",
+      "pg_table": "csms_sensor_readings",
+      "columns": 12,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "lms_course_assignments",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "lms_course_assignments",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "lms_site_settings",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "lms_site_settings",
+      "columns": 4,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "participant_password_resets",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "participant_password_resets",
+      "columns": 4,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "trainer_users",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "trainer_users",
+      "columns": 8,
+      "mysql_exact_rows": 2,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "training_certificates",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "training_certificates",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "training_courses",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "training_courses",
+      "columns": 16,
+      "mysql_exact_rows": 6,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "training_enrollments",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "training_enrollments",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "training_lesson_progress",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "training_lesson_progress",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "training_lessons",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "training_lessons",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "training_participants",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "training_participants",
+      "columns": 12,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "training_quiz_attempts",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "training_quiz_attempts",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_e_learning",
+      "mysql_table": "training_quiz_questions",
+      "pg_schema": "legacy_terasmyi_dummy_e_learning",
+      "pg_table": "training_quiz_questions",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "attendance",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "attendance",
+      "columns": 26,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "attendance_devices",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "attendance_devices",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "attendance_security_logs",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "attendance_security_logs",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "attendance_settings",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "attendance_settings",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "blacklist_karyawan",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "blacklist_karyawan",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "catatan_punishment_sp",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "catatan_punishment_sp",
+      "columns": 30,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "employee_salary",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "employee_salary",
+      "columns": 12,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "face_encodings",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "face_encodings",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "face_verification_logs",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "face_verification_logs",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "fingerprint_imports",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "fingerprint_imports",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_access_grants",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_access_grants",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_announcements",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_announcements",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_awards",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_awards",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_calendar_lists",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_calendar_lists",
+      "columns": 8,
+      "mysql_exact_rows": 4,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_calendar_reminders",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_calendar_reminders",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_calendar_tasks",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_calendar_tasks",
+      "columns": 19,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_classification_promotions",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_classification_promotions",
+      "columns": 30,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_clients",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_clients",
+      "columns": 11,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_company_profile",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_company_profile",
+      "columns": 12,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_credit_score_ledger",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_credit_score_ledger",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_employee_rosters",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_employee_rosters",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_holidays",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_holidays",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_leave_bank_ledger",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_leave_bank_ledger",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_mcu_records",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_mcu_records",
+      "columns": 23,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_media_files",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_media_files",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_presales_tenders",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_presales_tenders",
+      "columns": 18,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_project_milestones",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_project_milestones",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_roster_patterns",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_roster_patterns",
+      "columns": 13,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "hris_tasks",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "hris_tasks",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "kandidat",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "kandidat",
+      "columns": 31,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "kandidat_certification",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "kandidat_certification",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "kandidat_documents",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "kandidat_documents",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "kandidat_education",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "kandidat_education",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "kandidat_experience",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "kandidat_experience",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "kandidat_language",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "kandidat_language",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "kandidat_organization",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "kandidat_organization",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "karyawan_baru",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "karyawan_baru",
+      "columns": 60,
+      "mysql_exact_rows": 150,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "karyawan_project_assignments",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "karyawan_project_assignments",
+      "columns": 10,
+      "mysql_exact_rows": 150,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "lamaran",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "lamaran",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "leave_balances",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "leave_balances",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "leave_requests",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "leave_requests",
+      "columns": 13,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "lowongan",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "lowongan",
+      "columns": 17,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "lowongan_translations",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "lowongan_translations",
+      "columns": 15,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "overtime_requests",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "overtime_requests",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "payroll_details",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "payroll_details",
+      "columns": 24,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "payroll_runs",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "payroll_runs",
+      "columns": 12,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "payslips",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "payslips",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "proyek",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "proyek",
+      "columns": 20,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_hris",
+      "mysql_table": "users",
+      "pg_schema": "legacy_terasmyi_dummy_hris",
+      "pg_table": "users",
+      "columns": 24,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "5r_findings",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "5r_findings",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "5r_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "5r_inspections",
+      "columns": 54,
+      "mysql_exact_rows": 20,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "5r_photos",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "5r_photos",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "5r_team_members",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "5r_team_members",
+      "columns": 5,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "ac_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "ac_inspections",
+      "columns": 24,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "ai_audit_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "ai_audit_logs",
+      "columns": 10,
+      "mysql_exact_rows": 1,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "ai_conversations",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "ai_conversations",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "ai_generated_reports",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "ai_generated_reports",
+      "columns": 13,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "ai_messages",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "ai_messages",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "ai_settings",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "ai_settings",
+      "columns": 11,
+      "mysql_exact_rows": 1,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "analyst_notes",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "analyst_notes",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "audit_trail",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "audit_trail",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "biaya_insiden",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "biaya_insiden",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "calendar_lists",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "calendar_lists",
+      "columns": 8,
+      "mysql_exact_rows": 8,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "calendar_notes",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "calendar_notes",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "calendar_tasks",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "calendar_tasks",
+      "columns": 19,
+      "mysql_exact_rows": 13,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "catatan_punishment_sp",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "catatan_punishment_sp",
+      "columns": 30,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "cutting_brick_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "cutting_brick_inspections",
+      "columns": 29,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "dc_approval_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "dc_approval_logs",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "dc_document_revisions",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "dc_document_revisions",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "dc_documents",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "dc_documents",
+      "columns": 26,
+      "mysql_exact_rows": 12,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "dc_folders",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "dc_folders",
+      "columns": 7,
+      "mysql_exact_rows": 4,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "employee_trainings",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "employee_trainings",
+      "columns": 16,
+      "mysql_exact_rows": 90,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "employees",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "employees",
+      "columns": 10,
+      "mysql_exact_rows": 150,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_chemical_inventory",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_chemical_inventory",
+      "columns": 15,
+      "mysql_exact_rows": 15,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_energy_water_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_energy_water_logs",
+      "columns": 20,
+      "mysql_exact_rows": 30,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_genset_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_genset_logs",
+      "columns": 11,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_iot_sensors",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_iot_sensors",
+      "columns": 11,
+      "mysql_exact_rows": 15,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_noise_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_noise_logs",
+      "columns": 10,
+      "mysql_exact_rows": 20,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_social_footprint",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_social_footprint",
+      "columns": 8,
+      "mysql_exact_rows": 4,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_spill_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_spill_logs",
+      "columns": 12,
+      "mysql_exact_rows": 8,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_waste_records",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_waste_records",
+      "columns": 15,
+      "mysql_exact_rows": 30,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_water_ph_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_water_ph_logs",
+      "columns": 11,
+      "mysql_exact_rows": 20,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "env_weekly_reports",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "env_weekly_reports",
+      "columns": 12,
+      "mysql_exact_rows": 12,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "fall_protection_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "fall_protection_inspections",
+      "columns": 35,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "fire_alarm_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "fire_alarm_inspections",
+      "columns": 32,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "fire_extinguisher_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "fire_extinguisher_inspections",
+      "columns": 25,
+      "mysql_exact_rows": 25,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "firstaidkit_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "firstaidkit_inspections",
+      "columns": 47,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "hazard_actions",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "hazard_actions",
+      "columns": 41,
+      "mysql_exact_rows": 40,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "hazard_attachments",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "hazard_attachments",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "hazard_report",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "hazard_report",
+      "columns": 25,
+      "mysql_exact_rows": 250,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "hazards",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "hazards",
+      "columns": 39,
+      "mysql_exact_rows": 150,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "help_desk",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "help_desk",
+      "columns": 13,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "hse_monthly_concerns",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "hse_monthly_concerns",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "hse_monthly_report_photos",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "hse_monthly_report_photos",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "hse_monthly_reports",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "hse_monthly_reports",
+      "columns": 27,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "hse_program",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "hse_program",
+      "columns": 12,
+      "mysql_exact_rows": 12,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "hse_program_execution",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "hse_program_execution",
+      "columns": 12,
+      "mysql_exact_rows": 48,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "insiden",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "insiden",
+      "columns": 88,
+      "mysql_exact_rows": 37,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "insiden_action_plan",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "insiden_action_plan",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "insiden_attachments",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "insiden_attachments",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "insiden_capa_actions",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "insiden_capa_actions",
+      "columns": 11,
+      "mysql_exact_rows": 37,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "insiden_communications",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "insiden_communications",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "insiden_investigation_team",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "insiden_investigation_team",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "insiden_komunikasi",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "insiden_komunikasi",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "insiden_workflow",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "insiden_workflow",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "inspeksi_apd",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "inspeksi_apd",
+      "columns": 21,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "koordinat_locations",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "koordinat_locations",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "kpi_evidence",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "kpi_evidence",
+      "columns": 26,
+      "mysql_exact_rows": 142,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "kpi_hazard_exemptions",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "kpi_hazard_exemptions",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "kpi_inspection_attachments",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "kpi_inspection_attachments",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "kpi_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "kpi_inspections",
+      "columns": 26,
+      "mysql_exact_rows": 85,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "kpi_metrics",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "kpi_metrics",
+      "columns": 9,
+      "mysql_exact_rows": 3,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "kpi_self_evaluations",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "kpi_self_evaluations",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "kpi_targets",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "kpi_targets",
+      "columns": 24,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "lagging_capa_actions",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "lagging_capa_actions",
+      "columns": 12,
+      "mysql_exact_rows": 37,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "leading_indicator",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "leading_indicator",
+      "columns": 27,
+      "mysql_exact_rows": 60,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "lifting_gear_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "lifting_gear_inspections",
+      "columns": 35,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "light_vehicle_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "light_vehicle_inspections",
+      "columns": 47,
+      "mysql_exact_rows": 20,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "master_aktivitas_kerja",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "master_aktivitas_kerja",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "mobile_explore_comments",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "mobile_explore_comments",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "mobile_explore_likes",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "mobile_explore_likes",
+      "columns": 5,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "notifications",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "notifications",
+      "columns": 19,
+      "mysql_exact_rows": 2,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "padle_mixer_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "padle_mixer_inspections",
+      "columns": 30,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "permit_approvals",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "permit_approvals",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "permit_attachments",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "permit_attachments",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "permit_attendance",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "permit_attendance",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "permit_audit_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "permit_audit_logs",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "permit_certificates",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "permit_certificates",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "permit_gas_tests",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "permit_gas_tests",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "permit_loto_isolations",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "permit_loto_isolations",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "permit_submissions",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "permit_submissions",
+      "columns": 43,
+      "mysql_exact_rows": 45,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "permit_transmittals",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "permit_transmittals",
+      "columns": 22,
+      "mysql_exact_rows": 30,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "preuse_general_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "preuse_general_inspections",
+      "columns": 28,
+      "mysql_exact_rows": 30,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "proyek",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "proyek",
+      "columns": 26,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "proyek_aktivitas",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "proyek_aktivitas",
+      "columns": 4,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "risk_register_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "risk_register_logs",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "risk_register_meta",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "risk_register_meta",
+      "columns": 28,
+      "mysql_exact_rows": 30,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "risk_register_revisions",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "risk_register_revisions",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "roles",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "roles",
+      "columns": 3,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "safety_moment_bookmarks",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "safety_moment_bookmarks",
+      "columns": 3,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "safety_moment_likes",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "safety_moment_likes",
+      "columns": 4,
+      "mysql_exact_rows": 12,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "safety_moment_media",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "safety_moment_media",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "safety_moment_notifications",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "safety_moment_notifications",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "safety_moment_policy_consents",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "safety_moment_policy_consents",
+      "columns": 4,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "safety_moment_poll_votes",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "safety_moment_poll_votes",
+      "columns": 4,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "safety_moment_posts",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "safety_moment_posts",
+      "columns": 28,
+      "mysql_exact_rows": 45,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "safety_moment_reports",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "safety_moment_reports",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "smoke_detector_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "smoke_detector_inspections",
+      "columns": 23,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "st_crane_models",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "st_crane_models",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "st_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "st_inspections",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "st_lifting_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "st_lifting_inspections",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "st_lifting_plans",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "st_lifting_plans",
+      "columns": 30,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "st_load_charts",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "st_load_charts",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "st_rigging_details",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "st_rigging_details",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "st_rigging_equipment",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "st_rigging_equipment",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "st_safety_checks",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "st_safety_checks",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "st_standards_library",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "st_standards_library",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "training_employee_matrix",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "training_employee_matrix",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "training_matrix",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "training_matrix",
+      "columns": 8,
+      "mysql_exact_rows": 12,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "training_schedule_participants",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "training_schedule_participants",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "training_schedules",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "training_schedules",
+      "columns": 14,
+      "mysql_exact_rows": 12,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "trainings",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "trainings",
+      "columns": 16,
+      "mysql_exact_rows": 12,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "user_settings",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "user_settings",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "user_table_prefs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "user_table_prefs",
+      "columns": 5,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "users",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "users",
+      "columns": 30,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "vehicle_inventory",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "vehicle_inventory",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "weekly_hse_activity_logs",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "weekly_hse_activity_logs",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "weekly_hse_checklist_items",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "weekly_hse_checklist_items",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "weekly_hse_findings",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "weekly_hse_findings",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "weekly_hse_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "weekly_hse_inspections",
+      "columns": 26,
+      "mysql_exact_rows": 30,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "weekly_hse_photos",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "weekly_hse_photos",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_k3",
+      "mysql_table": "weekly_hse_team_members",
+      "pg_schema": "legacy_terasmyi_dummy_k3",
+      "pg_table": "weekly_hse_team_members",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_containers",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_containers",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_equipment_assets",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_equipment_assets",
+      "columns": 17,
+      "mysql_exact_rows": 10,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_equipment_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_equipment_inspections",
+      "columns": 14,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_field_stock_checks",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_field_stock_checks",
+      "columns": 12,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_issue_slips",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_issue_slips",
+      "columns": 12,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_item_categories",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_item_categories",
+      "columns": 7,
+      "mysql_exact_rows": 4,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_items",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_items",
+      "columns": 15,
+      "mysql_exact_rows": 25,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_maintenance_schedules",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_maintenance_schedules",
+      "columns": 17,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_monthly_report_signoffs",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_monthly_report_signoffs",
+      "columns": 19,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_ppbj_requests",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_ppbj_requests",
+      "columns": 24,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_projects",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_projects",
+      "columns": 11,
+      "mysql_exact_rows": 14,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_stock_transactions",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_stock_transactions",
+      "columns": 14,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_vehicle_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_vehicle_inspections",
+      "columns": 14,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_vehicles",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_vehicles",
+      "columns": 23,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_warehouse_audit_photos",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_warehouse_audit_photos",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_warehouse_audits",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_warehouse_audits",
+      "columns": 18,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_logistic",
+      "mysql_table": "log_warehouses",
+      "pg_schema": "legacy_terasmyi_dummy_logistic",
+      "pg_table": "log_warehouses",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_containers",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_containers",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_equipment_assets",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_equipment_assets",
+      "columns": 17,
+      "mysql_exact_rows": 10,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_equipment_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_equipment_inspections",
+      "columns": 14,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_field_stock_checks",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_field_stock_checks",
+      "columns": 12,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_issue_slips",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_issue_slips",
+      "columns": 12,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_item_categories",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_item_categories",
+      "columns": 7,
+      "mysql_exact_rows": 4,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_items",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_items",
+      "columns": 15,
+      "mysql_exact_rows": 25,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_maintenance_schedules",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_maintenance_schedules",
+      "columns": 17,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_monthly_report_signoffs",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_monthly_report_signoffs",
+      "columns": 19,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_ppbj_requests",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_ppbj_requests",
+      "columns": 24,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_projects",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_projects",
+      "columns": 11,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_stock_transactions",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_stock_transactions",
+      "columns": 14,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_vehicle_inspections",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_vehicle_inspections",
+      "columns": 14,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_vehicles",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_vehicles",
+      "columns": 23,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_warehouse_audit_photos",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_warehouse_audit_photos",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_warehouse_audits",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_warehouse_audits",
+      "columns": 18,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_matcon",
+      "mysql_table": "log_warehouses",
+      "pg_schema": "legacy_terasmyi_dummy_matcon",
+      "pg_table": "log_warehouses",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "bowtie_barriers",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "bowtie_barriers",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "bowtie_consequences",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "bowtie_consequences",
+      "columns": 5,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "bowtie_jobs",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "bowtie_jobs",
+      "columns": 25,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "bowtie_threats",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "bowtie_threats",
+      "columns": 4,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "hazop_deviations",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "hazop_deviations",
+      "columns": 13,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "hazop_nodes",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "hazop_nodes",
+      "columns": 5,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "hazop_studies",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "hazop_studies",
+      "columns": 16,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "hiradc_assessments",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "hiradc_assessments",
+      "columns": 45,
+      "mysql_exact_rows": 30,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "hiradc_jobs",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "hiradc_jobs",
+      "columns": 23,
+      "mysql_exact_rows": 10,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "ibapr_assessments",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "ibapr_assessments",
+      "columns": 22,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "ibapr_jobs",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "ibapr_jobs",
+      "columns": 21,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "jha_jobs",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "jha_jobs",
+      "columns": 24,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "jha_steps",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "jha_steps",
+      "columns": 11,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "jsa_jobs",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "jsa_jobs",
+      "columns": 19,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "jsa_steps",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "jsa_steps",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "ra_approvals",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "ra_approvals",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "ra_documents",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "ra_documents",
+      "columns": 13,
+      "mysql_exact_rows": 24,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_risk_assesment",
+      "mysql_table": "ra_revisions",
+      "pg_schema": "legacy_terasmyi_dummy_risk_assesment",
+      "pg_table": "ra_revisions",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "it_asset_history",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "it_asset_history",
+      "columns": 10,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "it_asset_reservations",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "it_asset_reservations",
+      "columns": 9,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "it_assets",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "it_assets",
+      "columns": 20,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "it_calendar_events",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "it_calendar_events",
+      "columns": 9,
+      "mysql_exact_rows": 3,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "it_faqs",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "it_faqs",
+      "columns": 7,
+      "mysql_exact_rows": 4,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "it_messages",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "it_messages",
+      "columns": 8,
+      "mysql_exact_rows": 1,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "it_parts",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "it_parts",
+      "columns": 11,
+      "mysql_exact_rows": 4,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "login_history",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "login_history",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "login_logs",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "login_logs",
+      "columns": 7,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "password_resets",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "password_resets",
+      "columns": 6,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "sso_access_requests",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "sso_access_requests",
+      "columns": 29,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "sso_audit_logs",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "sso_audit_logs",
+      "columns": 10,
+      "mysql_exact_rows": 39,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "sso_help_tickets",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "sso_help_tickets",
+      "columns": 26,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "sso_modules",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "sso_modules",
+      "columns": 7,
+      "mysql_exact_rows": 13,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "sso_notification_preferences",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "sso_notification_preferences",
+      "columns": 3,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "sso_role_templates",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "sso_role_templates",
+      "columns": 4,
+      "mysql_exact_rows": 16,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "sso_sessions",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "sso_sessions",
+      "columns": 9,
+      "mysql_exact_rows": 57,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "sso_user_module_access",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "sso_user_module_access",
+      "columns": 6,
+      "mysql_exact_rows": 60,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "sso_users",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "sso_users",
+      "columns": 28,
+      "mysql_exact_rows": 5,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "summit_announcements",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "summit_announcements",
+      "columns": 7,
+      "mysql_exact_rows": 6,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "summit_events",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "summit_events",
+      "columns": 9,
+      "mysql_exact_rows": 8,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "summit_slides",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "summit_slides",
+      "columns": 7,
+      "mysql_exact_rows": 8,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "trusted_devices",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "trusted_devices",
+      "columns": 8,
+      "mysql_exact_rows": 0,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    },
+    {
+      "mysql_schema": "terasmyi_dummy_sso",
+      "mysql_table": "verification",
+      "pg_schema": "legacy_terasmyi_dummy_sso",
+      "pg_table": "verification",
+      "columns": 6,
+      "mysql_exact_rows": 1,
+      "pg_verified_rows": null,
+      "status": "DRY_RUN_READY"
+    }
+  ]
+}

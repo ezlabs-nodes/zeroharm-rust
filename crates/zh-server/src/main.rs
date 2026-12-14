@@ -246,6 +246,23 @@ struct OhsAiCopilotTemplate {
     logs: Vec<CopilotLogRecord>,
 }
 
+struct PrintRow {
+    code: String,
+    title: String,
+    detail: String,
+    level: String,
+    status: String,
+}
+
+#[derive(Template)]
+#[template(path = "modules/print_report.html")]
+struct PrintReportTemplate {
+    report_title: String,
+    client_name: String,
+    generated_at: String,
+    rows: Vec<PrintRow>,
+}
+
 #[derive(Template)]
 #[template(path = "modules/license_settings.html")]
 struct LicenseSettingsTemplate {
@@ -1856,6 +1873,69 @@ async fn ohs_ai_copilot_query(
     Redirect::to("/ohs/ai-copilot").into_response()
 }
 
+async fn ohs_hazards_print_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, _) = license_chrome(&state).await;
+    let hazards = if let Some(pool) = &state.db {
+        zh_ohs::repo::list_hazards(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_hazards.read().await.clone()
+    };
+    let rows = hazards
+        .into_iter()
+        .map(|h| PrintRow {
+            code: h.report_code,
+            title: h.title,
+            detail: format!("{} ({})", h.location, h.reporter_name),
+            level: h.risk_level,
+            status: h.status,
+        })
+        .collect();
+    render_html(PrintReportTemplate {
+        report_title: "Laporan Bahaya (Hazard Register)".into(),
+        client_name,
+        generated_at: Utc::now().format("%Y-%m-%d %H:%M UTC").to_string(),
+        rows,
+    })
+}
+
+async fn ohs_permits_print_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, _) = license_chrome(&state).await;
+    let permits = if let Some(pool) = &state.db {
+        zh_ohs::repo::list_permits(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_permits.read().await.clone()
+    };
+    let rows = permits
+        .into_iter()
+        .map(|p| PrintRow {
+            code: p.permit_number,
+            title: format!("{} · {}", p.work_type, p.work_description),
+            detail: format!("{} · PIC: {}", p.location, p.supervisor_owner),
+            level: format!(
+                "{} (L{}/{})",
+                p.risk_level, p.current_approval_level, p.required_approval_level
+            ),
+            status: p.status,
+        })
+        .collect();
+    render_html(PrintReportTemplate {
+        report_title: "Register Permit-to-Work (PTW)".into(),
+        client_name,
+        generated_at: Utc::now().format("%Y-%m-%d %H:%M UTC").to_string(),
+        rows,
+    })
+}
+
 async fn license_settings_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
     let Some(session) = require_session(&state, &headers) else {
         return Redirect::to("/login").into_response();
@@ -2117,9 +2197,11 @@ async fn main() {
         .route("/ohs/hazards", post(ohs_hazard_create))
         .route("/ohs/hazards/{id}/close", post(ohs_hazard_close))
         .route("/ohs/hazards/export.csv", get(ohs_hazards_export_csv))
+        .route("/ohs/hazards/print", get(ohs_hazards_print_get))
         .route("/ohs/permits", get(ohs_permits_get).post(ohs_permit_create))
         .route("/ohs/permits/{id}/approve", post(ohs_permit_approve))
         .route("/ohs/permits/export.csv", get(ohs_permits_export_csv))
+        .route("/ohs/permits/print", get(ohs_permits_print_get))
         .route(
             "/ohs/inspections",
             get(ohs_inspections_get).post(ohs_inspection_create),
