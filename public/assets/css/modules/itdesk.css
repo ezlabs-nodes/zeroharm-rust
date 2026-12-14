@@ -1,0 +1,83 @@
+/* ZeroHarm IT Desk (itdesk.zeroharm.localhost) — ITSM & Centralized SSO Traffic Control */
+.itd-shell {
+  min-height: 100dvh;
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+}
+
+.itd-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.itd-tab {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.itd-tab:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.itd-tab.active {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .itd-tab.active {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+}
+
+.itd-panel {
+  display: none;
+  margin-top: 18px;
+}
+
+.itd-panel.active {
+  display: block;
+}
+
+.itd-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .itd-matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .itd-matrix-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.itd-mod-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}

@@ -17,6 +17,11 @@
       btnDark.classList.toggle("active", isDark);
       btnLight.classList.toggle("active", !isDark);
     }
+    var pill = document.getElementById("themeTogglePill");
+    if (pill) {
+      pill.classList.toggle("is-dark", isDark);
+      pill.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
     document.dispatchEvent(new CustomEvent("themeChanged", { detail: { isDark: isDark } }));
   }
 

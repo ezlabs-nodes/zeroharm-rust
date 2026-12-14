@@ -1,0 +1,272 @@
+{% extends "layouts/base.html" %}
+{% block title %}IT Desk &amp; SSO Traffic Control · zeroharm.tech{% endblock %}
+{% block head_extra %}
+  <link rel="stylesheet" href="/assets/css/modules/itdesk.css?v=20261214g" />
+  <script src="/assets/js/modules/itdesk.js?v=20261214g" defer></script>
+{% endblock %}
+{% block body %}
+<div class="itd-shell">
+  <header class="topbar">
+    <a href="/summit" class="brand">
+      <img src="/assets/img/zeroharm-logo.svg" alt="zeroharm.tech" class="logo-light" style="height: 22px; width: auto;" />
+      <img src="/assets/img/zeroharm-logo-white.svg" alt="zeroharm.tech" class="logo-dark" style="height: 22px; width: auto;" />
+      <span style="font-size: 12.5px; color: var(--muted); font-weight: 700;">/ IT Desk &amp; SSO</span>
+    </a>
+    <nav class="nav-links" aria-label="IT Desk Navigation">
+      <a href="/summit" class="nav-link">SUMMIT</a>
+      <a href="/ecosystem" class="nav-link">Ecosystem</a>
+      <a href="/ohs" class="nav-link">OHS</a>
+      <a href="/itdesk" class="nav-link active">IT Desk</a>
+      <button type="button" class="btn btn-secondary" onclick="zhToggleTheme()" style="min-height: 36px; padding: 0 12px;">Light / Dark</button>
+      <a href="/settings/security" class="nav-link">Security &amp; 2FA</a>
+      <form method="post" action="/logout" style="margin: 0;">
+        <button type="submit" class="btn btn-secondary" style="min-height: 36px; padding: 0 12px;">Logout</button>
+      </form>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+      <div>
+        <p class="mono" style="font-size: 11px; color: var(--muted); margin-bottom: 4px;">
+          ITDESK.ZEROHARM · CENTRALIZED ITSM, USER ACCESS MATRIX, OTP GATEWAY &amp; TRAFFIC CONTROL
+        </p>
+        <h1 style="font-size: 25px; font-weight: 800;">IT Help Desk &amp; User Access Control</h1>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="badge badge-ok mono">SMTP: {{ smtp_status }}</span>
+        <span class="badge badge-neutral mono">WA OTP: {{ wa_status }}</span>
+        <span class="badge badge-ok mono">{{ license_badge }}</span>
+      </div>
+    </div>
+
+    {% if !flash.is_empty() %}
+    <div class="card" style="margin-top: 14px; border-color: var(--emerald); background: var(--emerald-soft); font-size: 13px;">
+      {{ flash }}
+    </div>
+    {% endif %}
+
+    <!-- 1:1 IT Desk Navigation Tabs -->
+    <div class="itd-tabs" role="tablist">
+      <button type="button" class="itd-tab active" data-itd-tab="dashboard" onclick="itdSwitchTab('dashboard')">Dashboard</button>
+      <button type="button" class="itd-tab" data-itd-tab="tickets" onclick="itdSwitchTab('tickets')">IT Tickets ({{ tickets.len() }})</button>
+      <button type="button" class="itd-tab" data-itd-tab="users" onclick="itdSwitchTab('users')">SSO Users ({{ users.len() }})</button>
+      <button type="button" class="itd-tab" data-itd-tab="matrix" onclick="itdSwitchTab('matrix')">Module Access Matrix (13)</button>
+      <button type="button" class="itd-tab" data-itd-tab="messages" onclick="itdSwitchTab('messages')">Publish &amp; Broadcast</button>
+      <button type="button" class="itd-tab" data-itd-tab="traffic" onclick="itdSwitchTab('traffic')">Security Audit Traffic</button>
+    </div>
+
+    <!-- PANEL 1: DASHBOARD -->
+    <section class="itd-panel active" data-itd-panel="dashboard">
+      <div class="kpi-grid">
+        <article class="card">
+          <div class="kpi-label">Total IT Service Tickets</div>
+          <div class="kpi-value tabular" style="color: var(--cobalt);">{{ tickets.len() }}</div>
+          <div style="font-size: 11.5px; color: var(--muted); margin-top: 6px;">{{ open_tickets }} Open / In Progress</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">Active SSO Users</div>
+          <div class="kpi-value tabular" style="color: var(--emerald);">{{ users.len() }}</div>
+          <div style="font-size: 11.5px; color: var(--muted); margin-top: 6px;">Argon2id + 2FA / OTP Ready</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">Connected Subdomain Modules</div>
+          <div class="kpi-value tabular">13</div>
+          <div style="font-size: 11.5px; color: var(--muted); margin-top: 6px;">Cross-Subdomain SSO Cookie</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">Immutable Audit Events</div>
+          <div class="kpi-value tabular">{{ audit_logs.len() }}</div>
+          <div style="font-size: 11.5px; color: var(--muted); margin-top: 6px;">PostgreSQL RLS Protected</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 2: IT SERVICE TICKETS -->
+    <section class="itd-panel" data-itd-panel="tickets">
+      <div class="workspace-grid">
+        <div class="card" style="overflow-x: auto;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+            <h2 style="font-size: 16px; font-weight: 700;">Daftar Tiket IT Help Desk</h2>
+            <input id="itdTicketSearch" type="search" class="input" style="min-height: 36px; width: 220px;" placeholder="Cari tiket / pemohon..." />
+          </div>
+          {% if tickets.is_empty() %}
+          <p style="color: var(--muted);">Belum ada tiket IT Service Desk. Buat tiket baru melalui form di sebelah kanan.</p>
+          {% else %}
+          <table id="itdTicketTable">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Subjek &amp; Pemohon</th>
+                <th>Prioritas</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for t in tickets %}
+              <tr>
+                <td class="mono">{{ t.ticket_code }}</td>
+                <td>
+                  <strong>{{ t.subject }}</strong>
+                  <div style="font-size: 12px; color: var(--muted);">{{ t.category }} · {{ t.requester_name }}</div>
+                </td>
+                <td><span class="badge badge-warn">{{ t.priority }}</span></td>
+                <td>
+                  {% if t.status == "Resolved" %}
+                    <span class="badge badge-ok">Resolved</span>
+                  {% else %}
+                    <span class="badge badge-neutral">{{ t.status }}</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if t.status != "Resolved" %}
+                  <form method="post" action="/itdesk/tickets/{{ t.id }}/resolve" style="margin: 0;">
+                    <button type="submit" class="btn btn-secondary" style="min-height: 34px; padding: 0 10px; font-size: 12px;">Selesaikan</button>
+                  </form>
+                  {% else %}-{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% endif %}
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">+ Buat Tiket IT Baru</h3>
+          <form method="post" action="/itdesk/tickets">
+            <div class="field"><label>Subjek kendala / permintaan</label><input name="subject" type="text" class="input" required placeholder="Contoh: Reset 2FA atau akses modul OHS" /></div>
+            <div class="field">
+              <label>Kategori</label>
+              <select name="category" class="input">
+                <option value="SSO & Account Access">SSO &amp; Account Access</option>
+                <option value="Hardware & Asset">Hardware &amp; Asset</option>
+                <option value="Network & VPN">Network &amp; VPN</option>
+                <option value="Application Bug">Application Bug</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Prioritas</label>
+              <select name="priority" class="input">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-dark" style="width: 100%;">Kirim Tiket IT</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: SSO USERS -->
+    <section class="itd-panel" data-itd-panel="users">
+      <div class="workspace-grid">
+        <div class="card" style="overflow-x: auto;">
+          <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Direktori Akun SSO (PostgreSQL `sso_users`)</h2>
+          {% if users.is_empty() %}
+          <p style="color: var(--muted);">Belum ada akun di tabel `sso_users`. Tambahkan akun baru di kanan.</p>
+          {% else %}
+          <table>
+            <thead>
+              <tr><th>Nama Lengkap</th><th>Email (Username)</th><th>Role</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              {% for u in users %}
+              <tr>
+                <td><strong>{{ u.full_name }}</strong></td>
+                <td class="mono">{{ u.email }}</td>
+                <td><span class="badge badge-neutral">{{ u.role }}</span></td>
+                <td><span class="badge badge-ok">{{ u.status }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% endif %}
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">+ Tambah Akun SSO Baru</h3>
+          <form method="post" action="/itdesk/users">
+            <div class="field"><label>Nama lengkap</label><input name="full_name" type="text" class="input" required placeholder="Contoh: Budi Santoso" /></div>
+            <div class="field"><label>Work Email (Username SSO)</label><input name="email" type="email" class="input" required placeholder="budi@zeroharm.tech" /></div>
+            <div class="field">
+              <label>Global Role</label>
+              <select name="role" class="input">
+                <option value="Superadmin">Superadmin</option>
+                <option value="IT Desk">IT Desk</option>
+                <option value="HSE Manager">HSE Manager</option>
+                <option value="HSE Officer" selected>HSE Officer</option>
+                <option value="Supervisor">Supervisor</option>
+                <option value="Employee">Employee</option>
+              </select>
+            </div>
+            <div class="field"><label>Password awal (di-hash Argon2id)</label><input name="password" type="password" class="input" required minlength="8" placeholder="Minimal 8 karakter" /></div>
+            <button type="submit" class="btn btn-dark" style="width: 100%;">Buat Akun SSO</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: 13-MODULE ACCESS MATRIX -->
+    <section class="itd-panel" data-itd-panel="matrix">
+      <div class="card">
+        <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">ZeroHarm 13-Subdomain Module Access Matrix</h2>
+        <div class="itd-matrix-grid">
+          <div class="itd-mod-card"><div><strong>SSO &amp; Auth</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">sso.zeroharm.*</div></div><a href="/login" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>SUMMIT Portal</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">summit.zeroharm.*</div></div><a href="/summit" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>Ecosystem Hub</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">ecosystem.zeroharm.*</div></div><a href="/ecosystem" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>Safety Management (OHS)</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">k3.zeroharm.*</div></div><a href="/ohs" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>HRIS / HRMS</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">hris.zeroharm.*</div></div><a href="/hrms" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>CSMS Contractor</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">csms.zeroharm.*</div></div><a href="/csms" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>IT Help Desk</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">itdesk.zeroharm.*</div></div><a href="/itdesk" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>ISO Audit</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">audit.zeroharm.*</div></div><a href="/ops?module=audit#audit" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>Document Center</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">doc.zeroharm.*</div></div><a href="/ops?module=doc#doc" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>Project Control</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">project.zeroharm.*</div></div><a href="/ops?module=project#project" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>Fleet &amp; Logistic</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">logistic.zeroharm.*</div></div><a href="/ops?module=logistic#logistic" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>Material &amp; PPE</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">material.zeroharm.*</div></div><a href="/ops?module=material#material" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+          <div class="itd-mod-card"><div><strong>E-Learning LMS</strong><div class="mono" style="font-size: 11.5px; color: var(--muted);">elearning.zeroharm.*</div></div><a href="/ops?module=elearning#elearning" class="badge badge-ok" style="text-decoration: none;">Active</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5: PUBLISH & BROADCAST -->
+    <section class="itd-panel" data-itd-panel="messages">
+      <div class="card" style="max-width: 680px;">
+        <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Publish Pengumuman Resmi (SUMMIT &amp; OHS)</h2>
+        <form method="post" action="/itdesk/broadcast">
+          <div class="field"><label>Judul pengumuman</label><input name="title" type="text" class="input" required placeholder="Contoh: Pemeliharaan Sistem Terjadwal" /></div>
+          <div class="field"><label>Isi pengumuman</label><textarea name="message" class="input" rows="4" required placeholder="Tulis pesan pengumuman resmi untuk seluruh divisi..."></textarea></div>
+          <button type="submit" class="btn btn-dark">Terbitkan Pengumuman</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANEL 6: SECURITY AUDIT TRAFFIC -->
+    <section class="itd-panel" data-itd-panel="traffic">
+      <div class="card" style="overflow-x: auto;">
+        <h2 style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Immutable Security Audit Logs</h2>
+        {% if audit_logs.is_empty() %}
+        <p style="color: var(--muted);">Belum ada catatan audit keamanan.</p>
+        {% else %}
+        <table>
+          <thead><tr><th>Waktu</th><th>Aktor</th><th>Aksi</th><th>Ringkasan</th></tr></thead>
+          <tbody>
+            {% for a in audit_logs %}
+            <tr>
+              <td class="mono tabular" style="white-space: nowrap;">{{ a.created_at }}</td>
+              <td>{{ a.actor_email }}</td>
+              <td><span class="badge badge-neutral mono">{{ a.action }}</span></td>
+              <td>{{ a.summary }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}

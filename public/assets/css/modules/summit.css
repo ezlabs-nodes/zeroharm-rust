@@ -1,57 +1,404 @@
-/* SUMMIT Home Module CSS (Hero Slider, Calendar, 6 Pillars) */
-.summit-hero-grid {
+/* SUMMIT Portal (summit.zeroharm.localhost) — 1:1 Authentic Styles */
+.summit-shell {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--canvas);
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.summit-rail {
+  width: 56px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 8px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.summit-rail-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.summit-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.summit-rail-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.summit-rail-btn:hover {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.summit-rail-btn.active {
+  background: #EBF3FF;
+  color: var(--cobalt);
+}
+
+:root[data-theme="dark"] .summit-rail-btn.active {
+  background: rgba(59, 130, 246, 0.18);
+  color: var(--cobalt);
+}
+
+.summit-rail-logout {
+  color: var(--crimson);
+}
+
+.summit-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.summit-topbar {
+  height: 48px;
+  padding: 0 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.summit-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.summit-top-link {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+.summit-top-link:hover { color: var(--ink); }
+.summit-top-link.active { color: var(--cobalt); font-weight: 700; }
+
+.summit-subbar {
+  height: 44px;
+  padding: 0 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.summit-body {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+}
+
+/* Hero Split Card */
+.summit-hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr);
+  gap: 28px;
   align-items: center;
 }
-@media (max-width: 900px) { .summit-hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 960px) {
+  .summit-hero-card { grid-template-columns: minmax(0, 1fr); }
+}
+
+.summit-hero-date {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.summit-hero-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.summit-hero-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.6;
+  max-width: 38ch;
+}
+
+.summit-hero-tag {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 18px;
+}
+
+/* Hero Carousel */
+.summit-carousel-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #0F172A;
+}
+
+.summit-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 420ms ease-out;
+  pointer-events: none;
+}
+
+.summit-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.summit-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.summit-slide-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0F172A;
+  padding: 10px 14px;
+  border-radius: 10px;
+  max-width: 340px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+}
+
+.summit-slide-dots {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.summit-slide-dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--border);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 180ms ease-out, width 180ms ease-out;
+}
+
+.summit-slide-dot.active {
+  width: 34px;
+  background: var(--cobalt);
+}
+
+/* Middle 2-Column Section */
+.summit-mid-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+@media (max-width: 960px) {
+  .summit-mid-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.summit-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.summit-sec-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.summit-sec-action {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cobalt);
+  text-decoration: none;
+}
+
+.summit-cal-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .summit-cal-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+
+.summit-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.summit-cal-nav-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+}
 
 .summit-cal-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
   text-align: center;
-  font-size: 12px;
+  font-size: 11.5px;
 }
+
 .summit-cal-head {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--muted);
   padding: 4px 0;
 }
+
 .summit-cal-day {
-  padding: 6px 0;
+  position: relative;
+  height: 30px;
   border-radius: 8px;
-  font-variant-numeric: tabular-nums;
+  border: 0;
+  background: transparent;
   color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
 }
-.summit-cal-day.today {
-  background: var(--cobalt);
-  color: #FFFFFF;
-  font-weight: 700;
+
+.summit-cal-day.muted { color: var(--muted); opacity: 0.55; }
+.summit-cal-day.today { background: var(--cobalt); color: #FFFFFF; font-weight: 700; }
+.summit-cal-day.has-event::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--emerald);
 }
-.summit-values-strip {
+.summit-cal-day.today.has-event::after { background: #FFFFFF; }
+
+.summit-event-detail {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 190px;
+}
+
+/* Announcements Scrollable List */
+.summit-ann-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.summit-ann-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+/* Bottom 6-Pillar Strip */
+.summit-pillars {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
-  background: rgba(29, 99, 237, 0.05);
+  margin-top: 18px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 14px 18px;
-  margin-bottom: 18px;
+  border-radius: 14px;
+  padding: 14px 16px;
 }
-@media (max-width: 1080px) { .summit-values-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .summit-values-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.summit-val-item { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.summit-val-badge {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
+
+@media (max-width: 1024px) {
+  .summit-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .summit-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.summit-pillar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.summit-pillar-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   background: var(--cobalt);
   color: #FFFFFF;
   font-weight: 800;
-  font-size: 12px;
+  font-size: 12.5px;
   display: grid;
   place-items: center;
   flex-shrink: 0;

@@ -95,6 +95,13 @@ pub(crate) struct AppState {
     pub(crate) demo_warehouse: Arc<RwLock<Vec<zh_ops::WarehouseItemRecord>>>,
     pub(crate) demo_courses: Arc<RwLock<Vec<zh_ops::LmsCourseRecord>>>,
     pub(crate) demo_admin_hash: String,
+    pub(crate) otp_challenges: Arc<RwLock<std::collections::HashMap<String, (String, i64)>>>,
+}
+
+impl AppState {
+    pub(crate) async fn license_badge(&self) -> String {
+        license_chrome(self).await.1
+    }
 }
 
 #[derive(Template)]
@@ -2280,6 +2287,7 @@ async fn main() {
         demo_warehouse: Arc::new(RwLock::new(Vec::new())),
         demo_courses: Arc::new(RwLock::new(Vec::new())),
         demo_admin_hash,
+        otp_challenges: Arc::new(RwLock::new(std::collections::HashMap::new())),
     };
 
     let app = Router::new()
@@ -2365,6 +2373,7 @@ async fn main() {
         .merge(routes::hrms_csms::router())
         .merge(routes::ops::router())
         .merge(routes::media::router())
+        .merge(routes::itdesk::router())
         .nest_service("/assets", ServeDir::new("public/assets"))
         .nest_service("/public", ServeDir::new("public"))
         .nest_service("/static", ServeDir::new("public"))

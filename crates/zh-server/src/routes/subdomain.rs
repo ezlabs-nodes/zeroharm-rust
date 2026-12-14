@@ -27,7 +27,7 @@ pub fn resolve_root_target_from_host(host_raw: &str, is_authenticated: bool) -> 
         "csms" => "/csms",
         "doc" => "/ops?module=doc#doc",
         "elearning" => "/ops?module=elearning#elearning",
-        "itdesk" => "/ops?module=itdesk#itdesk",
+        "itdesk" => "/itdesk",
         "audit" => "/ops?module=audit#audit",
         "logistic" => "/ops?module=logistic#logistic",
         "material" => "/ops?module=material#material",
@@ -74,7 +74,7 @@ mod tests {
         assert_eq!(resolve_root_target_from_host("csms.zeroharm.localhost", true), "/csms");
         assert_eq!(resolve_root_target_from_host("doc.zeroharm.localhost", true), "/ops?module=doc#doc");
         assert_eq!(resolve_root_target_from_host("elearning.zeroharm.localhost", true), "/ops?module=elearning#elearning");
-        assert_eq!(resolve_root_target_from_host("itdesk.zeroharm.localhost", true), "/ops?module=itdesk#itdesk");
+        assert_eq!(resolve_root_target_from_host("itdesk.zeroharm.localhost", true), "/itdesk");
         assert_eq!(resolve_root_target_from_host("audit.zeroharm.localhost", true), "/ops?module=audit#audit");
         assert_eq!(resolve_root_target_from_host("logistic.zeroharm.localhost", true), "/ops?module=logistic#logistic");
         assert_eq!(resolve_root_target_from_host("material.zeroharm.localhost", true), "/ops?module=material#material");

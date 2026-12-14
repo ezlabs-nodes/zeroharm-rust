@@ -1,0 +1,96 @@
+{% extends "layouts/base.html" %}
+{% block title %}OTP Verification · SUMMIT zeroharm.tech{% endblock %}
+{% block head_extra %}
+  <link rel="stylesheet" href="/assets/css/modules/login.css?v=20261214g" />
+{% endblock %}
+{% block body %}
+<main class="summit-login-page">
+  <section class="summit-login-card" aria-label="SUMMIT OTP Verification">
+    <div class="summit-login-hero">
+      <img src="/assets/img/login-hero-day.jpg" alt="ZeroHarm Day" class="hero-bg hero-bg-day" />
+      <img src="/assets/img/login-hero-night.jpg" alt="ZeroHarm Night" class="hero-bg hero-bg-night" />
+      <div class="summit-hero-top">
+        <div class="hero-brand-pill">
+          <img src="/assets/img/zeroharm-logo-white.svg" alt="zeroharm.tech" style="height: 20px; width: auto; display: block;" />
+        </div>
+        <button type="button" id="themeTogglePill" class="theme-pill" onclick="zhToggleTheme()" aria-label="Switch Light or Dark Mode">
+          <span class="theme-pill-thumb" aria-hidden="true"></span>
+          <span class="theme-pill-icon moon-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="theme-pill-icon sun-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+        </button>
+      </div>
+      <div class="summit-hero-bottom">
+        <h2 style="font-size: 24px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em;">
+          Passwordless<br />6-Digit OTP Security
+        </h2>
+        <div class="hero-tags">
+          <span class="hero-tag">Email SMTP</span>
+          <span class="hero-tag">WhatsApp Gateway</span>
+          <span class="hero-tag">5-Minute Expiry</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="summit-login-form-panel">
+      <div>
+        <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+          <img src="/assets/img/zeroharm-logo.svg" alt="zeroharm.tech" class="logo-light" style="height: 28px; width: auto;" />
+          <img src="/assets/img/zeroharm-logo-white.svg" alt="zeroharm.tech" class="logo-dark" style="height: 28px; width: auto;" />
+        </div>
+
+        <div style="text-align: center; margin-bottom: 20px;">
+          <h1 style="font-size: 22px; font-weight: 800; color: var(--ink);">Sign In with OTP</h1>
+          <p style="font-size: 13px; color: var(--muted); margin-top: 6px;">
+            Kirim kode OTP 6-digit ke Email atau WhatsApp terdaftar Anda.
+          </p>
+        </div>
+
+        {% if !error.is_empty() %}
+        <div class="card" style="margin-bottom: 14px; padding: 12px 14px; border-color: var(--crimson); background: var(--crimson-soft); font-size: 13px; color: var(--crimson);">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        {% if !notice.is_empty() %}
+        <div class="card" style="margin-bottom: 14px; padding: 12px 14px; border-color: var(--emerald); background: var(--emerald-soft); font-size: 12.5px; color: var(--ink);">
+          {{ notice }}
+        </div>
+        {% endif %}
+
+        <form method="post" action="/auth/otp/send" style="margin-bottom: 18px;">
+          <div class="field">
+            <label for="otp_email">Work Email</label>
+            <input id="otp_email" name="email" type="email" class="input" required value="{{ email }}" placeholder="admin@zeroharm.tech" />
+          </div>
+          <div class="field">
+            <label for="otp_channel">Delivery Channel</label>
+            <select id="otp_channel" name="channel" class="input">
+              <option value="email">Email (SMTP: {{ smtp_status }})</option>
+              <option value="whatsapp">WhatsApp (Gateway: {{ wa_status }})</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-secondary" style="width: 100%;">Kirim Kode OTP 6-Digit</button>
+        </form>
+
+        <form method="post" action="/auth/otp/verify">
+          <input type="hidden" name="email" value="{{ email }}" />
+          <div class="field">
+            <label for="otp_code">Masukkan Kode OTP 6-Digit</label>
+            <input id="otp_code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" class="input mono tabular" required placeholder="000000" style="letter-spacing: 0.25em; text-align: center; font-size: 18px; font-weight: 700;" />
+          </div>
+          <button type="submit" class="btn btn-dark" style="width: 100%;">Verifikasi &amp; Masuk ke SUMMIT</button>
+        </form>
+      </div>
+
+      <footer style="display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);">
+        <a href="/login" style="color: var(--cobalt); font-weight: 600; text-decoration: none;">&larr; Kembali ke Password Login</a>
+        <span>&copy; 2026 zeroharm.tech</span>
+      </footer>
+    </div>
+  </section>
+</main>
+{% endblock %}
