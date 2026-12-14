@@ -1,0 +1,16 @@
+{
+  "name": "ZeroHarm Enterprise Suite",
+  "short_name": "ZeroHarm",
+  "description": "Integrated HSE, HRMS, CSMS, ISO Audit & Operations Platform by zeroharm.tech",
+  "start_url": "/summit",
+  "display": "standalone",
+  "background_color": "#F6F8FC",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "/assets/img/zeroharm-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

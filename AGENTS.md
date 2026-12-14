@@ -37,5 +37,5 @@ Always obey `DESIGN.md` in this directory. Instant-fail violations:
 
 ## 4. Folder Discipline
 
-- Never dump loose scripts, `.zip` files, or `.json` logs into `static/` or the repo root.
-- Place Rust code strictly inside `crates/zh-*`, SQL migrations in `migrations/`, Askama HTML in `templates/`, static assets in `static/`, and migration helpers in `scripts/`.
+- Never dump loose scripts, `.zip` files, or `.json` logs into `public/` or the repo root.
+- Place Rust code strictly inside `crates/zh-*`, SQL migrations in `migrations/`, Askama HTML in `templates/`, public static assets in `public/`, private uploads in `storage/uploads/`, and migration helpers in `scripts/`.

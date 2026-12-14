@@ -15,7 +15,9 @@ use sqlx::PgPool;
 use std::{fs, net::SocketAddr, sync::Arc};
 use tokio::sync::RwLock;
 use tower_http::{
-    compression::CompressionLayer, services::ServeDir, set_header::SetResponseHeaderLayer,
+    compression::CompressionLayer,
+    services::{ServeDir, ServeFile},
+    set_header::SetResponseHeaderLayer,
 };
 use tracing::{info, warn};
 use uuid::Uuid;
@@ -2363,7 +2365,15 @@ async fn main() {
         .merge(routes::hrms_csms::router())
         .merge(routes::ops::router())
         .merge(routes::media::router())
-        .nest_service("/static", ServeDir::new("static"))
+        .nest_service("/assets", ServeDir::new("public/assets"))
+        .nest_service("/public", ServeDir::new("public"))
+        .nest_service("/static", ServeDir::new("public"))
+        .route_service("/manifest.json", ServeFile::new("public/manifest.json"))
+        .route_service("/robots.txt", ServeFile::new("public/robots.txt"))
+        .route_service(
+            "/favicon.ico",
+            ServeFile::new("public/assets/img/zeroharm-favicon.svg"),
+        )
         .layer(CompressionLayer::new())
         .layer(SetResponseHeaderLayer::overriding(
             header::X_FRAME_OPTIONS,

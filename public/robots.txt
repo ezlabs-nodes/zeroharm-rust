@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /api/
+Disallow: /media/
+Disallow: /settings/
+Disallow: /ohs/
+Disallow: /hrms/
+Disallow: /csms/
+Disallow: /ops/
