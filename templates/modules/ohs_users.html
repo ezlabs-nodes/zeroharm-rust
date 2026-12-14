@@ -1,0 +1,101 @@
+{% extends "layouts/base.html" %}
+{% block title %}Users &amp; RBAC Directory · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/ohs/calendar" class="nav-link">Calendar</a>
+    <a href="/ohs/training" class="nav-link">Training</a>
+    <a href="/ohs/indicators" class="nav-link">KPI</a>
+    <a href="/ohs/notifications" class="nav-link">Notifications</a>
+    <a href="/ohs/users" class="nav-link active">Users &amp; RBAC</a>
+    <a href="/ohs/ai-copilot" class="nav-link">AI Copilot</a>
+    <a href="/settings/security" class="nav-link">Security</a>
+  </nav>
+</header>
+
+<main class="container">
+  <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+    ACCESS CONTROL · TENANT USERS &amp; ROLE-BASED PERMISSIONS
+  </p>
+  <h1 style="font-size: 26px; font-weight: 800;">Manajemen Pengguna &amp; RBAC</h1>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div class="card" style="overflow-x: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h2 style="font-size: 17px; font-weight: 700;">Direktori Pengguna Tenant</h2>
+        <span class="badge badge-neutral tabular">{{ users.len() }} Akun</span>
+      </div>
+      {% if users.is_empty() %}
+      <p style="color: var(--muted); padding: 16px 0;">Belum ada pengguna terdaftar pada tenant ini.</p>
+      {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Nama &amp; Email</th>
+            <th>Role</th>
+            <th>2FA</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>
+              <div style="font-weight: 600;">{{ u.full_name }}</div>
+              <div class="mono" style="font-size: 12px; color: var(--muted);">{{ u.email }}</div>
+            </td>
+            <td><span class="badge badge-neutral">{{ u.global_role }}</span></td>
+            <td>
+              {% if u.two_factor_enabled %}
+                <span class="badge badge-ok">2FA: On</span>
+              {% else %}
+                <span class="badge badge-warn">2FA: Off</span>
+              {% endif %}
+            </td>
+            <td><span class="badge badge-ok">{{ u.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Tambah Pengguna Baru (Argon2id)</h2>
+      <form method="post" action="/ohs/users">
+        <div class="field">
+          <label for="full_name">Nama lengkap</label>
+          <input id="full_name" name="full_name" type="text" class="input" required />
+        </div>
+        <div class="field">
+          <label for="email">Email perusahaan</label>
+          <input id="email" name="email" type="email" class="input" required />
+        </div>
+        <div class="field">
+          <label for="global_role">Role akses</label>
+          <select id="global_role" name="global_role">
+            <option value="Superadmin">Superadmin</option>
+            <option value="HSE Manager">HSE Manager</option>
+            <option value="HSE Officer" selected>HSE Officer</option>
+            <option value="HSE Engineer">HSE Engineer</option>
+            <option value="Safetyman">Safetyman</option>
+            <option value="Project Manager">Project Manager</option>
+            <option value="HR & GA">HR &amp; GA</option>
+            <option value="Worker">Worker</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="initial_password">Kata sandi awal</label>
+          <input id="initial_password" name="initial_password" type="password" minlength="8" class="input" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Buat Akun Pengguna</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

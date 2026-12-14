@@ -1,0 +1,99 @@
+{% extends "layouts/base.html" %}
+{% block title %}KPI &amp; Leading/Lagging Indicators · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/ohs/calendar" class="nav-link">Calendar</a>
+    <a href="/ohs/training" class="nav-link">Training</a>
+    <a href="/ohs/indicators" class="nav-link active">KPI</a>
+    <a href="/ohs/notifications" class="nav-link">Notifications</a>
+    <a href="/ohs/users" class="nav-link">Users &amp; RBAC</a>
+    <a href="/ohs/ai-copilot" class="nav-link">AI Copilot</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+    HSE PERFORMANCE · LEADING &amp; LAGGING INDICATORS
+  </p>
+  <h1 style="font-size: 26px; font-weight: 800;">KPI &amp; Indikator Keselamatan</h1>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div class="card" style="overflow-x: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h2 style="font-size: 17px; font-weight: 700;">Daftar Parameter KPI</h2>
+        <span class="badge badge-neutral tabular">{{ indicators.len() }} Parameter</span>
+      </div>
+      {% if indicators.is_empty() %}
+      <p style="color: var(--muted); padding: 16px 0;">Belum ada data KPI Leading atau Lagging.</p>
+      {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Periode</th>
+            <th>Parameter</th>
+            <th>Target</th>
+            <th>Aktual</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for k in indicators %}
+          <tr>
+            <td class="mono tabular">{{ k.period_ym }}</td>
+            <td>
+              <div style="font-weight: 600;">{{ k.parameter_name }}</div>
+              <span class="badge badge-neutral">{{ k.indicator_type }}</span>
+            </td>
+            <td class="mono tabular">{{ k.target_value }} {{ k.unit }}</td>
+            <td class="mono tabular"><strong>{{ k.actual_value }}</strong> {{ k.unit }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Input Indikator KPI</h2>
+      <form method="post" action="/ohs/indicators">
+        <div class="field">
+          <label for="period_ym">Periode (YYYY-MM)</label>
+          <input id="period_ym" name="period_ym" type="text" class="input mono tabular" required value="2026-12" />
+        </div>
+        <div class="field">
+          <label for="indicator_type">Jenis indikator</label>
+          <select id="indicator_type" name="indicator_type">
+            <option value="Leading">Leading Indicator</option>
+            <option value="Lagging">Lagging Indicator</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="parameter_name">Nama parameter</label>
+          <input id="parameter_name" name="parameter_name" type="text" class="input" required placeholder="Contoh: Safe Man-Hours / Safety Inspection" />
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+          <div class="field">
+            <label for="target_value">Target</label>
+            <input id="target_value" name="target_value" type="number" step="0.01" value="100" class="input tabular" required />
+          </div>
+          <div class="field">
+            <label for="actual_value">Aktual</label>
+            <input id="actual_value" name="actual_value" type="number" step="0.01" value="0" class="input tabular" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="unit">Satuan</label>
+          <input id="unit" name="unit" type="text" class="input" value="Count" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Indikator</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

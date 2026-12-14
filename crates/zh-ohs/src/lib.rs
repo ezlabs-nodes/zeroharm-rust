@@ -1,4 +1,5 @@
 pub mod extended;
+pub mod modules_extra;
 pub mod repo;
 
 use chrono::{DateTime, Utc};

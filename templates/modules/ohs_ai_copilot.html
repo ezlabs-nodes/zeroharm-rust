@@ -1,0 +1,56 @@
+{% extends "layouts/base.html" %}
+{% block title %}HSE AI Copilot · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/ohs/calendar" class="nav-link">Calendar</a>
+    <a href="/ohs/training" class="nav-link">Training</a>
+    <a href="/ohs/indicators" class="nav-link">KPI</a>
+    <a href="/ohs/notifications" class="nav-link">Notifications</a>
+    <a href="/ohs/users" class="nav-link">Users &amp; RBAC</a>
+    <a href="/ohs/ai-copilot" class="nav-link active">AI Copilot</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+    SUPERADMIN DIAGNOSTICS · LIVE HSE OPERATIONAL BRIEFING
+  </p>
+  <h1 style="font-size: 26px; font-weight: 800;">HSE AI Copilot</h1>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0;">
+      {% if logs.is_empty() %}
+      <div class="card">
+        <p style="color: var(--muted);">Belum ada riwayat analisis Copilot. Ajukan pertanyaan operasional di panel kanan untuk menghasilkan ringkasan dari data OHS langsung.</p>
+      </div>
+      {% else %}
+      {% for item in logs %}
+      <article class="card" style="padding: 16px;">
+        <div class="mono" style="font-size: 11.5px; color: var(--muted);">Oleh {{ item.actor_name }}</div>
+        <div style="font-weight: 700; margin-top: 4px;">{{ item.prompt }}</div>
+        <p style="margin-top: 8px; font-size: 13px; color: var(--ink);">{{ item.response_summary }}</p>
+      </article>
+      {% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Tanya Data OHS Langsung</h2>
+      <form method="post" action="/ohs/ai-copilot">
+        <div class="field">
+          <label for="prompt">Pertanyaan operasional</label>
+          <textarea id="prompt" name="prompt" rows="3" required placeholder="Contoh: Ringkas status hazard terbuka, PTW aktif, dan insiden bulan ini"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Buat Ringkasan Analisis</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

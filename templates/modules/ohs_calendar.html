@@ -1,0 +1,109 @@
+{% extends "layouts/base.html" %}
+{% block title %}Safety Calendar · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/ohs/calendar" class="nav-link active">Calendar</a>
+    <a href="/ohs/training" class="nav-link">Training</a>
+    <a href="/ohs/indicators" class="nav-link">KPI</a>
+    <a href="/ohs/notifications" class="nav-link">Notifications</a>
+    <a href="/ohs/users" class="nav-link">Users &amp; RBAC</a>
+    <a href="/ohs/ai-copilot" class="nav-link">AI Copilot</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+    SAFETY CALENDAR · MEETINGS, DRILLS &amp; COMPLIANCE SCHEDULES
+  </p>
+  <h1 style="font-size: 26px; font-weight: 800;">Kalender Keselamatan (Safety Calendar)</h1>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div class="card" style="overflow-x: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h2 style="font-size: 17px; font-weight: 700;">Jadwal &amp; Tugas HSE</h2>
+        <span class="badge badge-neutral tabular">{{ tasks.len() }} Agenda</span>
+      </div>
+      {% if tasks.is_empty() %}
+      <p style="color: var(--muted); padding: 16px 0;">Belum ada agenda terjadwal.</p>
+      {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Agenda &amp; PIC</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in tasks %}
+          <tr>
+            <td class="mono tabular" style="white-space: nowrap;">{{ t.due_date }}</td>
+            <td>
+              <div style="font-weight: 600;">{{ t.title }}</div>
+              <div style="font-size: 12px; color: var(--muted);">{{ t.category }} · PIC: {{ t.pic_name }}</div>
+            </td>
+            <td>
+              {% if t.is_done %}
+                <span class="badge badge-ok">Selesai</span>
+              {% else %}
+                <span class="badge badge-warn">Terjadwal</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if !is_read_only %}
+              <form method="post" action="/ohs/calendar/{{ t.id }}/toggle" style="margin: 0;">
+                <button type="submit" class="btn btn-secondary" style="min-height: 44px; padding: 0 12px;">
+                  {% if t.is_done %}Buka Lagi{% else %}Tandai Selesai{% endif %}
+                </button>
+              </form>
+              {% else %}-{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Tambah Agenda Baru</h2>
+      <form method="post" action="/ohs/calendar">
+        <div class="field">
+          <label for="title">Judul agenda</label>
+          <input id="title" name="title" type="text" class="input" required placeholder="Contoh: Rapat P2K3 Bulanan" />
+        </div>
+        <div class="field">
+          <label for="category">Kategori</label>
+          <select id="category" name="category">
+            <option value="Safety Meeting">Safety Meeting / P2K3</option>
+            <option value="Toolbox Talk">Toolbox Talk</option>
+            <option value="Site Inspection">Site Inspection</option>
+            <option value="Audit & Review">Audit &amp; Management Review</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="due_date">Tanggal pelaksanaan</label>
+          <input id="due_date" name="due_date" type="date" class="input mono tabular" required />
+        </div>
+        <div class="field">
+          <label for="pic_name">Penanggung jawab (PIC)</label>
+          <input id="pic_name" name="pic_name" type="text" class="input" required value="{{ user_name }}" />
+        </div>
+        <div class="field">
+          <label for="notes">Catatan</label>
+          <textarea id="notes" name="notes" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Agenda</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

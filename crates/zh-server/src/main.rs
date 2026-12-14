@@ -28,9 +28,16 @@ use zh_ohs::{
         CreateSafetyMomentInput, EmergencyDrillRecord, EnvLogRecord, RiskRegisterRecord,
         SafetyMomentRecord,
     },
-    export_hazards_csv, export_permits_csv, required_approval_level, ApprovePermitInput,
-    CreateHazardInput, CreateIncidentInput, CreateInspectionInput, CreatePermitInput, FiveWhyRca,
-    HazardRecord, IncidentRecord, InspectionRecord, PermitRecord, SaveRcaInput,
+    export_hazards_csv, export_permits_csv,
+    modules_extra::{
+        evaluate_training_status, export_training_csv, CalendarTaskRecord, CopilotLogRecord,
+        CopilotQueryInput, CreateCalendarTaskInput, CreateKpiIndicatorInput,
+        CreateNotificationInput, CreateTrainingInput, CreateUserInput, KpiIndicatorRecord,
+        NotificationRecord, TrainingRecord, UserDirectoryRecord,
+    },
+    required_approval_level, ApprovePermitInput, CreateHazardInput, CreateIncidentInput,
+    CreateInspectionInput, CreatePermitInput, FiveWhyRca, HazardRecord, IncidentRecord,
+    InspectionRecord, PermitRecord, SaveRcaInput,
 };
 use zh_sso::{
     extract_session_from_cookie_header,
@@ -63,6 +70,12 @@ struct AppState {
     demo_drills: Arc<RwLock<Vec<EmergencyDrillRecord>>>,
     demo_env_logs: Arc<RwLock<Vec<EnvLogRecord>>>,
     demo_moments: Arc<RwLock<Vec<SafetyMomentRecord>>>,
+    demo_calendar: Arc<RwLock<Vec<CalendarTaskRecord>>>,
+    demo_trainings: Arc<RwLock<Vec<TrainingRecord>>>,
+    demo_indicators: Arc<RwLock<Vec<KpiIndicatorRecord>>>,
+    demo_notifications: Arc<RwLock<Vec<NotificationRecord>>>,
+    demo_users: Arc<RwLock<Vec<UserDirectoryRecord>>>,
+    demo_copilot: Arc<RwLock<Vec<CopilotLogRecord>>>,
     demo_admin_hash: String,
 }
 
@@ -159,6 +172,61 @@ struct OhsSafetyMomentTemplate {
     client_name: String,
     is_read_only: bool,
     moments: Vec<SafetyMomentRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_calendar.html")]
+struct OhsCalendarTemplate {
+    app_name: String,
+    user_name: String,
+    client_name: String,
+    is_read_only: bool,
+    tasks: Vec<CalendarTaskRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_training.html")]
+struct OhsTrainingTemplate {
+    app_name: String,
+    client_name: String,
+    is_read_only: bool,
+    records: Vec<TrainingRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_indicators.html")]
+struct OhsIndicatorsTemplate {
+    app_name: String,
+    client_name: String,
+    is_read_only: bool,
+    indicators: Vec<KpiIndicatorRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_notifications.html")]
+struct OhsNotificationsTemplate {
+    app_name: String,
+    client_name: String,
+    is_read_only: bool,
+    notifications: Vec<NotificationRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_users.html")]
+struct OhsUsersTemplate {
+    app_name: String,
+    client_name: String,
+    is_read_only: bool,
+    users: Vec<UserDirectoryRecord>,
+}
+
+#[derive(Template)]
+#[template(path = "modules/ohs_ai_copilot.html")]
+struct OhsAiCopilotTemplate {
+    app_name: String,
+    client_name: String,
+    is_read_only: bool,
+    logs: Vec<CopilotLogRecord>,
 }
 
 #[derive(Template)]
@@ -1301,6 +1369,473 @@ async fn ohs_safety_moment_like(
     Redirect::to("/ohs/safety-moment").into_response()
 }
 
+async fn ohs_calendar_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let tasks = if let Some(pool) = &state.db {
+        zh_ohs::modules_extra::list_calendar_tasks(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_calendar.read().await.clone()
+    };
+    render_html(OhsCalendarTemplate {
+        app_name: state.config.app_name.clone(),
+        user_name: session.full_name,
+        client_name,
+        is_read_only,
+        tasks,
+    })
+}
+
+async fn ohs_calendar_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateCalendarTaskInput>,
+) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if !input.title.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            let _ = zh_ohs::modules_extra::insert_calendar_task(pool, state.tenant_id, &input).await;
+        } else {
+            let mut list = state.demo_calendar.write().await;
+            list.insert(
+                0,
+                CalendarTaskRecord {
+                    id: Uuid::new_v4(),
+                    title: input.title.trim().to_string(),
+                    category: input.category.trim().to_string(),
+                    due_date: input.due_date.trim().to_string(),
+                    pic_name: input.pic_name.trim().to_string(),
+                    is_done: false,
+                    notes: input.notes.unwrap_or_default().trim().to_string(),
+                },
+            );
+        }
+    }
+    Redirect::to("/ohs/calendar").into_response()
+}
+
+async fn ohs_calendar_toggle(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<Uuid>,
+) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if let Some(pool) = &state.db {
+        let _ = zh_ohs::modules_extra::toggle_calendar_task(pool, state.tenant_id, id).await;
+    } else {
+        let mut list = state.demo_calendar.write().await;
+        if let Some(item) = list.iter_mut().find(|t| t.id == id) {
+            item.is_done = !item.is_done;
+        }
+    }
+    Redirect::to("/ohs/calendar").into_response()
+}
+
+async fn ohs_training_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let records = if let Some(pool) = &state.db {
+        zh_ohs::modules_extra::list_training_records(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_trainings.read().await.clone()
+    };
+    render_html(OhsTrainingTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        is_read_only,
+        records,
+    })
+}
+
+async fn ohs_training_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateTrainingInput>,
+) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if !input.badge_id.trim().is_empty() && !input.employee_name.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            let _ = zh_ohs::modules_extra::insert_training_record(pool, state.tenant_id, &input).await;
+        } else {
+            let today = Utc::now().date_naive();
+            let exp_date = input
+                .expires_date
+                .as_deref()
+                .and_then(|s| chrono::NaiveDate::parse_from_str(s.trim(), "%Y-%m-%d").ok());
+            let status = evaluate_training_status(exp_date, today).to_string();
+            let mut list = state.demo_trainings.write().await;
+            list.insert(
+                0,
+                TrainingRecord {
+                    id: Uuid::new_v4(),
+                    badge_id: input.badge_id.trim().to_string(),
+                    employee_name: input.employee_name.trim().to_string(),
+                    position: input.position.unwrap_or_default().trim().to_string(),
+                    course_name: input.course_name.trim().to_string(),
+                    certificate_no: input.certificate_no.unwrap_or_default().trim().to_string(),
+                    issued_date: input.issued_date.trim().to_string(),
+                    expires_date: input
+                        .expires_date
+                        .filter(|s| !s.trim().is_empty())
+                        .unwrap_or_else(|| "No Expiry".into()),
+                    status,
+                },
+            );
+        }
+    }
+    Redirect::to("/ohs/training").into_response()
+}
+
+async fn ohs_training_export_csv(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let records = if let Some(pool) = &state.db {
+        zh_ohs::modules_extra::list_training_records(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_trainings.read().await.clone()
+    };
+    let body = export_training_csv(&records);
+    let mut resp = (StatusCode::OK, body).into_response();
+    resp.headers_mut().insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("text/csv; charset=utf-8"),
+    );
+    resp.headers_mut().insert(
+        header::CONTENT_DISPOSITION,
+        HeaderValue::from_static("attachment; filename=\"zeroharm-training.csv\""),
+    );
+    resp
+}
+
+async fn ohs_indicators_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let indicators = if let Some(pool) = &state.db {
+        zh_ohs::modules_extra::list_kpi_indicators(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_indicators.read().await.clone()
+    };
+    render_html(OhsIndicatorsTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        is_read_only,
+        indicators,
+    })
+}
+
+async fn ohs_indicators_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateKpiIndicatorInput>,
+) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if !input.parameter_name.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            let _ = zh_ohs::modules_extra::insert_kpi_indicator(pool, state.tenant_id, &input).await;
+        } else {
+            let mut list = state.demo_indicators.write().await;
+            list.insert(
+                0,
+                KpiIndicatorRecord {
+                    id: Uuid::new_v4(),
+                    period_ym: input.period_ym.trim().to_string(),
+                    indicator_type: input.indicator_type.trim().to_string(),
+                    parameter_name: input.parameter_name.trim().to_string(),
+                    target_value: input.target_value,
+                    actual_value: input.actual_value,
+                    unit: input.unit.unwrap_or_else(|| "Count".into()).trim().to_string(),
+                    notes: input.notes.unwrap_or_default().trim().to_string(),
+                },
+            );
+        }
+    }
+    Redirect::to("/ohs/indicators").into_response()
+}
+
+async fn ohs_notifications_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let notifications = if let Some(pool) = &state.db {
+        zh_ohs::modules_extra::list_notifications(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_notifications.read().await.clone()
+    };
+    render_html(OhsNotificationsTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        is_read_only,
+        notifications,
+    })
+}
+
+async fn ohs_notifications_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateNotificationInput>,
+) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if !input.title.trim().is_empty() && !input.message.trim().is_empty() {
+        if let Some(pool) = &state.db {
+            let _ = zh_ohs::modules_extra::insert_notification(pool, state.tenant_id, &input).await;
+        } else {
+            let mut list = state.demo_notifications.write().await;
+            list.insert(
+                0,
+                NotificationRecord {
+                    id: Uuid::new_v4(),
+                    title: input.title.trim().to_string(),
+                    message: input.message.trim().to_string(),
+                    severity: input.severity.trim().to_string(),
+                    is_read: false,
+                    created_at: Utc::now(),
+                },
+            );
+        }
+    }
+    Redirect::to("/ohs/notifications").into_response()
+}
+
+async fn ohs_notifications_read_all(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if require_session(&state, &headers).is_none() {
+        return Redirect::to("/login").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if let Some(pool) = &state.db {
+        let _ = zh_ohs::modules_extra::mark_all_notifications_read(pool, state.tenant_id).await;
+    } else {
+        let mut list = state.demo_notifications.write().await;
+        for n in list.iter_mut() {
+            n.is_read = true;
+        }
+    }
+    Redirect::to("/ohs/notifications").into_response()
+}
+
+async fn ohs_users_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if !matches!(
+        session.role.to_ascii_lowercase().as_str(),
+        "superadmin" | "admin" | "hse manager"
+    ) {
+        return (StatusCode::FORBIDDEN, "Akses ditolak: khusus Admin / Superadmin").into_response();
+    }
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let users = if let Some(pool) = &state.db {
+        zh_ohs::modules_extra::list_tenant_users(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_users.read().await.clone()
+    };
+    render_html(OhsUsersTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        is_read_only,
+        users,
+    })
+}
+
+async fn ohs_users_create(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CreateUserInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if !matches!(
+        session.role.to_ascii_lowercase().as_str(),
+        "superadmin" | "admin" | "hse manager"
+    ) {
+        return (StatusCode::FORBIDDEN, "Akses ditolak: khusus Admin / Superadmin").into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+    if !input.email.trim().is_empty() && input.initial_password.len() >= 8 {
+        if let Ok(pw_hash) = hash_password(&input.initial_password) {
+            if let Some(pool) = &state.db {
+                let _ = zh_ohs::modules_extra::create_tenant_user(
+                    pool,
+                    state.tenant_id,
+                    &input.full_name,
+                    &input.email,
+                    &input.global_role,
+                    &pw_hash,
+                )
+                .await;
+            } else {
+                let mut list = state.demo_users.write().await;
+                let email_norm = input.email.trim().to_ascii_lowercase();
+                list.insert(
+                    0,
+                    UserDirectoryRecord {
+                        id: Uuid::new_v4(),
+                        username: email_norm.split('@').next().unwrap_or("user").to_string(),
+                        full_name: input.full_name.trim().to_string(),
+                        email: email_norm,
+                        global_role: input.global_role.trim().to_string(),
+                        status: "active".into(),
+                        two_factor_enabled: false,
+                    },
+                );
+            }
+        }
+    }
+    Redirect::to("/ohs/users").into_response()
+}
+
+async fn ohs_ai_copilot_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if !matches!(session.role.to_ascii_lowercase().as_str(), "superadmin" | "admin") {
+        return (StatusCode::FORBIDDEN, "Akses ditolak: AI Copilot khusus Superadmin")
+            .into_response();
+    }
+    let (client_name, _, is_read_only) = license_chrome(&state).await;
+    let logs = if let Some(pool) = &state.db {
+        zh_ohs::modules_extra::list_copilot_logs(pool, state.tenant_id)
+            .await
+            .unwrap_or_default()
+    } else {
+        state.demo_copilot.read().await.clone()
+    };
+    render_html(OhsAiCopilotTemplate {
+        app_name: state.config.app_name.clone(),
+        client_name,
+        is_read_only,
+        logs,
+    })
+}
+
+async fn ohs_ai_copilot_query(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Form(input): Form<CopilotQueryInput>,
+) -> Response {
+    let Some(session) = require_session(&state, &headers) else {
+        return Redirect::to("/login").into_response();
+    };
+    if !matches!(session.role.to_ascii_lowercase().as_str(), "superadmin" | "admin") {
+        return (StatusCode::FORBIDDEN, "Akses ditolak: AI Copilot khusus Superadmin")
+            .into_response();
+    }
+    if is_read_only_locked(&state).await {
+        return Redirect::to("/settings/license").into_response();
+    }
+
+    if !input.prompt.trim().is_empty() {
+        let (hazards, permits, inspections, incidents) = if let Some(pool) = &state.db {
+            (
+                zh_ohs::repo::list_hazards(pool, state.tenant_id)
+                    .await
+                    .unwrap_or_default(),
+                zh_ohs::repo::list_permits(pool, state.tenant_id)
+                    .await
+                    .unwrap_or_default(),
+                zh_ohs::repo::list_inspections(pool, state.tenant_id)
+                    .await
+                    .unwrap_or_default(),
+                zh_ohs::repo::list_incidents(pool, state.tenant_id)
+                    .await
+                    .unwrap_or_default(),
+            )
+        } else {
+            (
+                state.demo_hazards.read().await.clone(),
+                state.demo_permits.read().await.clone(),
+                state.demo_inspections.read().await.clone(),
+                state.demo_incidents.read().await.clone(),
+            )
+        };
+        let kpi = compute_kpi(&hazards, &permits, &inspections, &incidents, 0);
+        let summary = format!(
+            "Ringkasan data OHS langsung: {} hazard terbuka ({} selesai), {} PTW aktif ({} menunggu persetujuan), {} inspeksi tercatat, {} insiden terbuka, TRIR {}.",
+            kpi.open_hazards,
+            kpi.closed_hazards,
+            kpi.active_ptw,
+            kpi.pending_ptw,
+            kpi.total_inspections,
+            kpi.open_incidents,
+            kpi.trir
+        );
+
+        if let Some(pool) = &state.db {
+            let _ = zh_ohs::modules_extra::insert_copilot_log(
+                pool,
+                state.tenant_id,
+                &session.full_name,
+                &input.prompt,
+                &summary,
+            )
+            .await;
+        } else {
+            let mut list = state.demo_copilot.write().await;
+            list.insert(
+                0,
+                CopilotLogRecord {
+                    id: Uuid::new_v4(),
+                    actor_name: session.full_name,
+                    prompt: input.prompt.trim().to_string(),
+                    response_summary: summary,
+                    created_at: Utc::now(),
+                },
+            );
+        }
+    }
+
+    Redirect::to("/ohs/ai-copilot").into_response()
+}
+
 async fn license_settings_get(State(state): State<AppState>, headers: HeaderMap) -> Response {
     let Some(session) = require_session(&state, &headers) else {
         return Redirect::to("/login").into_response();
@@ -1527,6 +2062,12 @@ async fn main() {
         demo_drills: Arc::new(RwLock::new(Vec::new())),
         demo_env_logs: Arc::new(RwLock::new(Vec::new())),
         demo_moments: Arc::new(RwLock::new(Vec::new())),
+        demo_calendar: Arc::new(RwLock::new(Vec::new())),
+        demo_trainings: Arc::new(RwLock::new(Vec::new())),
+        demo_indicators: Arc::new(RwLock::new(Vec::new())),
+        demo_notifications: Arc::new(RwLock::new(Vec::new())),
+        demo_users: Arc::new(RwLock::new(Vec::new())),
+        demo_copilot: Arc::new(RwLock::new(Vec::new())),
         demo_admin_hash,
     };
 
@@ -1572,6 +2113,33 @@ async fn main() {
             get(ohs_safety_moment_get).post(ohs_safety_moment_create),
         )
         .route("/ohs/safety-moment/{id}/like", post(ohs_safety_moment_like))
+        .route(
+            "/ohs/calendar",
+            get(ohs_calendar_get).post(ohs_calendar_create),
+        )
+        .route("/ohs/calendar/{id}/toggle", post(ohs_calendar_toggle))
+        .route(
+            "/ohs/training",
+            get(ohs_training_get).post(ohs_training_create),
+        )
+        .route("/ohs/training/export.csv", get(ohs_training_export_csv))
+        .route(
+            "/ohs/indicators",
+            get(ohs_indicators_get).post(ohs_indicators_create),
+        )
+        .route(
+            "/ohs/notifications",
+            get(ohs_notifications_get).post(ohs_notifications_create),
+        )
+        .route(
+            "/ohs/notifications/read-all",
+            post(ohs_notifications_read_all),
+        )
+        .route("/ohs/users", get(ohs_users_get).post(ohs_users_create))
+        .route(
+            "/ohs/ai-copilot",
+            get(ohs_ai_copilot_get).post(ohs_ai_copilot_query),
+        )
         .route(
             "/settings/license",
             get(license_settings_get).post(license_settings_post),

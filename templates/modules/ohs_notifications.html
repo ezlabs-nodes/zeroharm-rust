@@ -1,0 +1,86 @@
+{% extends "layouts/base.html" %}
+{% block title %}Notifications Center · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/ohs/calendar" class="nav-link">Calendar</a>
+    <a href="/ohs/training" class="nav-link">Training</a>
+    <a href="/ohs/indicators" class="nav-link">KPI</a>
+    <a href="/ohs/notifications" class="nav-link active">Notifications</a>
+    <a href="/ohs/users" class="nav-link">Users &amp; RBAC</a>
+    <a href="/ohs/ai-copilot" class="nav-link">AI Copilot</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>
+      <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+        ALERTS &amp; SAFETY FLASH BROADCAST
+      </p>
+      <h1 style="font-size: 26px; font-weight: 800;">Pusat Notifikasi</h1>
+    </div>
+    <form method="post" action="/ohs/notifications/read-all" style="margin: 0;">
+      <button type="submit" class="btn btn-secondary" {% if is_read_only %}disabled{% endif %}>Tandai Semua Dibaca</button>
+    </form>
+  </div>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0;">
+      {% if notifications.is_empty() %}
+      <div class="card"><p style="color: var(--muted);">Tidak ada notifikasi saat ini.</p></div>
+      {% else %}
+      {% for n in notifications %}
+      <article class="card" style="padding: 16px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+          <div style="font-weight: 700;">{{ n.title }}</div>
+          <div style="display: flex; gap: 6px;">
+            {% if n.severity == "Critical" %}
+              <span class="badge badge-danger">Critical</span>
+            {% else if n.severity == "Warning" %}
+              <span class="badge badge-warn">Warning</span>
+            {% else %}
+              <span class="badge badge-neutral">Info</span>
+            {% endif %}
+            {% if !n.is_read %}
+              <span class="badge badge-ok">Unread</span>
+            {% endif %}
+          </div>
+        </div>
+        <p style="margin-top: 8px; font-size: 13px; color: var(--muted);">{{ n.message }}</p>
+      </article>
+      {% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Kirim Safety Flash / Notifikasi</h2>
+      <form method="post" action="/ohs/notifications">
+        <div class="field">
+          <label for="severity">Tingkat prioritas</label>
+          <select id="severity" name="severity">
+            <option value="Info">Info</option>
+            <option value="Warning">Warning / Safety Flash</option>
+            <option value="Critical">Critical Alert</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="title">Judul</label>
+          <input id="title" name="title" type="text" class="input" required placeholder="Contoh: Peringatan angin kencang di area crane" />
+        </div>
+        <div class="field">
+          <label for="message">Isi pesan</label>
+          <textarea id="message" name="message" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Kirim Notifikasi</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

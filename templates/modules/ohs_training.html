@@ -1,0 +1,113 @@
+{% extends "layouts/base.html" %}
+{% block title %}Training &amp; Competency Matrix · {{ app_name }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <a href="/ohs" class="brand">
+    <span class="brand-mark mono">ZH</span>
+    <span>{{ client_name }}</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/ohs" class="nav-link">OHS</a>
+    <a href="/ohs/calendar" class="nav-link">Calendar</a>
+    <a href="/ohs/training" class="nav-link active">Training</a>
+    <a href="/ohs/indicators" class="nav-link">KPI</a>
+    <a href="/ohs/notifications" class="nav-link">Notifications</a>
+    <a href="/ohs/users" class="nav-link">Users &amp; RBAC</a>
+    <a href="/ohs/ai-copilot" class="nav-link">AI Copilot</a>
+    <a href="/settings/license" class="nav-link">License</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>
+      <p class="mono" style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">
+        HSE TRAINING &amp; COMPETENCY MATRIX · CR80 BADGE VERIFICATION
+      </p>
+      <h1 style="font-size: 26px; font-weight: 800;">Pelatihan &amp; Sertifikasi K3</h1>
+    </div>
+    <a href="/ohs/training/export.csv" class="btn btn-secondary">Ekspor CSV</a>
+  </div>
+
+  <section class="workspace-grid" style="margin-top: 20px;">
+    <div class="card" style="overflow-x: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <h2 style="font-size: 17px; font-weight: 700;">Matriks Sertifikasi Karyawan</h2>
+        <span class="badge badge-neutral tabular">{{ records.len() }} Sertifikat</span>
+      </div>
+      {% if records.is_empty() %}
+      <p style="color: var(--muted); padding: 16px 0;">Belum ada catatan pelatihan atau sertifikasi.</p>
+      {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Badge ID</th>
+            <th>Nama &amp; Pelatihan</th>
+            <th>Berlaku s/d</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in records %}
+          <tr>
+            <td class="mono" style="white-space: nowrap;">{{ r.badge_id }}</td>
+            <td>
+              <div style="font-weight: 600;">{{ r.employee_name }} · {{ r.course_name }}</div>
+              <div style="font-size: 12px; color: var(--muted);">{{ r.position }} {% if !r.certificate_no.is_empty() %}· No: {{ r.certificate_no }}{% endif %}</div>
+            </td>
+            <td class="mono tabular">{{ r.expires_date }}</td>
+            <td>
+              {% if r.status == "Valid" %}
+                <span class="badge badge-ok">Valid</span>
+              {% else if r.status == "Expiring Soon" %}
+                <span class="badge badge-warn">Expiring Soon</span>
+              {% else %}
+                <span class="badge badge-danger">Expired</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="font-size: 17px; font-weight: 700; margin-bottom: 14px;">Catat Sertifikasi Baru</h2>
+      <form method="post" action="/ohs/training">
+        <div class="field">
+          <label for="badge_id">Badge ID / NIK</label>
+          <input id="badge_id" name="badge_id" type="text" class="input mono" required placeholder="Contoh: EMP-0042" />
+        </div>
+        <div class="field">
+          <label for="employee_name">Nama karyawan</label>
+          <input id="employee_name" name="employee_name" type="text" class="input" required placeholder="Contoh: Rahmat Hidayat" />
+        </div>
+        <div class="field">
+          <label for="position">Jabatan</label>
+          <input id="position" name="position" type="text" class="input" placeholder="Contoh: Scaffolder / Rigger" />
+        </div>
+        <div class="field">
+          <label for="course_name">Nama pelatihan / lisensi</label>
+          <input id="course_name" name="course_name" type="text" class="input" required placeholder="Contoh: Working at Height (WAH) Level 2" />
+        </div>
+        <div class="field">
+          <label for="certificate_no">Nomor sertifikat</label>
+          <input id="certificate_no" name="certificate_no" type="text" class="input mono" placeholder="Contoh: CERT-WAH-2026-088" />
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+          <div class="field">
+            <label for="issued_date">Tanggal terbit</label>
+            <input id="issued_date" name="issued_date" type="date" class="input mono tabular" required />
+          </div>
+          <div class="field">
+            <label for="expires_date">Kedaluwarsa</label>
+            <input id="expires_date" name="expires_date" type="date" class="input mono tabular" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" {% if is_read_only %}disabled{% endif %}>Simpan Sertifikasi</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}
