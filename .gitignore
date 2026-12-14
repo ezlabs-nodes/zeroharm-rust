@@ -12,6 +12,7 @@
 
 # Local uploads & runtime logs
 /storage/
+/uploads/
 /logs/
 *.log
 

@@ -1,0 +1,525 @@
+/* ============================================================================
+   HSE Management System by zeroharm.tech HSE — UNIVERSAL RESPONSIVE & INTERACTIVE MOBILE/BROWSER STYLESHEET
+   Covers ALL 21 dashboard-k3 modules + OORI Bottom Nav + Yes/No APK Prompt
+   ============================================================================ */
+
+/* Global smooth interactions & zero horizontal bleed */
+html, body {
+    max-width: 100vw;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.t360-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    position: relative;
+}
+
+/* Tactile micro-interactions across buttons & cards */
+.btn, button, .nav-link, .bottom-nav-item {
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.btn:active, button:active {
+    transform: scale(0.97);
+}
+.sai-main-card, .adv-kpi-card, .adv-panel-card, .card {
+    transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+/* Pull-to-refresh subtle indicator */
+.ptr-element {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #2563eb;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    font-weight: 600;
+    font-size: 12.5px;
+    z-index: 1200;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    transform: translateY(-100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+body.dark-mode .ptr-element {
+    background: rgba(20, 22, 25, 0.92);
+    color: #60a5fa;
+}
+.ptr-element.ptr-refreshing {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================================================
+   OORI MICRO-INTERACTION BOTTOM NAVIGATION (Mobile <= 768px)
+   ============================================================================ */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 8px env(safe-area-inset-bottom, 0px);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1030;
+}
+body.dark-mode .bottom-nav {
+    background: rgba(20, 22, 25, 0.94);
+    border-top-color: #272a30;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    text-decoration: none !important;
+    font-size: 10.5px;
+    font-weight: 600;
+    flex: 1;
+    height: 52px;
+    border-radius: 14px;
+    position: relative;
+    gap: 2px;
+}
+body.dark-mode .bottom-nav-item {
+    color: #94a3b8;
+}
+.bottom-nav-item i {
+    font-size: 18px;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bottom-nav-item.active {
+    color: #2563eb;
+    background: rgba(37, 99, 235, 0.09);
+}
+body.dark-mode .bottom-nav-item.active {
+    color: #60a5fa;
+    background: rgba(96, 165, 250, 0.14);
+}
+.bottom-nav-item.active i {
+    transform: translateY(-1px) scale(1.08);
+}
+.bottom-nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    width: 18px;
+    height: 3px;
+    border-radius: 99px;
+    background: #2563eb;
+}
+body.dark-mode .bottom-nav-item.active::after {
+    background: #60a5fa;
+}
+
+.bottom-nav-item.fab {
+    position: relative;
+    top: -14px;
+    background: transparent !important;
+}
+.bottom-nav-item.fab::after { display: none; }
+.bottom-nav-item.fab .fab-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.38);
+    font-size: 19px;
+    border: 3px solid #ffffff;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+body.dark-mode .bottom-nav-item.fab .fab-icon {
+    border-color: #141619;
+}
+.bottom-nav-item.fab:active .fab-icon {
+    transform: scale(0.92);
+}
+
+@media (min-width: 769px) {
+    .bottom-nav { display: none !important; }
+}
+
+/* ============================================================================
+   TABLET BREAKPOINT (769px – 1120px)
+   ============================================================================ */
+@media (max-width: 1120px) and (min-width: 769px) {
+    .sidebar.uui-sidebar:not(.collapsed) {
+        width: 288px;
+    }
+    .main-content {
+        margin-left: 312px;
+        width: calc(100% - 312px);
+        max-width: calc(100% - 312px);
+    }
+    .content-area {
+        padding: 16px 18px;
+    }
+}
+
+/* ============================================================================
+   MOBILE PHONE BREAKPOINT (<= 768px) — ALL 21 MODULES RESPONSIVE ENGINE
+   ============================================================================ */
+@media (max-width: 768px) {
+    body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* Sidebar off-canvas drawer with backdrop blur */
+    .sidebar-backdrop {
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* Main content & topbar edge-to-edge */
+    .main-content,
+    .sidebar.collapsed ~ .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .topbar {
+        left: 0 !important;
+        width: 100% !important;
+        padding: 8px 12px !important;
+        gap: 8px !important;
+    }
+    .content-area {
+        padding: 12px 12px 24px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Prevent Floating IT Desk widget from overlapping Bottom Nav */
+    .itc-wrap {
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 12px !important;
+    }
+    .itc-fab {
+        width: 46px !important;
+        height: 46px !important;
+        font-size: 18px !important;
+    }
+
+    /* Responsive Dashboard & Module Grids (Auto 2-col KPI / 1-col Panels) */
+    .stats-row,
+    .kpi-grid,
+    .adv-kpi-grid,
+    .hz-kpi-row,
+    .en-kpi-row,
+    .pm-kpi-grid,
+    .tr-kpi-grid,
+    .rr-kpi-grid,
+    .env-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .overview-row,
+    .charts-row,
+    .adv-charts-grid,
+    .charts-grid,
+    .form-row,
+    .form-grid,
+    .sai-grid,
+    .th-layout,
+    .t360-mob-stack {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* Header / Toolbar bars wrap cleanly without breaking inline badges */
+    .page-title,
+    .page-header,
+    .sai-header-bar,
+    .sai-toolbar,
+    .context-view-banner,
+    .filter-bar {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .sai-quick-filter,
+    .sai-quick-filter input {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Tables & DataTables never overflow viewport */
+    .table-responsive,
+    .t360-table-scroll,
+    .dataTables_wrapper {
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    .table th, .table td,
+    table.sai-table th, table.sai-table td {
+        white-space: nowrap;
+        padding: 9px 11px !important;
+        font-size: 12.5px !important;
+    }
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+        text-align: left !important;
+        float: none !important;
+        margin-bottom: 8px;
+    }
+    .dataTables_wrapper .dataTables_filter input {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-top: 4px;
+    }
+
+    /* Canvas / Chart.js responsive containers */
+    canvas {
+        max-width: 100% !important;
+    }
+
+    /* Comfortable touch targets on form inputs & selects */
+    input.form-control,
+    select.form-select,
+    textarea.form-control,
+    .sai-control {
+        min-height: 42px;
+        font-size: 14px !important; /* Prevents iOS Safari auto-zoom on focus */
+    }
+
+    /* Modals become clean mobile sheets */
+    .modal-dialog {
+        margin: 10px !important;
+        max-width: calc(100vw - 20px) !important;
+    }
+    .modal-content {
+        border-radius: 18px !important;
+    }
+    .modal-body {
+        max-height: 76vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Calendar / FullCalendar mobile toolbar */
+    .fc .fc-toolbar {
+        flex-direction: column !important;
+        gap: 8px !important;
+        align-items: stretch !important;
+    }
+    .fc .fc-toolbar-title {
+        font-size: 1.05rem !important;
+        text-align: center;
+    }
+}
+
+/* Extra-small phones (<= 400px) */
+@media (max-width: 400px) {
+    .stats-row,
+    .kpi-grid,
+    .adv-kpi-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ============================================================================
+   SMART MOBILE APP DOWNLOAD PROMPT (YES / NO ONLY)
+   ============================================================================ */
+.t360-apk-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 2100;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+}
+@media (min-width: 640px) {
+    .t360-apk-overlay {
+        align-items: center;
+    }
+}
+.t360-apk-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.t360-apk-card {
+    width: 100%;
+    max-width: 390px;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 22px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28);
+    border: 1px solid #e2e8f0;
+    transform: translateY(24px) scale(0.98);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+body.dark-mode .t360-apk-card {
+    background: #181a1f;
+    color: #f8fafc;
+    border-color: #272a30;
+}
+.t360-apk-overlay.show .t360-apk-card {
+    transform: translateY(0) scale(1);
+}
+.t360-apk-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.t360-apk-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+}
+.t360-apk-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0;
+}
+.t360-apk-sub {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.45;
+    margin: 0 0 16px;
+}
+body.dark-mode .t360-apk-sub {
+    color: #94a3b8;
+}
+.t360-apk-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.t360-apk-btn {
+    height: 44px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+}
+.t360-apk-btn.no {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+}
+body.dark-mode .t360-apk-btn.no {
+    background: #24272e;
+    color: #e2e8f0;
+    border-color: #323640;
+}
+.t360-apk-btn.yes {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+}
+.t360-apk-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%) translateY(16px);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 2200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.3);
+}
+.t360-apk-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Antislop Hard Gate A11y & Motion Guardrails (R-03, R-32, R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+[role="button"],
+[role="tab"],
+[role="switch"] {
+    cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    cursor: not-allowed;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid #1d63ed !important;
+    outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

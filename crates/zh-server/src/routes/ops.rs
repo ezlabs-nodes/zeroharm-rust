@@ -34,7 +34,7 @@ pub fn router() -> Router<AppState> {
 }
 
 #[derive(Template)]
-#[template(path = "modules/summit_launcher.html")]
+#[template(path = "modules/summit/index.html")]
 struct SummitLauncherTemplate {
     user_name: String,
     today_label: String,
@@ -43,13 +43,13 @@ struct SummitLauncherTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ecosystem.html")]
+#[template(path = "modules/summit/ecosystem.html")]
 struct EcosystemTemplate {
     client_name: String,
 }
 
 #[derive(Template)]
-#[template(path = "modules/ops_suite.html")]
+#[template(path = "modules/ops/index.html")]
 struct OpsSuiteTemplate {
     app_name: String,
     client_name: String,

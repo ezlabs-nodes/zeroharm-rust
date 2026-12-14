@@ -1,6 +1,5 @@
-mod hrms_csms_routes;
-mod mobile_api;
-mod ops_routes;
+mod api;
+mod routes;
 
 use askama::Template;
 use axum::{
@@ -97,14 +96,14 @@ pub(crate) struct AppState {
 }
 
 #[derive(Template)]
-#[template(path = "modules/login.html")]
+#[template(path = "modules/auth/login.html")]
 struct LoginTemplate {
     app_name: String,
     error: String,
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_dashboard.html")]
+#[template(path = "modules/ohs/dashboard/index.html")]
 struct OhsDashboardTemplate {
     app_name: String,
     user_name: String,
@@ -122,7 +121,7 @@ struct OhsDashboardTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_permits.html")]
+#[template(path = "modules/ohs/permit/index.html")]
 struct OhsPermitsTemplate {
     app_name: String,
     user_name: String,
@@ -135,7 +134,7 @@ struct OhsPermitsTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_inspections.html")]
+#[template(path = "modules/ohs/inspection/index.html")]
 struct OhsInspectionsTemplate {
     app_name: String,
     client_name: String,
@@ -145,7 +144,7 @@ struct OhsInspectionsTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_incidents.html")]
+#[template(path = "modules/ohs/incident/index.html")]
 struct OhsIncidentsTemplate {
     app_name: String,
     user_name: String,
@@ -156,7 +155,7 @@ struct OhsIncidentsTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_risk_register.html")]
+#[template(path = "modules/ohs/risk-register/index.html")]
 struct OhsRiskRegisterTemplate {
     app_name: String,
     client_name: String,
@@ -165,7 +164,7 @@ struct OhsRiskRegisterTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_emergency.html")]
+#[template(path = "modules/ohs/emergency/index.html")]
 struct OhsEmergencyTemplate {
     app_name: String,
     client_name: String,
@@ -174,7 +173,7 @@ struct OhsEmergencyTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_environment.html")]
+#[template(path = "modules/ohs/environment/index.html")]
 struct OhsEnvironmentTemplate {
     app_name: String,
     client_name: String,
@@ -183,7 +182,7 @@ struct OhsEnvironmentTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_safety_moment.html")]
+#[template(path = "modules/ohs/safety-moment/index.html")]
 struct OhsSafetyMomentTemplate {
     app_name: String,
     client_name: String,
@@ -192,7 +191,7 @@ struct OhsSafetyMomentTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_calendar.html")]
+#[template(path = "modules/ohs/calendar/index.html")]
 struct OhsCalendarTemplate {
     app_name: String,
     user_name: String,
@@ -202,7 +201,7 @@ struct OhsCalendarTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_training.html")]
+#[template(path = "modules/ohs/training/index.html")]
 struct OhsTrainingTemplate {
     app_name: String,
     client_name: String,
@@ -211,7 +210,7 @@ struct OhsTrainingTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_indicators.html")]
+#[template(path = "modules/ohs/indicator/index.html")]
 struct OhsIndicatorsTemplate {
     app_name: String,
     client_name: String,
@@ -220,7 +219,7 @@ struct OhsIndicatorsTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_notifications.html")]
+#[template(path = "modules/ohs/notifications/index.html")]
 struct OhsNotificationsTemplate {
     app_name: String,
     client_name: String,
@@ -229,7 +228,7 @@ struct OhsNotificationsTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_users.html")]
+#[template(path = "modules/ohs/users/index.html")]
 struct OhsUsersTemplate {
     app_name: String,
     client_name: String,
@@ -238,7 +237,7 @@ struct OhsUsersTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/ohs_ai_copilot.html")]
+#[template(path = "modules/ohs/ai-copilot/index.html")]
 struct OhsAiCopilotTemplate {
     app_name: String,
     client_name: String,
@@ -255,7 +254,7 @@ struct PrintRow {
 }
 
 #[derive(Template)]
-#[template(path = "modules/print_report.html")]
+#[template(path = "modules/ohs/print/report.html")]
 struct PrintReportTemplate {
     report_title: String,
     client_name: String,
@@ -264,7 +263,7 @@ struct PrintReportTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/license_settings.html")]
+#[template(path = "modules/settings/license.html")]
 struct LicenseSettingsTemplate {
     app_name: String,
     user_name: String,
@@ -281,7 +280,7 @@ struct LicenseSettingsTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/security_settings.html")]
+#[template(path = "modules/auth/security_2fa.html")]
 struct SecuritySettingsTemplate {
     app_name: String,
     client_name: String,
@@ -2355,9 +2354,10 @@ async fn main() {
         )
         .route("/api/v1/health", get(api_health))
         .route("/api/v1/ohs/summary", get(api_ohs_summary))
-        .merge(mobile_api::router())
-        .merge(hrms_csms_routes::router())
-        .merge(ops_routes::router())
+        .merge(api::mobile_v1::router())
+        .merge(routes::hrms_csms::router())
+        .merge(routes::ops::router())
+        .merge(routes::media::router())
         .nest_service("/static", ServeDir::new("static"))
         .layer(CompressionLayer::new())
         .layer(SetResponseHeaderLayer::overriding(

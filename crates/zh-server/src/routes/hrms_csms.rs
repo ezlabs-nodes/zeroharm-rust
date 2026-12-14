@@ -42,7 +42,7 @@ pub fn router() -> Router<AppState> {
 }
 
 #[derive(Template)]
-#[template(path = "modules/hrms_dashboard.html")]
+#[template(path = "modules/hrms/index.html")]
 struct HrmsDashboardTemplate {
     app_name: String,
     client_name: String,
@@ -54,7 +54,7 @@ struct HrmsDashboardTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/csms_dashboard.html")]
+#[template(path = "modules/csms/index.html")]
 struct CsmsDashboardTemplate {
     app_name: String,
     client_name: String,
@@ -66,7 +66,7 @@ struct CsmsDashboardTemplate {
 }
 
 #[derive(Template)]
-#[template(path = "modules/csms_verify.html")]
+#[template(path = "modules/csms/verify.html")]
 struct CsmsVerifyTemplate {
     app_name: String,
     found: bool,

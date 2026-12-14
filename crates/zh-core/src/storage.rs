@@ -16,7 +16,7 @@ impl StorageConfig {
         Self {
             driver: env::var("STORAGE_DRIVER").unwrap_or_else(|_| "local".into()),
             local_dir: PathBuf::from(
-                env::var("LOCAL_UPLOAD_DIR").unwrap_or_else(|_| "./uploads".into()),
+                env::var("LOCAL_UPLOAD_DIR").unwrap_or_else(|_| "./storage/uploads".into()),
             ),
             bucket: env::var("R2_BUCKET").unwrap_or_default(),
             endpoint: env::var("R2_ENDPOINT").unwrap_or_default(),
@@ -72,7 +72,7 @@ pub fn save_evidence_local(
     let filename = format!("{}.{ext}", Uuid::new_v4());
     let dest = rel_dir.join(&filename);
     fs::write(&dest, bytes).map_err(|e| format!("Failed to write evidence file: {e}"))?;
-    Ok(format!("/uploads/{safe_tenant}/{safe_mod}/{filename}"))
+    Ok(format!("/media/{safe_mod}/{filename}"))
 }
 
 #[cfg(test)]
