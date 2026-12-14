@@ -296,6 +296,12 @@ struct SecuritySettingsTemplate {
 }
 
 #[derive(Deserialize)]
+struct OAuthCallbackQuery {
+    code: Option<String>,
+    error: Option<String>,
+}
+
+#[derive(Deserialize)]
 struct SsoHandoffQuery {
     token: String,
 }
@@ -566,6 +572,92 @@ async fn oauth_microsoft_start(State(state): State<AppState>) -> Response {
         None => render_html(LoginTemplate {
             app_name: state.config.app_name.clone(),
             error: "Microsoft Entra ID belum dikonfigurasi pada .env (MICROSOFT_CLIENT_ID / MICROSOFT_REDIRECT_URI).".into(),
+        }),
+    }
+}
+
+async fn oauth_google_callback(
+    State(state): State<AppState>,
+    Query(q): Query<OAuthCallbackQuery>,
+) -> Response {
+    if let Some(err) = q.error {
+        return render_html(LoginTemplate {
+            app_name: state.config.app_name.clone(),
+            error: format!("Login Google dibatalkan atau gagal: {err}"),
+        });
+    }
+    let Some(code) = q.code else {
+        return render_html(LoginTemplate {
+            app_name: state.config.app_name.clone(),
+            error: "Kode otorisasi Google tidak ditemukan.".into(),
+        });
+    };
+    let oauth = OAuthProviderConfig::from_env();
+    match oauth.exchange_google_code(&code).await {
+        Ok(profile) => {
+            let cookie = match issue_session_cookie(
+                &Uuid::new_v4().to_string(),
+                &state.tenant_id.to_string(),
+                &profile.email,
+                &profile.full_name,
+                "HSE Manager",
+                &state.config.session_secret,
+            ) {
+                Ok(c) => c,
+                Err(e) => return (StatusCode::INTERNAL_SERVER_ERROR, e).into_response(),
+            };
+            let mut resp = Redirect::to("/summit").into_response();
+            if let Ok(val) = HeaderValue::from_str(&cookie) {
+                resp.headers_mut().insert(header::SET_COOKIE, val);
+            }
+            resp
+        }
+        Err(msg) => render_html(LoginTemplate {
+            app_name: state.config.app_name.clone(),
+            error: msg,
+        }),
+    }
+}
+
+async fn oauth_microsoft_callback(
+    State(state): State<AppState>,
+    Query(q): Query<OAuthCallbackQuery>,
+) -> Response {
+    if let Some(err) = q.error {
+        return render_html(LoginTemplate {
+            app_name: state.config.app_name.clone(),
+            error: format!("Login Microsoft M365 dibatalkan atau gagal: {err}"),
+        });
+    }
+    let Some(code) = q.code else {
+        return render_html(LoginTemplate {
+            app_name: state.config.app_name.clone(),
+            error: "Kode otorisasi Microsoft tidak ditemukan.".into(),
+        });
+    };
+    let oauth = OAuthProviderConfig::from_env();
+    match oauth.exchange_microsoft_code(&code).await {
+        Ok(profile) => {
+            let cookie = match issue_session_cookie(
+                &Uuid::new_v4().to_string(),
+                &state.tenant_id.to_string(),
+                &profile.email,
+                &profile.full_name,
+                "HSE Manager",
+                &state.config.session_secret,
+            ) {
+                Ok(c) => c,
+                Err(e) => return (StatusCode::INTERNAL_SERVER_ERROR, e).into_response(),
+            };
+            let mut resp = Redirect::to("/summit").into_response();
+            if let Ok(val) = HeaderValue::from_str(&cookie) {
+                resp.headers_mut().insert(header::SET_COOKIE, val);
+            }
+            resp
+        }
+        Err(msg) => render_html(LoginTemplate {
+            app_name: state.config.app_name.clone(),
+            error: msg,
         }),
     }
 }
@@ -2190,7 +2282,9 @@ async fn main() {
         .route("/logout", post(logout_post))
         .route("/auth/sso/handoff", get(sso_handoff_get))
         .route("/auth/google", get(oauth_google_start))
+        .route("/auth/google/callback", get(oauth_google_callback))
         .route("/auth/microsoft", get(oauth_microsoft_start))
+        .route("/auth/microsoft/callback", get(oauth_microsoft_callback))
         .route("/settings/security", get(security_settings_get))
         .route("/settings/security/totp", post(security_totp_verify_post))
         .route("/ohs", get(ohs_dashboard_get))
